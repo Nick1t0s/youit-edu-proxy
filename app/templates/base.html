@@ -21,7 +21,7 @@
   <script defer src="/static/katex/auto-render.min.js"></script>
   <script defer src="/static/js/app.js"></script>
 </head>
-<body>
+<body {% if cache_auto_refresh %}data-cache-auto-refresh="true"{% endif %}>
   <div class="cf-page">
     <header class="cf-header">
       <a href="/groups" class="cf-brand">
@@ -35,7 +35,7 @@
       </a>
 
       <div class="cf-header-right">
-        <span class="cf-cache-info" title="Локальный кеш условий и списка задач">
+        <span class="cf-cache-info cf-cache-sync-time" title="Локальный кеш условий и списка задач">
           Кеш: {{ synced_at_fmt }}
         </span>
         <form class="cf-inline-form" method="post" action="/cache/refresh">
@@ -46,12 +46,21 @@
         <button type="button" class="cf-btn cf-btn-sm" data-theme-toggle>
           🌙 Тёмная тема
         </button>
+        <a href="/profile" class="cf-btn cf-btn-sm">Настройки профиля</a>
         <span class="cf-user-handle">{{ user_handle }}</span>
         <form class="cf-inline-form" method="post" action="/logout">
           <button type="submit" class="cf-link-btn">(Выйти)</button>
         </form>
       </div>
     </header>
+
+    <div id="cf-refresh-banner" class="cf-flash cf-flash-err" style="display: none;" role="alert">
+      Не удалось обновить данные с YouIT. Показаны данные из кеша.
+    </div>
+    <div id="cf-update-prompt" class="cf-flash cf-flash-ok" style="display: none; align-items: center; justify-content: space-between;" role="status">
+      <span>Доступны обновлённые данные с YouIT.</span>
+      <button type="button" id="cf-apply-update-btn" class="cf-btn cf-btn-sm cf-btn-primary">Обновить данные</button>
+    </div>
 
     <nav class="cf-menu-box" aria-label="Главное меню">
       <ul class="cf-menu-list">
@@ -68,7 +77,7 @@
         <li><a href="/schedule" class="{% if active_nav == 'schedule' %}active{% endif %}">Расписание</a></li>
       </ul>
       {% if cache_meta and cache_meta.sync_summary %}
-        <span class="cf-cache-info">
+        <span class="cf-cache-info cf-cache-summary">
           Групп: {{ cache_meta.sync_summary.tracks_count or 0 }} ·
           Контестов: {{ cache_meta.sync_summary.contests_count or 0 }} ·
           Задач: {{ cache_meta.sync_summary.problems_count or 0 }}
@@ -83,7 +92,9 @@
       <div class="cf-flash cf-flash-err">{{ flash_error }}</div>
     {% endif %}
 
-    {% block content %}{% endblock %}
+    <div id="cf-content-area" class="cf-content-area">
+      {% block content %}{% endblock %}
+    </div>
 
     <footer class="cf-footer">
       YouIT Codeforces-Style Proxy · 1 задача = 1 URL · Переходы по задачам работают из локального кеша
