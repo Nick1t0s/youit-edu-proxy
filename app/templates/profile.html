@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Профиль — YouIT Proxy{% endblock %}
+
+{% block content %}
+<div class="cf-layout cf-layout-wide">
+  <div class="roundbox" style="max-width: 680px; margin: 0 auto;">
+    <div class="roundbox-caption">
+      <span>Настройки профиля</span>
+    </div>
+    <div class="roundbox-body">
+      <form method="post" action="/profile">
+        <div class="cf-form-field">
+          <label for="cache_refresh_hours">
+            Интервал фонового обновления кеша (в часах):
+          </label>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <input
+              type="number"
+              id="cache_refresh_hours"
+              name="cache_refresh_hours"
+              value="{{ cache_refresh_hours }}"
+              min="0"
+              max="168"
+              step="1"
+              required
+              class="cf-input"
+              style="width: 100px;"
+            >
+            <span style="color: var(--muted, #666); font-size: 12px;">
+              0 — выключено, от 1 до 168 часов (по умолчанию {{ default_cache_refresh_hours }})
+            </span>
+          </div>
+        </div>
+
+        <p style="margin: 14px 0; color: var(--muted, #555); font-size: 13px; line-height: 1.5;">
+          Полный кеш обновляется, пока действует сессия YouIT, открытая вкладка не нужна.
+        </p>
+
+        <button type="submit" class="cf-btn cf-btn-primary">
+          Сохранить
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

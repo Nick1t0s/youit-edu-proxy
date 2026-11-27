@@ -18,6 +18,8 @@ from psycopg_pool import ConnectionPool
 from app.config import DATABASE_URL, DB_PATH
 from app.models import ProxySession
 
+DEFAULT_CACHE_REFRESH_HOURS: int = 6
+
 
 def _utc_now_iso() -> str:
     """Возвращает текущее UTC-время в формате ISO-8601."""
@@ -179,6 +181,21 @@ class ProxyDatabase:
             data {blob_type} NOT NULL,
             updated_at TEXT NOT NULL
         );
+
+        CREATE TABLE IF NOT EXISTS user_profile_settings (
+            user_id BIGINT PRIMARY KEY,
+            cache_refresh_hours INTEGER NOT NULL DEFAULT 6,
+            updated_at TEXT NOT NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS quiz_states (
+            user_id BIGINT NOT NULL,
+            session_id BIGINT NOT NULL,
+            block_id BIGINT NOT NULL,
+            state_json {json_type} NOT NULL,
+            updated_at TEXT NOT NULL,
+            PRIMARY KEY (user_id, session_id, block_id)
+        );
         """
         with self._connect() as conn:
             if self._is_postgres:
@@ -242,6 +259,35 @@ class ProxyDatabase:
         """Удаляет локальную сессию при выходе пользователя."""
         with self._connect() as conn:
             conn.execute(self._sql("DELETE FROM sessions WHERE proxy_sid = %s"), (proxy_sid,))
+
+    def update_session(self, session: ProxySession) -> None:
+        """Обновляет существующую сессию пользователя без восстановления удалённых записей."""
+        now = _utc_now_iso()
+        session.updated_at = now
+        with self._connect() as conn:
+            conn.execute(
+                self._sql(
+                    """
+                    UPDATE sessions
+                    SET user_id = %s,
+                        active_role = %s,
+                        roles_json = %s,
+                        user_json = %s,
+                        cookies_json = %s,
+                        updated_at = %s
+                    WHERE proxy_sid = %s
+                    """
+                ),
+                (
+                    session.user_id,
+                    session.active_role,
+                    self._json_param(session.roles),
+                    self._json_param(session.user),
+                    self._json_param(session.cookies),
+                    now,
+                    session.proxy_sid,
+                ),
+            )
 
     # ------------------------------------------------------------ Мета-кеш
     def has_user_cache(self, user_id: int) -> bool:
@@ -392,6 +438,57 @@ class ProxyDatabase:
                         user_id,
                     ),
                 )
+
+    def update_cache_catalog(
+        self,
+        user_id: int,
+        *,
+        tracks: list[dict[str, object]] | None = None,
+        homeworks: list[dict[str, object]] | None = None,
+        homeworks_stats: dict[str, object] | None = None,
+        calendar: list[dict[str, object]] | None = None,
+    ) -> None:
+        """Атомарно обновляет переданные поля существующего каталога без изменения даты synced_at."""
+        if tracks is None and homeworks is None and homeworks_stats is None and calendar is None:
+            return
+
+        with self._connect() as conn:
+            lock_sql = (
+                "SELECT sync_summary_json FROM user_cache_meta WHERE user_id = %s FOR UPDATE"
+                if self._is_postgres
+                else "SELECT sync_summary_json FROM user_cache_meta WHERE user_id = %s"
+            )
+            row = conn.execute(self._sql(lock_sql), (user_id,)).fetchone()
+            if row is None:
+                return
+
+            clauses: list[str] = []
+            params: list[object] = []
+
+            if tracks is not None:
+                clauses.append("tracks_json = %s")
+                params.append(self._json_param(tracks))
+                raw_summary = _decode_json(row["sync_summary_json"]) if row["sync_summary_json"] else {}
+                summary = dict(raw_summary) if isinstance(raw_summary, dict) else {}
+                summary["tracks_count"] = len(tracks)
+                clauses.append("sync_summary_json = %s")
+                params.append(self._json_param(summary))
+
+            if homeworks is not None:
+                clauses.append("homeworks_json = %s")
+                params.append(self._json_param(homeworks))
+
+            if homeworks_stats is not None:
+                clauses.append("homeworks_stats_json = %s")
+                params.append(self._json_param(homeworks_stats))
+
+            if calendar is not None:
+                clauses.append("calendar_json = %s")
+                params.append(self._json_param(calendar))
+
+            params.append(user_id)
+            query = f"UPDATE user_cache_meta SET {', '.join(clauses)} WHERE user_id = %s"
+            conn.execute(self._sql(query), tuple(params))
 
     # ------------------------------------------------------------ Занятия
     def upsert_contest(
@@ -742,3 +839,155 @@ class ProxyDatabase:
         if row is None:
             return None
         return row["content_type"], bytes(row["data"])
+
+    # ------------------------------------------------------------ Профиль и настройки
+    def get_user_cache_refresh_hours(self, user_id: int) -> int:
+        """Возвращает персональный интервал автообновления кеша в часах."""
+        with self._connect() as conn:
+            row = conn.execute(
+                self._sql("SELECT cache_refresh_hours FROM user_profile_settings WHERE user_id = %s"),
+                (user_id,),
+            ).fetchone()
+        if row is None:
+            return DEFAULT_CACHE_REFRESH_HOURS
+        return int(row["cache_refresh_hours"])
+
+    def save_user_cache_refresh_hours(self, user_id: int, hours: int) -> None:
+        """Сохраняет персональный интервал автообновления кеша."""
+        now = _utc_now_iso()
+        with self._connect() as conn:
+            conn.execute(
+                self._sql(
+                    """
+                    INSERT INTO user_profile_settings (user_id, cache_refresh_hours, updated_at)
+                    VALUES (%s, %s, %s)
+                    ON CONFLICT(user_id) DO UPDATE SET
+                        cache_refresh_hours = excluded.cache_refresh_hours,
+                        updated_at = excluded.updated_at
+                    """
+                ),
+                (user_id, hours, now),
+            )
+
+    def get_user_session_and_interval(self, user_id: int) -> tuple[ProxySession | None, int]:
+        """Возвращает последнюю сессию пользователя и актуальный интервал обновления кеша."""
+        with self._connect() as conn:
+            row = conn.execute(
+                self._sql(
+                    """
+                    SELECT s.proxy_sid, s.user_id, s.active_role, s.roles_json, s.user_json,
+                           s.cookies_json, s.updated_at,
+                           COALESCE(p.cache_refresh_hours, %s) AS cache_refresh_hours
+                    FROM sessions s
+                    LEFT JOIN user_profile_settings p ON p.user_id = s.user_id
+                    WHERE s.user_id = %s
+                    ORDER BY s.updated_at DESC
+                    LIMIT 1
+                    """
+                ),
+                (DEFAULT_CACHE_REFRESH_HOURS, user_id),
+            ).fetchone()
+        if row is None:
+            return None, self.get_user_cache_refresh_hours(user_id)
+        sess = ProxySession(
+            proxy_sid=row["proxy_sid"],
+            user_id=user_id,
+            active_role=row["active_role"],
+            roles=_decode_json(row["roles_json"]),
+            user=_decode_json(row["user_json"]),
+            cookies=_decode_json(row["cookies_json"]),
+            updated_at=row["updated_at"],
+        )
+        return sess, int(row["cache_refresh_hours"])
+
+    def get_scheduled_cache_candidates(self) -> list[tuple[ProxySession, int, str | None]]:
+        """Возвращает свежие активные сессии пользователей с настройкой интервала и временем последней синхронизации."""
+        with self._connect() as conn:
+            rows = conn.execute(
+                self._sql(
+                    """
+                    SELECT s.proxy_sid, s.user_id, s.active_role, s.roles_json, s.user_json,
+                           s.cookies_json, s.updated_at,
+                           COALESCE(p.cache_refresh_hours, %s) AS cache_refresh_hours,
+                           m.synced_at
+                    FROM sessions s
+                    LEFT JOIN user_profile_settings p ON p.user_id = s.user_id
+                    LEFT JOIN user_cache_meta m ON m.user_id = s.user_id
+                    ORDER BY s.user_id, s.updated_at DESC
+                    """
+                ),
+                (DEFAULT_CACHE_REFRESH_HOURS,),
+            ).fetchall()
+
+        seen_users: set[int] = set()
+        candidates: list[tuple[ProxySession, int, str | None]] = []
+        for row in rows:
+            uid = int(row["user_id"])
+            if uid in seen_users:
+                continue
+            seen_users.add(uid)
+            sess = ProxySession(
+                proxy_sid=row["proxy_sid"],
+                user_id=uid,
+                active_role=row["active_role"],
+                roles=_decode_json(row["roles_json"]),
+                user=_decode_json(row["user_json"]),
+                cookies=_decode_json(row["cookies_json"]),
+                updated_at=row["updated_at"],
+            )
+            refresh_hours = int(row["cache_refresh_hours"])
+            synced_at = str(row["synced_at"]) if row["synced_at"] else None
+            candidates.append((sess, refresh_hours, synced_at))
+        return candidates
+
+    # ------------------------------------------------------------ Квизы
+    def get_quiz_state(self, user_id: int, session_id: int, block_id: int) -> dict[str, object] | None:
+        """Возвращает сохранённое состояние квиза по пользователю, занятию и блоку."""
+        with self._connect() as conn:
+            row = conn.execute(
+                self._sql(
+                    """
+                    SELECT state_json FROM quiz_states
+                    WHERE user_id = %s AND session_id = %s AND block_id = %s
+                    """
+                ),
+                (user_id, session_id, block_id),
+            ).fetchone()
+        if row is None:
+            return None
+        data = _decode_json(row["state_json"])
+        return data if isinstance(data, dict) else None
+
+    def save_quiz_state(
+        self,
+        user_id: int,
+        session_id: int,
+        block_id: int,
+        state: dict[str, object] | None,
+    ) -> None:
+        """Сохраняет состояние квиза или удаляет его, если передан None."""
+        with self._connect() as conn:
+            if state is None:
+                conn.execute(
+                    self._sql(
+                        """
+                        DELETE FROM quiz_states
+                        WHERE user_id = %s AND session_id = %s AND block_id = %s
+                        """
+                    ),
+                    (user_id, session_id, block_id),
+                )
+            else:
+                now = _utc_now_iso()
+                conn.execute(
+                    self._sql(
+                        """
+                        INSERT INTO quiz_states (user_id, session_id, block_id, state_json, updated_at)
+                        VALUES (%s, %s, %s, %s, %s)
+                        ON CONFLICT(user_id, session_id, block_id) DO UPDATE SET
+                            state_json = excluded.state_json,
+                            updated_at = excluded.updated_at
+                        """
+                    ),
+                    (user_id, session_id, block_id, self._json_param(state), now),
+                )
