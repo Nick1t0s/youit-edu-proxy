@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
@@ -19,8 +20,9 @@ from app.formatting import (
     format_verdict,
     render_rich_content,
 )
-from app.models import ProxySession, SubmitSolutionInput
+from app.models import PendingSubmission, ProxySession, SubmitSolutionInput
 from app.page_refresh import handle_page_refresh_if_requested, is_refresh_request
+from app.submission_polling import submission_is_pending, submission_verdict
 from app.sync_service import (
     build_contest_view_data,
     refresh_contest_cache,
@@ -667,13 +669,28 @@ async def problem_page(request: Request, session_id: int, code: str) -> HTMLResp
         if pid is not None
         else None
     )
-    my_subs = (my_subs_payload or {}).get("items") or []
+    my_subs = list((my_subs_payload or {}).get("items") or [])
     submitted_id = request.query_params.get("submitted", "")
-    has_pending = any(
-        (s.get("status") or {}).get("type") == "pending"
-        or str((s.get("verdict") or {}).get("code") or "").lower() in {"pending", "queued", "judging", "running", "compiling"}
-        for s in my_subs
-    )
+    polling_submissions: set[str] = set()
+    if blk["contest_id"]:
+        contest_id = int(blk["contest_id"])
+        known_ids = {str(sub.get("id")) for sub in my_subs}
+        if submitted_id and submitted_id not in known_ids:
+            tracked = db.get_submission_detail(session.user_id, contest_id, submitted_id)
+            if tracked is not None and (tracked[0].get("task") or {}).get("id") == pid:
+                my_subs.insert(0, tracked[0])
+        for index, sub in enumerate(my_subs):
+            sub_id = str(sub.get("id") or "")
+            if not sub_id or not submission_is_pending(sub):
+                continue
+            tracked_submission = PendingSubmission(session.user_id, session_id, contest_id, sub_id)
+            latest = db.get_submission_detail(*tracked_submission.key)
+            if latest is not None:
+                sub = {**sub, **latest[0]}
+                my_subs[index] = sub
+            if submission_is_pending(sub):
+                request.app.state.submission_poller.track(tracked_submission, sub)
+                polling_submissions.add(sub_id)
     selected_lang = request.cookies.get("youit_proxy_lang") or "cpp"
     if selected_lang not in {"cpp", "python3"}:
         selected_lang = "cpp"
@@ -691,7 +708,8 @@ async def problem_page(request: Request, session_id: int, code: str) -> HTMLResp
             ],
             "my_subs": my_subs,
             "submitted_id": submitted_id,
-            "has_pending": has_pending,
+            "polling_submissions": polling_submissions,
+            "submission_verdict": submission_verdict,
             "selected_lang": selected_lang,
             "downloads_disabled": bool(
                 (view["lesson"].get("downloads_disabled"))
@@ -790,20 +808,27 @@ async def submit_problem_solution(
             scope=view.get("scope") or None,
         )
         sub_id = str(submit_resp.get("id") or "")
-        await refresh_contest_dynamic_data(
-            db,
-            request.app.state.upstream,
-            session,
-            session_id,
-            problem_id=int(blk["problem_id"]),
-        )
         if sub_id:
-            try:
-                summary = await request.app.state.upstream.get_submission(session, int(contest_id), sub_id)
-                details = await request.app.state.upstream.get_submission_details(session, int(contest_id), sub_id)
-                db.upsert_submission_detail(session.user_id, int(contest_id), sub_id, summary, details)
-            except UpstreamApiError:
-                pass
+            problem_id = int(blk["problem_id"])
+            summary = {
+                "id": sub_id,
+                "when": datetime.now(timezone.utc).isoformat(),
+                "language": dict(ALLOWED_LANGUAGES).get(chosen_lang, chosen_lang),
+                "status": {"type": "pending"},
+                "verdict": {"code": "pending"},
+                "result": "pending",
+                "task": {"id": problem_id, "shortName": str(short_title), "name": blk["title"]},
+            }
+            request.app.state.submission_poller.track(
+                PendingSubmission(session.user_id, session_id, int(contest_id), sub_id), summary
+            )
+            history = db.get_problem_submissions(session.user_id, view["lesson_id"], problem_id) or {}
+            items = list(history.get("items") or [])
+            if not any(str(item.get("id")) == sub_id for item in items):
+                items.insert(0, summary)
+                db.upsert_problem_submissions(
+                    session.user_id, view["lesson_id"], problem_id, {**history, "items": items}
+                )
     except UpstreamAuthError:
         raise _NotAuthenticated(target_url)
     except UpstreamError as exc:
@@ -1194,50 +1219,36 @@ async def submission_detail_page(
             status_code=404,
         )
 
-    async def _refresh_sub() -> None:
-        sum_data = await request.app.state.upstream.get_submission(session, cid, submission_id)
-        det_data = await request.app.state.upstream.get_submission_details(session, cid, submission_id)
-        db.upsert_submission_detail(session.user_id, cid, submission_id, sum_data, det_data)
-
-    if is_refresh_request(request):
-        await handle_page_refresh_if_requested(
-            request, session, f"submission:{cid}:{submission_id}", _refresh_sub
-        )
-
     cached = db.get_submission_detail(session.user_id, cid, submission_id)
     summary: dict[str, Any] = {}
     details: dict[str, Any] = {}
     fetch_error = ""
+    tracked = PendingSubmission(session.user_id, session_id, cid, submission_id)
 
-    if cached is None and not is_refresh_request(request):
+    if cached is None:
         try:
-            await _refresh_sub()
-            cached = db.get_submission_detail(session.user_id, cid, submission_id)
+            summary = await request.app.state.upstream.get_submission(session, cid, submission_id)
+            if summary and not submission_is_pending(summary):
+                details = await request.app.state.upstream.get_submission_details(session, cid, submission_id)
+                db.upsert_submission_detail(*tracked.key, summary, details)
         except UpstreamAuthError:
             raise _NotAuthenticated(f"/contest/{session_id}/submission/{submission_id}")
         except UpstreamError as exc:
             fetch_error = str(exc)
-
-    if cached is not None:
+    else:
         summary, details = cached
+    is_pending = bool(summary) and submission_is_pending(summary)
+    if is_pending:
+        request.app.state.submission_poller.track(tracked, summary)
 
     task_id = (summary.get("task") or {}).get("id")
     problem_code = next(
         (b["code"] for b in view["blocks"] if b["problem_id"] == task_id),
         (summary.get("task") or {}).get("shortName") or "",
     )
-    verdict_code = (
-        (details.get("submission") or {}).get("result")
-        or (summary.get("verdict") or {}).get("code")
-        or summary.get("result")
-    )
-    is_pending = (summary.get("status") or {}).get("type") == "pending" or str(verdict_code or "").lower() in {
-        "pending",
-        "queued",
-        "judging",
-        "compiling",
-        "running",
-    }
+    verdict_code = (details.get("submission") or {}).get("result") or submission_verdict(summary)
+    if is_pending and verdict_code is None:
+        verdict_code = "pending"
 
     ctx = _common_ctx(request, session, "contests")
     ctx.update(
@@ -1256,7 +1267,7 @@ async def submission_detail_page(
             "fetch_error": fetch_error,
         }
     )
-    return _render(request, "submission_detail.html", ctx, auto_refresh=True)
+    return _render(request, "submission_detail.html", ctx)
 
 
 @router.get("/contest/{session_id}/submission/{submission_id}/status.json")
@@ -1266,7 +1277,7 @@ async def submission_status_json(
     submission_id: str,
     contest_id: int | None = None,
 ) -> JSONResponse:
-    """Точечный опрос статуса проверяющейся посылки."""
+    """Возвращает сохранённый статус посылки для обновления страницы."""
     session = _require_session(request)
     db = request.app.state.db
     contest = db.get_contest(session.user_id, session_id)
@@ -1276,31 +1287,18 @@ async def submission_status_json(
     if not cid:
         return JSONResponse({"error": "contest_id not found"}, status_code=404)
 
-    summary = await request.app.state.upstream.get_submission(session, cid, submission_id)
-    st_type = (summary.get("status") or {}).get("type")
-    verdict_code = (summary.get("verdict") or {}).get("code") or summary.get("result")
-    label, css_class = format_verdict(verdict_code)
-    is_pending = st_type == "pending" or str(verdict_code or "").lower() in {
-        "pending",
-        "queued",
-        "judging",
-        "compiling",
-        "running",
-    }
+    cached = db.get_submission_detail(session.user_id, cid, submission_id)
+    headers = {"Cache-Control": "private, no-store"}
+    if cached is None:
+        return JSONResponse({"error": "submission not cached"}, status_code=404, headers=headers)
+    summary, details = cached
+    is_pending = submission_is_pending(summary)
+    verdict_code = submission_verdict(summary)
+    if is_pending and verdict_code is None:
+        verdict_code = "pending"
     if not is_pending:
-        try:
-            details = await request.app.state.upstream.get_submission_details(session, cid, submission_id)
-            db.upsert_submission_detail(session.user_id, cid, submission_id, summary, details)
-        except UpstreamApiError:
-            pass
-        pid = (summary.get("task") or {}).get("id")
-        await refresh_contest_dynamic_data(
-            db,
-            request.app.state.upstream,
-            session,
-            session_id,
-            problem_id=int(pid) if pid is not None else None,
-        )
+        verdict_code = (details.get("submission") or {}).get("result") or verdict_code
+    label, css_class = format_verdict(verdict_code)
     return JSONResponse(
         {
             "pending": is_pending,
@@ -1310,7 +1308,8 @@ async def submission_status_json(
             "tests_passed": summary.get("testsPassed"),
             "tests_total": summary.get("testsTotal"),
             "time": summary.get("time"),
-        }
+        },
+        headers=headers,
     )
 
 

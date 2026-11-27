@@ -18,6 +18,7 @@ from app.db import ProxyDatabase
 from app.routes_auth import router as auth_router
 from app.routes_profile import router as profile_router
 from app.routes_proxy import _NotAuthenticated, router as proxy_router
+from app.submission_polling import SubmissionPoller
 from app.sync_service import SyncManager
 from app.upstream import UpstreamAuthError, UpstreamClient
 
@@ -37,13 +38,16 @@ def create_app(
     upstream = UpstreamClient(db, base_url=base_url, http_transport=http_transport)
     sync_manager = SyncManager(db, upstream)
     scheduler = CacheScheduler(db, sync_manager)
+    submission_poller = SubmissionPoller(db, upstream)
 
     @asynccontextmanager
     async def _lifespan(_app: FastAPI):
-        scheduler.start()
         try:
+            scheduler.start()
+            submission_poller.resume()
             yield
         finally:
+            await submission_poller.aclose()
             await scheduler.stop()
             await sync_manager.aclose()
             await upstream.aclose()
@@ -56,6 +60,7 @@ def create_app(
     application.state.upstream = upstream
     application.state.sync_manager = sync_manager
     application.state.scheduler = scheduler
+    application.state.submission_poller = submission_poller
     application.state.templates = templates
 
     application.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
@@ -100,3 +101,18 @@ class ProxySession(BaseModel):
     user: dict = Field(default_factory=dict)
     cookies: dict[str, str] = Field(default_factory=dict)
     updated_at: str = ""
+
+
+@dataclass(frozen=True, slots=True)
+class PendingSubmission:
+    """Посылка, за которой прокси следит до итогового вердикта."""
+
+    user_id: int
+    session_id: int
+    contest_id: int
+    submission_id: str
+
+    @property
+    def key(self) -> tuple[int, int, str]:
+        """Возвращает уникальный ключ опроса и записи кеша."""
+        return self.user_id, self.contest_id, self.submission_id

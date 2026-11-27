@@ -3,19 +3,23 @@
 from __future__ import annotations
 
 import asyncio
+from collections.abc import Callable
 import json
 import os
 from pathlib import Path
+from threading import Event
+from time import monotonic, sleep
 from typing import Any
 
 from fastapi.testclient import TestClient
 import httpx
 import pytest
 
+import app.submission_polling as submission_polling
 from app.db import ProxyDatabase
 from app.formatting import render_rich_content
 from app.main import create_app
-from app.models import ProxySession
+from app.models import PendingSubmission, ProxySession
 
 
 class MockYouITBackend:
@@ -545,6 +549,86 @@ def test_submit_by_pasted_text_and_by_file(tmp_path: Path) -> None:
     assert sub_page.status_code == 200
     assert "Полное решение" in sub_page.text
     assert "#include &lt;iostream&gt;" in sub_page.text
+
+
+def _wait_for(predicate: Callable[[], bool]) -> None:
+    """Ждёт, пока фоновая задача сохранит ожидаемое состояние."""
+    deadline = monotonic() + 3
+    while not predicate():
+        assert monotonic() < deadline, "Фоновый опрос не сохранил ожидаемый результат"
+        sleep(0.01)
+
+
+def test_submission_polling_reads_cache_and_finishes_without_a_page(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Опрос сохраняет прогресс, объединяет вкладки и завершается без браузера."""
+    monkeypatch.setattr(submission_polling, "_POLL_INTERVAL", 0.02)
+    backend = MockYouITBackend()
+    release_final = Event()
+    upstream_path = "/api/contests/672/submissions/90001"
+    status_url = "/contest/768/submission/90001/status.json?contest_id=672"
+
+    async def upstream(request: httpx.Request) -> httpx.Response:
+        """Удерживает второй ответ YouIT, пока клиент проверяет сохранённый статус."""
+        response = backend.handler(request)
+        if request.url.path != upstream_path:
+            return response
+        if backend.calls.count(("GET", upstream_path)) == 1:
+            return httpx.Response(200, json={
+                **response.json(), "status": {"type": "pending"}, "verdict": {"code": "pending"},
+                "result": "pending", "testsPassed": 3, "testsTotal": 10,
+            })
+        while not release_final.is_set():
+            await asyncio.sleep(0.01)
+        return response
+
+    app = create_app(db_path=tmp_path / "poll.db", http_transport=httpx.MockTransport(upstream))
+    db: ProxyDatabase = app.state.db
+
+    def cached_progress_is(expected: int) -> bool:
+        """Проверяет число пройденных тестов в сохранённой сводке."""
+        cached = db.get_submission_detail(103, 672, "90001")
+        return cached is not None and cached[0].get("testsPassed") == expected
+
+    with TestClient(app) as client:
+        client.post("/login", data={"username": "student@example.com", "password": "secret123"})
+        response = client.post(
+            "/contest/768/problem/A/submit", data={"code_text": "int main() {}"}, follow_redirects=False,
+        )
+        assert response.status_code == 303
+        _wait_for(lambda: cached_progress_is(3))
+        _wait_for(lambda: backend.calls.count(("GET", upstream_path)) == 2)
+        for _ in range(3):
+            assert "data-pending-status-url" in client.get(response.headers["location"]).text
+            status = client.get(status_url).json()
+            assert status["pending"] and status["tests_passed"] == 3
+        assert backend.calls.count(("GET", upstream_path)) == 2
+
+        release_final.set()
+        _wait_for(lambda: cached_progress_is(10) and not db.list_pending_submissions())
+        assert client.get(status_url).json()["verdict_code"] == "correct"
+        assert backend.calls.count(("GET", upstream_path)) == 2
+        assert backend.calls.count(("GET", upstream_path + "/details")) == 1
+
+
+def test_submission_polling_resumes_from_database(tmp_path: Path) -> None:
+    """Восстанавливает незавершённую посылку при запуске приложения."""
+    db_path = tmp_path / "restart.db"
+    pending = PendingSubmission(103, 768, 672, "37952")
+    db = ProxyDatabase(db_path=db_path)
+    db.save_session(ProxySession(proxy_sid="restart", user_id=103, cookies={"access_token": "test-token"}))
+    db.upsert_submission_detail(*pending.key, {"status": {"type": "pending"}}, {})
+    db.enqueue_submission(pending)
+    db.close()
+
+    backend = MockYouITBackend()
+    with TestClient(create_app(db_path=db_path, http_transport=httpx.MockTransport(backend.handler))) as client:
+        reopened_db: ProxyDatabase = client.app.state.db
+        _wait_for(lambda: not reopened_db.list_pending_submissions())
+        cached = reopened_db.get_submission_detail(*pending.key)
+        assert cached is not None and cached[1]["runs"]
+        assert backend.calls.count(("GET", "/api/contests/672/submissions/37952")) == 1
 
 
 def test_2fa_login_and_single_flight_refresh(tmp_path: Path) -> None:

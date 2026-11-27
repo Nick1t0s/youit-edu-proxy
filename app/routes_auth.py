@@ -126,6 +126,7 @@ async def login_submit(
         cookies=result["cookies"],
     )
     db.save_session(proxy_session)
+    request.app.state.submission_poller.resume(user_id)
 
     target = next_url if next_url.startswith("/") and not next_url.startswith("//") else "/groups"
     if not db.has_user_cache(user_id):

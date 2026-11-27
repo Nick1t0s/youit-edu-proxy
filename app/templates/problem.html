@@ -4,7 +4,7 @@
 {% block content %}
 {% include "_contest_tabs.html" %}
 
-<div class="cf-layout" {% if has_pending and submitted_id %}data-pending-status-url="/contest/{{ contest.session_id }}/submission/{{ submitted_id }}/status.json?contest_id={{ blk.contest_id or '' }}"{% endif %}>
+<div class="cf-layout">
   <main>
     <div class="roundbox">
       <div class="roundbox-caption">
@@ -200,28 +200,28 @@
             </thead>
             <tbody>
               {% for sub in my_subs %}
-                {% set vcode = (sub.verdict or {}).get('code') or sub.result %}
+                {% set pending = (sub.id|string) in polling_submissions %}
+                {% set vcode = submission_verdict(sub) or ('pending' if pending else none) %}
                 {% set vlabel, vclass = format_verdict(vcode) %}
-                <tr class="{% if submitted_id and (sub.id|string) == (submitted_id|string) %}me-row{% endif %}">
+                <tr class="{% if submitted_id and (sub.id|string) == (submitted_id|string) %}me-row{% endif %}"
+                    {% if pending %}data-pending-status-url="/contest/{{ contest.session_id }}/submission/{{ sub.id }}/status.json?contest_id={{ blk.contest_id }}"{% endif %}>
                   <td class="cell-center">
                     <a href="/contest/{{ contest.session_id }}/submission/{{ sub.id }}?contest_id={{ blk.contest_id or '' }}">
                       {{ sub.id }}
                     </a>
                   </td>
                   <td>
-                    <a href="/contest/{{ contest.session_id }}/submission/{{ sub.id }}?contest_id={{ blk.contest_id or '' }}" class="{{ vclass }}">
+                    <a href="/contest/{{ contest.session_id }}/submission/{{ sub.id }}?contest_id={{ blk.contest_id or '' }}" class="{{ vclass }}" data-submission-verdict>
                       {{ vlabel }}
                     </a>
                     <div class="problem-submeta">{{ sub.language or '' }} · {{ format_dt(sub.when) }}</div>
                   </td>
-                  <td class="cell-center">
-                    {% if sub.testsTotal is not none %}
-                      {{ sub.testsPassed or 0 }}/{{ sub.testsTotal }}
-                    {% else %}
-                      —
-                    {% endif %}
+                  <td class="cell-center" data-submission-tests>
+                    {% if sub.testsPassed is defined and sub.testsPassed is not none %}
+                      {{ sub.testsPassed }}{% if sub.testsTotal is defined and sub.testsTotal is not none %}/{{ sub.testsTotal }}{% endif %}
+                    {% else %}—{% endif %}
                   </td>
-                  <td class="cell-center">{{ sub.time or '—' }}</td>
+                  <td class="cell-center" data-submission-time>{{ sub.time or '—' }}</td>
                 </tr>
               {% endfor %}
             </tbody>

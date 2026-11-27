@@ -50,20 +50,23 @@
                 {% endif %}
               </td>
               <td class="cell-center">{{ summary.language or (details.submission or {}).get('language_id') or '—' }}</td>
-              <td><span class="{{ vclass }}">{{ vlabel }}</span></td>
-              <td class="cell-center">
-                {% if summary.testsTotal is not none %}{{ summary.testsPassed or 0 }}/{{ summary.testsTotal }}{% else %}—{% endif %}
+              <td><span class="{{ vclass }}" data-submission-verdict>{{ vlabel }}</span></td>
+              <td class="cell-center" data-submission-tests>
+                {% if summary.testsPassed is defined and summary.testsPassed is not none %}
+                  {{ summary.testsPassed }}{% if summary.testsTotal is defined and summary.testsTotal is not none %}/{{ summary.testsTotal }}{% endif %}
+                {% else %}—{% endif %}
               </td>
-              <td class="cell-center">{{ summary.time or '—' }}</td>
+              <td class="cell-center" data-submission-time>{{ summary.time or '—' }}</td>
               <td class="cell-center">{{ format_dt(summary.when, include_seconds=True) }}</td>
             </tr>
           </tbody>
         </table>
       </div>
 
+      <div data-submission-report>
       {% if is_pending %}
         <div class="cf-flash cf-flash-ok">
-          Проверка ещё выполняется. Страница обновится автоматически (или обновите страницу вручную).
+          Проверка ещё выполняется. Результаты появятся здесь.
         </div>
       {% endif %}
 
@@ -120,6 +123,7 @@
           </div>
         </div>
       {% endif %}
+      </div>
     </div>
   </div>
 </div>

@@ -1,5 +1,6 @@
 (() => {
   const THEME_KEY = "youit_cf_theme";
+  const polledSubmissions = new WeakSet();
 
   /** Переключает и сохраняет выбранную цветовую тему оформления. */
   function applyTheme(theme) {
@@ -28,33 +29,64 @@
     });
   }
 
-  /** Запускает периодический опрос статуса посылки с проверкой актуальности узла в DOM. */
-  function setupPendingPolling() {
-    const pollNode = document.querySelector("[data-pending-status-url]");
-    if (!pollNode) return;
-    const statusUrl = pollNode.getAttribute("data-pending-status-url");
-    if (!statusUrl) return;
+  /** Обновляет строку посылки по данным из кеша прокси. */
+  function showSubmissionStatus(node, status) {
+    const verdict = node.querySelector("[data-submission-verdict]");
+    verdict.textContent = status.verdict_label;
+    verdict.className = status.verdict_class;
 
-    let tries = 0;
-    const poll = async () => {
-      if (!pollNode.isConnected || tries >= 30) return;
-      tries += 1;
-      try {
-        const res = await fetch(statusUrl, { credentials: "same-origin" });
-        if (!pollNode.isConnected) return;
-        if (res.ok) {
-          const data = await res.json();
-          if (!pollNode.isConnected) return;
-          if (!data.pending) {
-            window.location.reload();
-            return;
+    const tests = node.querySelector("[data-submission-tests]");
+    tests.textContent = "—";
+    if (status.tests_passed != null) {
+      tests.textContent = String(status.tests_passed);
+      if (status.tests_total != null) {
+        tests.textContent += "/" + status.tests_total;
+      }
+    }
+    node.querySelector("[data-submission-time]").textContent = status.time || "—";
+  }
+
+  /** Подгружает сохранённый протокол на открытой странице посылки. */
+  async function showSubmissionReport(node) {
+    const report = node.querySelector("[data-submission-report]");
+    if (!report) return;
+    const res = await fetch(window.location.pathname + window.location.search, {
+      cache: "no-store",
+      redirect: "error"
+    });
+    if (!res.ok) throw new Error();
+    const page = new DOMParser().parseFromString(await res.text(), "text/html");
+    const updated = page.querySelector("[data-submission-report]");
+    if (!updated) throw new Error();
+    if (report.isConnected) report.replaceWith(updated);
+  }
+
+  /** Опрашивает кеш для каждой ожидающей посылки на странице. */
+  function setupPendingPolling() {
+    for (const node of document.querySelectorAll("[data-pending-status-url]")) {
+      if (polledSubmissions.has(node)) continue;
+      polledSubmissions.add(node);
+      const statusUrl = node.dataset.pendingStatusUrl;
+
+      const poll = async () => {
+        if (!node.isConnected) return;
+        try {
+          const res = await fetch(statusUrl, { cache: "no-store", redirect: "manual" });
+          if (res.type === "opaqueredirect" || res.status === 401 || res.status === 403) return;
+          if (res.ok) {
+            const data = await res.json();
+            if (!node.isConnected) return;
+            showSubmissionStatus(node, data);
+            if (!data.pending) {
+              await showSubmissionReport(node);
+              return;
+            }
           }
-        }
-      } catch (_) {}
-      if (!pollNode.isConnected) return;
-      setTimeout(poll, 2500);
-    };
-    setTimeout(poll, 2000);
+        } catch (_) {}
+        if (node.isConnected) setTimeout(poll, 2500);
+      };
+      setTimeout(poll, 2000);
+    }
   }
 
   /** Обновляет время кеша и элементы навигации при их фактическом изменении. */

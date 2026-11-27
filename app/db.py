@@ -16,7 +16,7 @@ from psycopg.types.json import Jsonb
 from psycopg_pool import ConnectionPool
 
 from app.config import DATABASE_URL, DB_PATH
-from app.models import ProxySession
+from app.models import PendingSubmission, ProxySession
 
 DEFAULT_CACHE_REFRESH_HOURS: int = 6
 
@@ -172,6 +172,14 @@ class ProxyDatabase:
             summary_json {json_type} NOT NULL DEFAULT '{{}}',
             details_json {json_type} NOT NULL DEFAULT '{{}}',
             updated_at TEXT NOT NULL,
+            PRIMARY KEY (user_id, contest_id, submission_id)
+        );
+
+        CREATE TABLE IF NOT EXISTS pending_submissions (
+            user_id BIGINT NOT NULL,
+            contest_id BIGINT NOT NULL,
+            submission_id TEXT NOT NULL,
+            session_id BIGINT NOT NULL,
             PRIMARY KEY (user_id, contest_id, submission_id)
         );
 
@@ -809,6 +817,36 @@ class ProxyDatabase:
         if row is None:
             return None
         return _decode_json(row["summary_json"]), _decode_json(row["details_json"])
+
+    def enqueue_submission(self, submission: PendingSubmission) -> None:
+        """Регистрирует посылку для опроса и восстановления после перезапуска."""
+        with self._connect() as conn:
+            conn.execute(self._sql("""
+                INSERT INTO pending_submissions (user_id, contest_id, submission_id, session_id)
+                VALUES (%s, %s, %s, %s)
+                ON CONFLICT(user_id, contest_id, submission_id) DO NOTHING
+            """), (*submission.key, submission.session_id))
+
+    def list_pending_submissions(self, user_id: int | None = None) -> list[PendingSubmission]:
+        """Возвращает незавершённые посылки одного или всех пользователей."""
+        query = "SELECT user_id, session_id, contest_id, submission_id FROM pending_submissions"
+        params: tuple[int, ...] = ()
+        if user_id is not None:
+            query += " WHERE user_id = %s"
+            params = (user_id,)
+        with self._connect() as conn:
+            rows = conn.execute(self._sql(query), params).fetchall()
+        return [
+            PendingSubmission(int(row["user_id"]), int(row["session_id"]), int(row["contest_id"]), row["submission_id"])
+            for row in rows
+        ]
+
+    def finish_submission(self, submission: PendingSubmission) -> None:
+        """Снимает посылку с опроса после сохранения результата."""
+        with self._connect() as conn:
+            conn.execute(self._sql("""
+                DELETE FROM pending_submissions WHERE user_id = %s AND contest_id = %s AND submission_id = %s
+            """), submission.key)
 
     # ------------------------------------------------------------ Медиа
     def save_media(self, cache_key: str, content_type: str, data: bytes) -> None:
