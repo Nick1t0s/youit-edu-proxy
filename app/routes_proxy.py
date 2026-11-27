@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
-from fastapi import APIRouter, File, Form, Request, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from pydantic import ValidationError
 
@@ -19,13 +20,17 @@ from app.formatting import (
     render_rich_content,
 )
 from app.models import ProxySession, SubmitSolutionInput
+from app.page_refresh import handle_page_refresh_if_requested, is_refresh_request
 from app.sync_service import (
     build_contest_view_data,
     refresh_contest_cache,
     refresh_contest_dynamic_data,
+    refresh_page_catalog,
     refresh_problem_cache,
 )
 from app.upstream import UpstreamApiError, UpstreamAuthError, UpstreamError
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
@@ -40,9 +45,21 @@ class _NotAuthenticated(Exception):
 def _require_session(request: Request) -> ProxySession:
     sid = request.cookies.get(SESSION_COOKIE_NAME)
     if not sid:
+        if is_refresh_request(request):
+            raise HTTPException(
+                status_code=401,
+                detail="Unauthorized",
+                headers={"Cache-Control": "private, no-store"},
+            )
         raise _NotAuthenticated(str(request.url.path))
     sess = request.app.state.db.get_session(sid)
     if sess is None:
+        if is_refresh_request(request):
+            raise HTTPException(
+                status_code=401,
+                detail="Unauthorized",
+                headers={"Cache-Control": "private, no-store"},
+            )
         raise _NotAuthenticated(str(request.url.path))
     return sess
 
@@ -78,8 +95,20 @@ def _common_ctx(request: Request, session: ProxySession, active_nav: str) -> dic
     }
 
 
-def _render(request: Request, template: str, ctx: dict[str, Any], status_code: int = 200) -> HTMLResponse:
-    return request.app.state.templates.TemplateResponse(request, template, ctx, status_code=status_code)
+def _render(
+    request: Request,
+    template: str,
+    ctx: dict[str, Any],
+    status_code: int = 200,
+    *,
+    auto_refresh: bool = False,
+) -> HTMLResponse:
+    if auto_refresh:
+        ctx["cache_auto_refresh"] = True
+    response = request.app.state.templates.TemplateResponse(request, template, ctx, status_code=status_code)
+    if is_refresh_request(request):
+        response.headers["Cache-Control"] = "private, no-store"
+    return response
 
 
 def _find_block_by_code(blocks: list[dict[str, Any]], code: str) -> dict[str, Any] | None:
@@ -205,8 +234,15 @@ async def refresh_group_cache_route(request: Request, track_type: str, track_id:
 async def groups_page(request: Request) -> HTMLResponse:
     """Список учебных групп и индивидуальных треков пользователя (в стиле CF Groups)."""
     session = _require_session(request)
-    await _ensure_cache_populated(request, session)
     db = request.app.state.db
+    upstream = request.app.state.upstream
+    await handle_page_refresh_if_requested(
+        request,
+        session,
+        "groups",
+        lambda: refresh_page_catalog(db, upstream, session, "groups"),
+    )
+    await _ensure_cache_populated(request, session)
     ctx = _common_ctx(request, session, "groups")
     meta = ctx["cache_meta"] or {}
     tracks = meta.get("tracks") or []
@@ -268,15 +304,24 @@ async def groups_page(request: Request) -> HTMLResponse:
     ctx["tracks"] = enriched_tracks
     ctx["courses"] = meta.get("courses") or []
     ctx["recent_contests"] = all_contests[:5]
-    return _render(request, "groups.html", ctx)
+    return _render(request, "groups.html", ctx, auto_refresh=True)
 
 
 @router.get("/groups/{track_type}/{track_id}", response_class=HTMLResponse)
 async def group_contests_page(request: Request, track_type: str, track_id: int) -> HTMLResponse:
     """Список занятий (контестов) выбранной группы."""
     session = _require_session(request)
-    await _ensure_cache_populated(request, session)
     db = request.app.state.db
+    upstream = request.app.state.upstream
+    await handle_page_refresh_if_requested(
+        request,
+        session,
+        f"group:{track_type}:{track_id}",
+        lambda: refresh_page_catalog(
+            db, upstream, session, "contests", track=(track_type, track_id)
+        ),
+    )
+    await _ensure_cache_populated(request, session)
     ctx = _common_ctx(request, session, "groups")
     meta = ctx["cache_meta"] or {}
     track = next(
@@ -291,15 +336,22 @@ async def group_contests_page(request: Request, track_type: str, track_id: int) 
     ctx["track"] = track or {"type": track_type, "id": track_id, "name": f"Группа #{track_id}"}
     ctx["contest_rows"] = contest_rows
     ctx["all_tracks"] = meta.get("tracks") or []
-    return _render(request, "contests.html", ctx)
+    return _render(request, "contests.html", ctx, auto_refresh=True)
 
 
 @router.get("/contests", response_class=HTMLResponse)
 async def all_contests_page(request: Request, q: str = "") -> HTMLResponse:
     """Общий список всех занятий-контестов пользователя из кеша."""
     session = _require_session(request)
-    await _ensure_cache_populated(request, session)
     db = request.app.state.db
+    upstream = request.app.state.upstream
+    await handle_page_refresh_if_requested(
+        request,
+        session,
+        "contests",
+        lambda: refresh_page_catalog(db, upstream, session, "contests"),
+    )
+    await _ensure_cache_populated(request, session)
     ctx = _common_ctx(request, session, "contests")
     contests = db.list_contests(session.user_id)
     if q.strip():
@@ -316,15 +368,22 @@ async def all_contests_page(request: Request, q: str = "") -> HTMLResponse:
         for c in contests
     ]
     ctx["all_tracks"] = (ctx["cache_meta"] or {}).get("tracks") or []
-    return _render(request, "contests.html", ctx)
+    return _render(request, "contests.html", ctx, auto_refresh=True)
 
 
 @router.get("/homeworks", response_class=HTMLResponse)
 async def homeworks_page(request: Request, status: str = "all") -> HTMLResponse:
     """Список всех домашних заданий из кеша с прямыми ссылками на задачи-URL."""
     session = _require_session(request)
-    await _ensure_cache_populated(request, session)
     db = request.app.state.db
+    upstream = request.app.state.upstream
+    await handle_page_refresh_if_requested(
+        request,
+        session,
+        "homeworks",
+        lambda: refresh_page_catalog(db, upstream, session, "homeworks"),
+    )
+    await _ensure_cache_populated(request, session)
     ctx = _common_ctx(request, session, "homeworks")
     meta = ctx["cache_meta"] or {}
     homeworks = meta.get("homeworks") or []
@@ -373,13 +432,21 @@ async def homeworks_page(request: Request, status: str = "all") -> HTMLResponse:
     ctx["status_filter"] = status
     ctx["homeworks"] = rows
     ctx["hw_stats"] = meta.get("homeworks_stats") or {}
-    return _render(request, "homeworks.html", ctx)
+    return _render(request, "homeworks.html", ctx, auto_refresh=True)
 
 
 @router.get("/schedule", response_class=HTMLResponse)
 async def schedule_page(request: Request) -> HTMLResponse:
     """Расписание занятий из локального кеша."""
     session = _require_session(request)
+    db = request.app.state.db
+    upstream = request.app.state.upstream
+    await handle_page_refresh_if_requested(
+        request,
+        session,
+        "schedule",
+        lambda: refresh_page_catalog(db, upstream, session, "schedule"),
+    )
     await _ensure_cache_populated(request, session)
     ctx = _common_ctx(request, session, "schedule")
     meta = ctx["cache_meta"] or {}
@@ -389,15 +456,24 @@ async def schedule_page(request: Request) -> HTMLResponse:
         reverse=True,
     )
     ctx["calendar_days"] = days
-    return _render(request, "schedule.html", ctx)
+    return _render(request, "schedule.html", ctx, auto_refresh=True)
 
 
 @router.get("/contest/{session_id}", response_class=HTMLResponse)
 async def contest_problems_page(request: Request, session_id: int, filter: str = "all") -> HTMLResponse:
     """Меню выбора задач занятия (в стиле Codeforces Contest Problems)."""
     session = _require_session(request)
-    await _ensure_cache_populated(request, session)
     db = request.app.state.db
+    upstream = request.app.state.upstream
+    await handle_page_refresh_if_requested(
+        request,
+        session,
+        f"contest:{session_id}",
+        lambda: refresh_contest_dynamic_data(
+            db, upstream, session, session_id, strict=True
+        ),
+    )
+    await _ensure_cache_populated(request, session)
     contest = db.get_contest(session.user_id, session_id)
     if contest is None:
         return _render(
@@ -428,7 +504,7 @@ async def contest_problems_page(request: Request, session_id: int, filter: str =
             "lesson_count": sum(1 for b in blocks if not b["is_homework"]),
         }
     )
-    return _render(request, "contest_problems.html", ctx)
+    return _render(request, "contest_problems.html", ctx, auto_refresh=True)
 
 
 @router.post("/contest/{session_id}/refresh")
@@ -491,6 +567,69 @@ async def problem_page(request: Request, session_id: int, code: str) -> HTMLResp
     if blk["code"] != code:
         return RedirectResponse(url=f"/contest/{session_id}/problem/{blk['code']}", status_code=302)  # type: ignore[return-value]
 
+    target_code = blk["code"]
+    target_id = blk["id"]
+
+    if is_refresh_request(request):
+        async def _refresh_problem_target() -> None:
+            if blk["problem_id"] is not None:
+                await refresh_problem_cache(
+                    db, request.app.state.upstream, session, session_id, target_code, strict=True
+                )
+            elif blk["type"] == "test":
+                await refresh_contest_dynamic_data(
+                    db, request.app.state.upstream, session, session_id, strict=True
+                )
+                qs = None
+                if blk["block"].get("status") != "completed" and (blk["block"].get("test_total_questions") or 0) > 0:
+                    attempts = await request.app.state.upstream.get_my_test_attempts(
+                        session,
+                        view["lesson_id"],
+                        blk["id"],
+                        params=_lesson_query_params(view),
+                    )
+                    ordered_attempts = sorted(attempts or [], key=lambda a: int(a.get("id") or 0), reverse=True)
+                    target_attempt = next((a for a in ordered_attempts if not a.get("completed_at")), None) or (
+                        ordered_attempts[0] if ordered_attempts else None
+                    )
+                    if target_attempt:
+                        qs = await request.app.state.upstream.get_test_state(
+                            session,
+                            view["lesson_id"],
+                            int(target_attempt["id"]),
+                            blk["id"],
+                            params=_lesson_query_params(view),
+                        )
+                db.save_quiz_state(session.user_id, session_id, blk["id"], qs)
+            elif blk["type"] == "theory":
+                await refresh_contest_dynamic_data(
+                    db, request.app.state.upstream, session, session_id, strict=True
+                )
+
+        await handle_page_refresh_if_requested(
+            request, session, f"problem:{session_id}:{target_code}", _refresh_problem_target
+        )
+        contest = db.get_contest(session.user_id, session_id) or contest
+        view = build_contest_view_data(db, session.user_id, contest)
+        blocks = view["blocks"]
+        blk = _find_block_by_code(blocks, target_code) or next(
+            (b for b in blocks if str(b["id"]) == str(target_id)), None
+        )
+        if blk is None:
+            return _render(
+                request,
+                "error.html",
+                {
+                    **_common_ctx(request, session, "contests"),
+                    "contest": contest,
+                    "view": view,
+                    "all_blocks": blocks,
+                    "error_title": "Блок не найден",
+                    "error_message": f"Блок {target_code} в занятии #{session_id} не найден.",
+                },
+                status_code=404,
+            )
+
     idx = blocks.index(blk)
     prev_block = blocks[idx - 1] if idx > 0 else None
     next_block = blocks[idx + 1] if idx + 1 < len(blocks) else None
@@ -510,38 +649,14 @@ async def problem_page(request: Request, session_id: int, code: str) -> HTMLResp
 
     btype = blk["type"]
     if btype == "theory":
-        return _render(request, "theory.html", ctx)
+        return _render(request, "theory.html", ctx, auto_refresh=True)
 
     if btype == "test":
-        quiz_state = None
+        quiz_state = db.get_quiz_state(session.user_id, session_id, blk["id"])
         quiz_error = ""
-        if blk["block"].get("status") != "completed" and (blk["block"].get("test_total_questions") or 0) > 0:
-            try:
-                attempts = await request.app.state.upstream.get_my_test_attempts(
-                    session,
-                    view["lesson_id"],
-                    blk["id"],
-                    params=_lesson_query_params(view),
-                )
-                ordered_attempts = sorted(attempts or [], key=lambda a: int(a.get("id") or 0), reverse=True)
-                target_attempt = next((a for a in ordered_attempts if not a.get("completed_at")), None) or (
-                    ordered_attempts[0] if ordered_attempts else None
-                )
-                if target_attempt:
-                    quiz_state = await request.app.state.upstream.get_test_state(
-                        session,
-                        view["lesson_id"],
-                        int(target_attempt["id"]),
-                        blk["id"],
-                        params=_lesson_query_params(view),
-                    )
-            except UpstreamAuthError:
-                raise _NotAuthenticated(f"/contest/{session_id}/problem/{blk['code']}")
-            except UpstreamError as exc:
-                quiz_error = str(exc)
         ctx["quiz_state"] = quiz_state
         ctx["quiz_error"] = quiz_error
-        return _render(request, "quiz.html", ctx)
+        return _render(request, "quiz.html", ctx, auto_refresh=True)
 
     # task / manual_task / notebook
     prob = blk.get("problem") or {}
@@ -584,7 +699,7 @@ async def problem_page(request: Request, session_id: int, code: str) -> HTMLResp
             ),
         }
     )
-    return _render(request, "problem.html", ctx)
+    return _render(request, "problem.html", ctx, auto_refresh=True)
 
 
 def _lesson_query_params(view: dict[str, Any]) -> dict[str, Any]:
@@ -796,9 +911,18 @@ async def quiz_start(request: Request, session_id: int, code: str) -> RedirectRe
         return RedirectResponse(url=f"/contest/{session_id}", status_code=303)
     target = f"/contest/{session_id}/problem/{blk['code']}"
     try:
-        await request.app.state.upstream.start_test(
+        start_res = await request.app.state.upstream.start_test(
             session, view["lesson_id"], blk["id"], params=_lesson_query_params(view)
         )
+        attempt_id = int((start_res or {}).get("attempt_id") or 0)
+        if attempt_id:
+            try:
+                qs = await request.app.state.upstream.get_test_state(
+                    session, view["lesson_id"], attempt_id, blk["id"], params=_lesson_query_params(view)
+                )
+                db.save_quiz_state(session.user_id, session_id, blk["id"], qs)
+            except Exception:
+                logger.warning("Не удалось предзагрузить состояние теста после start", exc_info=True)
         return RedirectResponse(url=target, status_code=303)
     except UpstreamAuthError:
         raise _NotAuthenticated(target)
@@ -850,8 +974,24 @@ async def quiz_answer(request: Request, session_id: int, code: str) -> RedirectR
             payload,
             params=_lesson_query_params(view),
         )
-        if res.get("current_question") is None:
-            await refresh_contest_dynamic_data(db, request.app.state.upstream, session, session_id)
+        try:
+            if res.get("current_question") is None:
+                db.save_quiz_state(session.user_id, session_id, blk["id"], res)
+                await refresh_contest_dynamic_data(
+                    db, request.app.state.upstream, session, session_id, strict=False
+                )
+            else:
+                qs = await request.app.state.upstream.get_test_state(
+                    session,
+                    view["lesson_id"],
+                    attempt_id,
+                    blk["id"],
+                    params=_lesson_query_params(view),
+                )
+                db.save_quiz_state(session.user_id, session_id, blk["id"], qs or res)
+        except Exception:
+            logger.warning("Не удалось обновить кэш теста после answer", exc_info=True)
+            db.save_quiz_state(session.user_id, session_id, blk["id"], res)
         return RedirectResponse(url=target, status_code=303)
     except UpstreamAuthError:
         raise _NotAuthenticated(target)
@@ -868,8 +1008,15 @@ async def contest_status_page(
 ) -> HTMLResponse:
     """Страница всех посылок по занятию (CF Status)."""
     session = _require_session(request)
-    await _ensure_cache_populated(request, session)
     db = request.app.state.db
+    upstream = request.app.state.upstream
+    await handle_page_refresh_if_requested(
+        request,
+        session,
+        f"contest_status:{session_id}",
+        lambda: refresh_contest_dynamic_data(db, upstream, session, session_id, strict=True),
+    )
+    await _ensure_cache_populated(request, session)
     contest = db.get_contest(session.user_id, session_id)
     if contest is None:
         return _render(
@@ -906,15 +1053,22 @@ async def contest_status_page(
             "problem_filter": problem,
         }
     )
-    return _render(request, "contest_status.html", ctx)
+    return _render(request, "contest_status.html", ctx, auto_refresh=True)
 
 
 @router.get("/contest/{session_id}/standings", response_class=HTMLResponse)
 async def contest_standings_page(request: Request, session_id: int) -> HTMLResponse:
     """Таблица результатов занятия (CF Standings)."""
     session = _require_session(request)
-    await _ensure_cache_populated(request, session)
     db = request.app.state.db
+    upstream = request.app.state.upstream
+    await handle_page_refresh_if_requested(
+        request,
+        session,
+        f"contest_standings:{session_id}",
+        lambda: refresh_contest_dynamic_data(db, upstream, session, session_id, strict=True),
+    )
+    await _ensure_cache_populated(request, session)
     contest = db.get_contest(session.user_id, session_id)
     if contest is None:
         return _render(
@@ -945,15 +1099,22 @@ async def contest_standings_page(request: Request, session_id: int) -> HTMLRespo
             "students": students,
         }
     )
-    return _render(request, "contest_standings.html", ctx)
+    return _render(request, "contest_standings.html", ctx, auto_refresh=True)
 
 
 @router.get("/contest/{session_id}/statistics", response_class=HTMLResponse)
 async def contest_statistics_page(request: Request, session_id: int) -> HTMLResponse:
     """Сводная статистика решения задач по занятию."""
     session = _require_session(request)
-    await _ensure_cache_populated(request, session)
     db = request.app.state.db
+    upstream = request.app.state.upstream
+    await handle_page_refresh_if_requested(
+        request,
+        session,
+        f"contest_statistics:{session_id}",
+        lambda: refresh_contest_dynamic_data(db, upstream, session, session_id, strict=True),
+    )
+    await _ensure_cache_populated(request, session)
     contest = db.get_contest(session.user_id, session_id)
     if contest is None:
         return _render(
@@ -978,7 +1139,7 @@ async def contest_statistics_page(request: Request, session_id: int) -> HTMLResp
             "stats": stats,
         }
     )
-    return _render(request, "contest_statistics.html", ctx)
+    return _render(request, "contest_statistics.html", ctx, auto_refresh=True)
 
 
 def _find_contest_id_for_submission(
@@ -1033,26 +1194,32 @@ async def submission_detail_page(
             status_code=404,
         )
 
+    async def _refresh_sub() -> None:
+        sum_data = await request.app.state.upstream.get_submission(session, cid, submission_id)
+        det_data = await request.app.state.upstream.get_submission_details(session, cid, submission_id)
+        db.upsert_submission_detail(session.user_id, cid, submission_id, sum_data, det_data)
+
+    if is_refresh_request(request):
+        await handle_page_refresh_if_requested(
+            request, session, f"submission:{cid}:{submission_id}", _refresh_sub
+        )
+
     cached = db.get_submission_detail(session.user_id, cid, submission_id)
     summary: dict[str, Any] = {}
     details: dict[str, Any] = {}
     fetch_error = ""
-    need_fetch = cached is None
-    if cached is not None:
-        summary, details = cached
-        st_type = (summary.get("status") or {}).get("type")
-        if st_type == "pending":
-            need_fetch = True
 
-    if need_fetch:
+    if cached is None and not is_refresh_request(request):
         try:
-            summary = await request.app.state.upstream.get_submission(session, cid, submission_id)
-            details = await request.app.state.upstream.get_submission_details(session, cid, submission_id)
-            db.upsert_submission_detail(session.user_id, cid, submission_id, summary, details)
+            await _refresh_sub()
+            cached = db.get_submission_detail(session.user_id, cid, submission_id)
         except UpstreamAuthError:
             raise _NotAuthenticated(f"/contest/{session_id}/submission/{submission_id}")
         except UpstreamError as exc:
             fetch_error = str(exc)
+
+    if cached is not None:
+        summary, details = cached
 
     task_id = (summary.get("task") or {}).get("id")
     problem_code = next(
@@ -1089,7 +1256,7 @@ async def submission_detail_page(
             "fetch_error": fetch_error,
         }
     )
-    return _render(request, "submission_detail.html", ctx)
+    return _render(request, "submission_detail.html", ctx, auto_refresh=True)
 
 
 @router.get("/contest/{session_id}/submission/{submission_id}/status.json")
