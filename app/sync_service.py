@@ -5,13 +5,19 @@ from __future__ import annotations
 import asyncio
 from dataclasses import dataclass, field
 import logging
-from typing import Any
+from typing import Any, Literal
 
 from app.config import SYNC_CONCURRENCY, SYNC_REQUEST_TIMEOUT_SECONDS
 from app.db import ProxyDatabase
 from app.formatting import extract_media_refs
 from app.models import ProxySession
-from app.upstream import UpstreamApiError, UpstreamAuthError, UpstreamClient, UpstreamError
+from app.upstream import (
+    UpstreamApiError,
+    UpstreamAuthError,
+    UpstreamClient,
+    UpstreamError,
+    UpstreamNetworkError,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -83,6 +89,11 @@ class SyncManager:
                 status.running = False
                 status.finished = False
                 return {}
+            except (UpstreamNetworkError, UpstreamApiError) as exc:
+                status.error = str(exc)
+                status.running = False
+                status.finished = False
+                return {}
             except Exception as exc:  # noqa: BLE001
                 logger.exception("Сбой фоновой синхронизации кеша для user_id=%s", session.user_id)
                 status.error = str(exc) or "Не удалось обновить кеш"
@@ -92,6 +103,41 @@ class SyncManager:
 
         status.task = asyncio.create_task(_runner())
         return status
+
+    async def aclose(self) -> None:
+        """Отменяет активные фоновые задачи синхронизации и ожидает их завершения."""
+        tasks = [s.task for s in self._jobs.values() if s.task and not s.task.done()]
+        for t in tasks:
+            t.cancel()
+        if tasks:
+            await asyncio.gather(*tasks, return_exceptions=True)
+
+
+async def _gather_safe(*coros_or_futures: Any) -> list[Any]:
+    """Выполняет задачи параллельно; при исключении отменяет и дожидается остальные."""
+    tasks = [
+        t if isinstance(t, asyncio.Task) else asyncio.create_task(t)
+        for t in coros_or_futures
+    ]
+    if not tasks:
+        return []
+    try:
+        return await asyncio.gather(*tasks)
+    except BaseException:
+        for t in tasks:
+            if not t.done():
+                t.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
+        raise
+
+
+def _is_fatal_upstream_error(exc: Exception) -> bool:
+    """Проверяет, является ли ошибка сетевым сбоем, HTTP 429 или 5xx."""
+    if isinstance(exc, UpstreamNetworkError):
+        return True
+    if isinstance(exc, UpstreamApiError):
+        return exc.status_code == 429 or exc.status_code >= 500
+    return False
 
 
 def _derive_scope(session_ctx: dict[str, Any]) -> str | None:
@@ -290,6 +336,8 @@ async def _fetch_all_track_sessions(
     session: ProxySession,
     track_type: str,
     track_id: int,
+    *,
+    strict: bool = False,
 ) -> list[dict[str, Any]]:
     """Забирает все сессии трека по вкладкам list_status с пагинацией."""
     discovered: dict[int, dict[str, Any]] = {}
@@ -308,7 +356,9 @@ async def _fetch_all_track_sessions(
                 )
             except UpstreamAuthError:
                 raise
-            except UpstreamError:
+            except UpstreamError as exc:
+                if strict and _is_fatal_upstream_error(exc):
+                    raise
                 break
             items = resp.get("items") if isinstance(resp, dict) else (resp if isinstance(resp, list) else [])
             if not items:
@@ -327,6 +377,8 @@ async def _fetch_all_track_sessions(
 async def _fetch_calendar_sessions(
     upstream: UpstreamClient,
     session: ProxySession,
+    *,
+    strict: bool = False,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Забирает доступные месяцы календаря для обнаружения всех сессий уроков."""
     calendar_days: list[dict[str, Any]] = []
@@ -342,7 +394,9 @@ async def _fetch_calendar_sessions(
                 )
             except UpstreamAuthError:
                 raise
-            except UpstreamError:
+            except UpstreamError as exc:
+                if strict and _is_fatal_upstream_error(exc):
+                    raise
                 break
             days = data.get("lessons") or []
             if days:
@@ -368,13 +422,19 @@ async def _fetch_calendar_sessions(
     return calendar_days, list(sessions_found.values())
 
 
-async def _safe_call(coro: Any, default: Any) -> Any:
+async def _safe_call(coro: Any, default: Any, *, strict: bool = False) -> Any:
     """Выполняет запрос к upstream и подменяет некритичную ошибку на значение по умолчанию."""
     try:
         return await coro
     except UpstreamAuthError:
         raise
-    except UpstreamError:
+    except UpstreamError as exc:
+        if strict and _is_fatal_upstream_error(exc):
+            raise
+        if isinstance(exc, UpstreamApiError) and exc.status_code in (403, 404):
+            return default
+        if strict:
+            raise
         return default
 
 
@@ -452,6 +512,7 @@ async def _sync_one_problem(
     *,
     sem: asyncio.Semaphore,
     progress: SyncStatus | None = None,
+    strict: bool = False,
 ) -> tuple[int, set[tuple[str, int, str]]]:
     """Скачивает и кеширует условие одной задачи и возвращает ссылки на её медиа."""
     async with sem:
@@ -466,7 +527,14 @@ async def _sync_one_problem(
         except UpstreamAuthError:
             raise
         except UpstreamError as exc:
-            logger.warning("Пропущена задача %s: %s", problem_id, exc)
+            if strict and _is_fatal_upstream_error(exc):
+                raise
+            if isinstance(exc, UpstreamApiError) and exc.status_code in (403, 404):
+                logger.warning("Пропущена задача %s (код %s): %s", problem_id, exc.status_code, exc)
+            elif strict:
+                raise
+            else:
+                logger.warning("Пропущена задача %s: %s", problem_id, exc)
             if progress:
                 progress.done += 1
             return 0, set()
@@ -488,6 +556,7 @@ async def _sync_one_problem_subs(
     *,
     sem: asyncio.Semaphore,
     progress: SyncStatus | None = None,
+    strict: bool = False,
 ) -> None:
     """Скачивает и кеширует личные посылки пользователя по одной задаче."""
     async with sem:
@@ -506,8 +575,11 @@ async def _sync_one_problem_subs(
             db.upsert_problem_submissions(session.user_id, lesson_id, problem_id, payload)
         except UpstreamAuthError:
             raise
-        except UpstreamError:
-            pass
+        except UpstreamError as exc:
+            if strict and _is_fatal_upstream_error(exc):
+                raise
+            if not (isinstance(exc, UpstreamApiError) and exc.status_code in (403, 404)) and strict:
+                raise
         finally:
             if progress:
                 progress.done += 1
@@ -567,7 +639,7 @@ async def _sync_one_session(
         statistics_data: dict[str, Any] = {}
 
         if lesson_id > 0:
-            tasks_data, results_data, submissions_data, statistics_data = await asyncio.gather(
+            tasks_data, results_data, submissions_data, statistics_data = await _gather_safe(
                 _safe_call(
                     upstream.get_lesson_tasks(
                         session, lesson_id, assignment_id, sid, timeout=SYNC_REQUEST_TIMEOUT_SECONDS
@@ -593,6 +665,17 @@ async def _sync_one_session(
                     {},
                 ),
             )
+
+        existing_contest = db.get_contest(session.user_id, sid)
+        if existing_contest:
+            if not tasks_data and existing_contest.get("tasks"):
+                tasks_data = existing_contest["tasks"]
+            if not results_data and existing_contest.get("results"):
+                results_data = existing_contest["results"]
+            if not submissions_data and existing_contest.get("submissions"):
+                submissions_data = existing_contest["submissions"]
+            if not statistics_data and existing_contest.get("statistics"):
+                statistics_data = existing_contest["statistics"]
 
         db.upsert_contest(
             user_id=session.user_id,
@@ -648,7 +731,7 @@ async def _sync_sessions_and_assets(
         progress.done = 0
         progress.total = len(session_meta)
 
-    session_results = await asyncio.gather(
+    session_results = await _gather_safe(
         *(
             _sync_one_session(
                 db,
@@ -680,7 +763,7 @@ async def _sync_sessions_and_assets(
         progress.done = 0
         progress.total = len(problem_jobs)
 
-    problem_results = await asyncio.gather(
+    problem_results = await _gather_safe(
         *(
             _sync_one_problem(
                 db,
@@ -706,7 +789,7 @@ async def _sync_sessions_and_assets(
         progress.done = 0
         progress.total = len(sub_jobs) + len(media_jobs)
 
-    await asyncio.gather(
+    await _gather_safe(
         *(
             _sync_one_problem_subs(
                 db,
@@ -752,42 +835,70 @@ async def sync_all_cache(
 
     try:
         me = await upstream.get_me(session)
-        session.user = me
-        db.save_session(session)
+        if isinstance(me, dict):
+            session.user = me
+            db.update_session(session)
     except UpstreamAuthError:
         raise
     except UpstreamError as exc:
         logger.warning("Не удалось обновить профиль при синхронизации: %s", exc)
+        if _is_fatal_upstream_error(exc):
+            raise
+
+    existing_meta = db.get_user_cache_meta(session.user_id) or {}
+    existing_tracks = list(existing_meta.get("tracks") or [])
+    existing_details = {
+        (str(t.get("type") or "group"), int(t.get("id") or 0)): t.get("detail")
+        for t in existing_tracks
+        if t.get("detail")
+    }
 
     tracks_by_key: dict[tuple[str, int], dict[str, Any]] = {}
+    had_tracks_success = False
     for status in ("active", "archived"):
         try:
             items = await upstream.get_learning_tracks(
                 session, status, timeout=SYNC_REQUEST_TIMEOUT_SECONDS
             )
+            had_tracks_success = True
         except UpstreamAuthError:
             raise
-        except UpstreamError:
+        except UpstreamError as exc:
+            if _is_fatal_upstream_error(exc):
+                raise
             continue
-        for item in items or []:
+        track_list = items if isinstance(items, list) else ((items or {}).get("items") or [])
+        for item in track_list:
             ttype = str(item.get("type") or "group")
             tid = int(item.get("id") or 0)
             if tid <= 0:
                 continue
             item_copy = dict(item)
             item_copy["track_status"] = status
+            prev_detail = existing_details.get((ttype, tid))
+            if prev_detail and not item_copy.get("detail"):
+                item_copy["detail"] = prev_detail
             tracks_by_key[(ttype, tid)] = item_copy
 
     for grp in (session.user.get("groups") or []):
         gid = int(grp.get("id") or 0)
         if gid > 0 and ("group", gid) not in tracks_by_key:
+            prev_detail = existing_details.get(("group", gid))
             tracks_by_key[("group", gid)] = {
                 "type": "group",
                 "id": gid,
                 "name": grp.get("name") or f"Группа #{gid}",
                 "subjects": [],
                 "track_status": "active",
+                **({"detail": prev_detail} if prev_detail else {}),
             }
+
+    if not had_tracks_success and existing_tracks:
+        for t in existing_tracks:
+            ttype = str(t.get("type") or "group")
+            tid = int(t.get("id") or 0)
+            if (ttype, tid) not in tracks_by_key:
+                tracks_by_key[(ttype, tid)] = dict(t)
 
     tracks: list[dict[str, Any]] = []
     session_meta: dict[int, dict[str, Any]] = {}
@@ -805,7 +916,7 @@ async def sync_all_cache(
             pass
         tracks.append(enriched_track)
 
-        for item in await _fetch_all_track_sessions(upstream, session, ttype, tid):
+        for item in await _fetch_all_track_sessions(upstream, session, ttype, tid, strict=True):
             sid = int(item.get("id") or item.get("session_id") or 0)
             if sid > 0:
                 session_meta[sid] = {
@@ -821,7 +932,7 @@ async def sync_all_cache(
     if progress:
         progress.phase = "Загрузка календаря и домашних заданий..."
 
-    calendar_days, calendar_lessons = await _fetch_calendar_sessions(upstream, session)
+    calendar_days, calendar_lessons = await _fetch_calendar_sessions(upstream, session, strict=True)
     for les in calendar_lessons:
         sid = int(les.get("session_id") or 0)
         if sid <= 0:
@@ -843,6 +954,7 @@ async def sync_all_cache(
 
     all_homeworks: list[dict[str, Any]] = []
     seen_hw_ids: set[int] = set()
+    had_hw_success = False
     for hw_status in ("pending", "debt", "completed"):
         page = 1
         while page <= 10:
@@ -850,9 +962,12 @@ async def sync_all_cache(
                 hw_resp = await upstream.get_homeworks(
                     session, hw_status, page=page, page_size=50, timeout=SYNC_REQUEST_TIMEOUT_SECONDS
                 )
+                had_hw_success = True
             except UpstreamAuthError:
                 raise
-            except UpstreamError:
+            except UpstreamError as exc:
+                if _is_fatal_upstream_error(exc):
+                    raise
                 break
             items = hw_resp.get("items") or []
             for hw in items:
@@ -878,17 +993,33 @@ async def sync_all_cache(
                 break
             page += 1
 
+    if not had_hw_success and existing_meta.get("homeworks"):
+        all_homeworks = existing_meta["homeworks"]
+
     try:
         hw_stats = await upstream.get_homeworks_statistics(session, timeout=SYNC_REQUEST_TIMEOUT_SECONDS)
-    except UpstreamError:
-        hw_stats = {}
+    except UpstreamAuthError:
+        raise
+    except UpstreamError as exc:
+        if isinstance(exc, UpstreamApiError) and exc.status_code in (403, 404):
+            hw_stats = existing_meta.get("homeworks_stats") or {}
+        elif _is_fatal_upstream_error(exc):
+            raise
+        else:
+            hw_stats = existing_meta.get("homeworks_stats") or {}
 
     try:
         courses = await upstream.get_course_enrollments_my(session, timeout=SYNC_REQUEST_TIMEOUT_SECONDS)
-    except UpstreamError:
-        courses = []
+    except UpstreamAuthError:
+        raise
+    except UpstreamError as exc:
+        if isinstance(exc, UpstreamApiError) and exc.status_code in (403, 404):
+            courses = existing_meta.get("courses") or []
+        elif _is_fatal_upstream_error(exc):
+            raise
+        else:
+            courses = existing_meta.get("courses") or []
 
-    db.clear_user_contests_and_problems(session.user_id)
     contests_count, problems_count, media_count = await _sync_sessions_and_assets(
         db,
         upstream,
@@ -961,7 +1092,7 @@ async def sync_group_cache(
 
     tracks_by_key = {(track_type, track_id): updated_track}
     session_meta: dict[int, dict[str, Any]] = {}
-    for item in await _fetch_all_track_sessions(upstream, session, track_type, track_id):
+    for item in await _fetch_all_track_sessions(upstream, session, track_type, track_id, strict=True):
         sid = int(item.get("id") or item.get("session_id") or 0)
         if sid > 0:
             session_meta[sid] = {
@@ -1035,15 +1166,27 @@ async def refresh_problem_cache(
     session: ProxySession,
     session_id: int,
     code: str,
+    *,
+    strict: bool = False,
 ) -> dict[str, Any] | None:
     """Локально обновляет кеш одной задачи/слайда контеста без перекачивания других задач и групп."""
     contest = db.get_contest(session.user_id, session_id)
     if contest is None:
         return None
 
-    session_ctx = await upstream.get_lesson_session_context(
-        session, session_id, timeout=SYNC_REQUEST_TIMEOUT_SECONDS
-    )
+    try:
+        session_ctx = await upstream.get_lesson_session_context(
+            session, session_id, timeout=SYNC_REQUEST_TIMEOUT_SECONDS
+        )
+    except UpstreamAuthError:
+        raise
+    except UpstreamError as exc:
+        if strict and _is_fatal_upstream_error(exc):
+            raise
+        if strict and not (isinstance(exc, UpstreamApiError) and exc.status_code in (403, 404)):
+            raise
+        session_ctx = contest.get("session") or {}
+
     lesson = session_ctx.get("lesson") or {}
     assignment = session_ctx.get("assignment") or {}
     sess_obj = session_ctx.get("session") or {}
@@ -1054,18 +1197,20 @@ async def refresh_problem_cache(
     tasks_data: list[dict[str, Any]] | None = None
     results_data: dict[str, Any] | None = None
     if lesson_id > 0:
-        tasks_data, results_data = await asyncio.gather(
+        tasks_data, results_data = await _gather_safe(
             _safe_call(
                 upstream.get_lesson_tasks(
                     session, lesson_id, assignment_id, session_id, timeout=SYNC_REQUEST_TIMEOUT_SECONDS
                 ),
                 None,
+                strict=strict,
             ),
             _safe_call(
                 upstream.get_lesson_results(
                     session, lesson_id, assignment_id, session_id, timeout=SYNC_REQUEST_TIMEOUT_SECONDS
                 ),
                 None,
+                strict=strict,
             ),
         )
 
@@ -1105,6 +1250,7 @@ async def refresh_problem_cache(
             lesson_id,
             scope,
             sem=sem,
+            strict=strict,
         )
         media_jobs.update(prob_media)
         if lesson_id > 0 and target_blk["type"] == "task":
@@ -1117,10 +1263,12 @@ async def refresh_problem_cache(
                 assignment_id,
                 session_id,
                 sem=sem,
+                strict=strict,
             )
 
     if media_jobs:
-        await asyncio.gather(
+        force_media = False if strict else True
+        await _gather_safe(
             *(
                 _sync_one_media(
                     db,
@@ -1130,7 +1278,7 @@ async def refresh_problem_cache(
                     oid,
                     mid,
                     sem=sem,
-                    force=True,
+                    force=force_media,
                 )
                 for kind, oid, mid in media_jobs
             )
@@ -1146,51 +1294,84 @@ async def refresh_contest_dynamic_data(
     session_id: int,
     *,
     problem_id: int | None = None,
+    strict: bool = False,
 ) -> dict[str, Any] | None:
-    """Точечно обновляет посылки, результаты и статусы блоков контеста (без перезагрузки условий)."""
+    """Точечно обновляет посылки, результаты и статистику контеста с поддержкой строгого режима."""
     contest = db.get_contest(session.user_id, session_id)
     if contest is None:
         return None
     lesson_id = int(contest.get("lesson_id") or 0)
     assignment_id = contest.get("lesson_assignment_id")
 
-    session_ctx = None
+    async def _fetch_field(coro: Any) -> Any:
+        try:
+            return await coro
+        except UpstreamAuthError:
+            raise
+        except UpstreamError as exc:
+            if strict and _is_fatal_upstream_error(exc):
+                raise
+            if isinstance(exc, UpstreamApiError) and exc.status_code in (403, 404):
+                return None
+            if strict:
+                raise
+            return None
+
+    session_ctx = await _fetch_field(
+        upstream.get_lesson_session_context(session, session_id, timeout=SYNC_REQUEST_TIMEOUT_SECONDS)
+    )
+    if session_ctx:
+        lesson = session_ctx.get("lesson") or {}
+        assignment = session_ctx.get("assignment") or {}
+        sess_obj = session_ctx.get("session") or {}
+        lesson_id = int(lesson.get("id") or sess_obj.get("lesson_id") or lesson_id)
+        assignment_id = assignment.get("id") or sess_obj.get("lesson_assignment_id") or assignment_id
+
     tasks_data = None
     results_data = None
     submissions_data = None
     statistics_data = None
 
-    try:
-        session_ctx = await upstream.get_lesson_session_context(session, session_id)
-    except UpstreamApiError:
-        pass
     if lesson_id > 0:
-        try:
-            tasks_data = await upstream.get_lesson_tasks(session, lesson_id, assignment_id, session_id)
-        except UpstreamApiError:
-            pass
-        try:
-            results_data = await upstream.get_lesson_results(session, lesson_id, assignment_id, session_id)
-        except UpstreamApiError:
-            pass
-        try:
-            submissions_data = await upstream.get_lesson_submissions(
-                session, lesson_id, assignment_id, session_id, page=1, page_size=50
-            )
-        except UpstreamApiError:
-            pass
-        try:
-            statistics_data = await upstream.get_lesson_statistics(session, lesson_id, assignment_id, session_id)
-        except UpstreamApiError:
-            pass
-        if problem_id is not None:
-            try:
-                psubs = await upstream.get_problem_submissions(
-                    session, lesson_id, problem_id, assignment_id, session_id, page=1, page_size=20, only_my=True
+        tasks_data, results_data, submissions_data, statistics_data = await _gather_safe(
+            _fetch_field(
+                upstream.get_lesson_tasks(
+                    session, lesson_id, assignment_id, session_id, timeout=SYNC_REQUEST_TIMEOUT_SECONDS
                 )
+            ),
+            _fetch_field(
+                upstream.get_lesson_results(
+                    session, lesson_id, assignment_id, session_id, timeout=SYNC_REQUEST_TIMEOUT_SECONDS
+                )
+            ),
+            _fetch_field(
+                upstream.get_lesson_submissions(
+                    session, lesson_id, assignment_id, session_id, page=1, page_size=50, timeout=SYNC_REQUEST_TIMEOUT_SECONDS
+                )
+            ),
+            _fetch_field(
+                upstream.get_lesson_statistics(
+                    session, lesson_id, assignment_id, session_id, timeout=SYNC_REQUEST_TIMEOUT_SECONDS
+                )
+            ),
+        )
+
+        if problem_id is not None:
+            psubs = await _fetch_field(
+                upstream.get_problem_submissions(
+                    session,
+                    lesson_id,
+                    problem_id,
+                    assignment_id,
+                    session_id,
+                    page=1,
+                    page_size=20,
+                    only_my=True,
+                    timeout=SYNC_REQUEST_TIMEOUT_SECONDS,
+                )
+            )
+            if psubs is not None:
                 db.upsert_problem_submissions(session.user_id, lesson_id, problem_id, psubs)
-            except UpstreamApiError:
-                pass
 
     db.update_contest_dynamic(
         session.user_id,
@@ -1202,3 +1383,226 @@ async def refresh_contest_dynamic_data(
         statistics_data=statistics_data,
     )
     return db.get_contest(session.user_id, session_id)
+
+
+async def refresh_page_catalog(
+    db: ProxyDatabase,
+    upstream: UpstreamClient,
+    session: ProxySession,
+    section: Literal["groups", "homeworks", "schedule", "contests"],
+    *,
+    track: tuple[str, int] | None = None,
+) -> None:
+    """Точечно обновляет выбранную секцию каталога без изменения даты синхронизации."""
+    if section == "groups":
+        meta = db.get_user_cache_meta(session.user_id) or {}
+        existing_tracks = list(meta.get("tracks") or [])
+        existing_details = {
+            (str(t.get("type") or "group"), int(t.get("id") or 0)): t.get("detail")
+            for t in existing_tracks
+            if t.get("detail")
+        }
+
+        active_tracks, archived_tracks = await _gather_safe(
+            upstream.get_learning_tracks(session, "active", timeout=SYNC_REQUEST_TIMEOUT_SECONDS),
+            upstream.get_learning_tracks(session, "archived", timeout=SYNC_REQUEST_TIMEOUT_SECONDS),
+        )
+
+        tracks_by_key: dict[tuple[str, int], dict[str, Any]] = {}
+        for status_name, items in [("active", active_tracks), ("archived", archived_tracks)]:
+            track_list = items if isinstance(items, list) else ((items or {}).get("items") or [])
+            for item in track_list:
+                ttype = str(item.get("type") or "group")
+                tid = int(item.get("id") or 0)
+                if tid <= 0:
+                    continue
+                item_copy = dict(item)
+                item_copy["track_status"] = status_name
+                prev_detail = existing_details.get((ttype, tid))
+                if prev_detail and not item_copy.get("detail"):
+                    item_copy["detail"] = prev_detail
+                tracks_by_key[(ttype, tid)] = item_copy
+
+        for grp in (session.user.get("groups") or []):
+            gid = int(grp.get("id") or 0)
+            if gid > 0 and ("group", gid) not in tracks_by_key:
+                prev_detail = existing_details.get(("group", gid))
+                tracks_by_key[("group", gid)] = {
+                    "type": "group",
+                    "id": gid,
+                    "name": grp.get("name") or f"Группа #{gid}",
+                    "subjects": [],
+                    "track_status": "active",
+                    **({"detail": prev_detail} if prev_detail else {}),
+                }
+
+        sem = asyncio.Semaphore(SYNC_CONCURRENCY)
+
+        async def _fetch_detail(tt: str, ti: int, tr: dict[str, Any]) -> None:
+            async with sem:
+                try:
+                    det = await upstream.get_track_detail(
+                        session, tt, ti, timeout=SYNC_REQUEST_TIMEOUT_SECONDS
+                    )
+                    tr["detail"] = det
+                except UpstreamAuthError:
+                    raise
+                except UpstreamError:
+                    pass
+
+        await _gather_safe(
+            *(
+                _fetch_detail(ttype, tid, tr)
+                for (ttype, tid), tr in tracks_by_key.items()
+            )
+        )
+
+        tracks_list = list(tracks_by_key.values())
+        db.update_cache_catalog(session.user_id, tracks=tracks_list)
+        return
+
+    if section == "homeworks":
+        meta = db.get_user_cache_meta(session.user_id) or {}
+        all_homeworks: list[dict[str, Any]] = []
+        seen_hw_ids: set[int] = set()
+        for hw_status in ("pending", "debt", "completed"):
+            page = 1
+            while page <= 10:
+                hw_resp = await upstream.get_homeworks(
+                    session, hw_status, page=page, page_size=50, timeout=SYNC_REQUEST_TIMEOUT_SECONDS
+                )
+                items = hw_resp.get("items") or []
+                for hw in items:
+                    hid = int(hw.get("id") or 0)
+                    if hid not in seen_hw_ids:
+                        seen_hw_ids.add(hid)
+                        all_homeworks.append(hw)
+                total = int(hw_resp.get("total") or 0)
+                if page * 50 >= total or len(items) < 50:
+                    break
+                page += 1
+
+        try:
+            hw_stats = await upstream.get_homeworks_statistics(session, timeout=SYNC_REQUEST_TIMEOUT_SECONDS)
+        except UpstreamAuthError:
+            raise
+        except UpstreamError as exc:
+            if isinstance(exc, UpstreamApiError) and exc.status_code in (403, 404):
+                hw_stats = meta.get("homeworks_stats") or {}
+            else:
+                raise
+
+        db.update_cache_catalog(
+            session.user_id,
+            homeworks=all_homeworks,
+            homeworks_stats=hw_stats,
+        )
+        return
+
+    if section == "schedule":
+        calendar_days, _ = await _fetch_calendar_sessions(upstream, session, strict=True)
+        db.update_cache_catalog(
+            session.user_id,
+            calendar=calendar_days,
+        )
+        return
+
+    if section == "contests":
+        meta = db.get_user_cache_meta(session.user_id) or {}
+        tracks_to_check: list[tuple[str, int, str]] = []
+        known_tracks = meta.get("tracks") or []
+        tracks_by_key = {
+            (str(t.get("type") or "group"), int(t.get("id") or 0)): t.get("name") or ""
+            for t in known_tracks
+        }
+
+        if track is not None:
+            tname = tracks_by_key.get(track) or f"{track[0]}:{track[1]}"
+            tracks_to_check.append((track[0], track[1], tname))
+        else:
+            for t in known_tracks:
+                ttype = str(t.get("type") or "group")
+                tid = int(t.get("id") or 0)
+                if tid > 0:
+                    tracks_to_check.append((ttype, tid, t.get("name") or f"{ttype}:{tid}"))
+
+        sem = asyncio.Semaphore(SYNC_CONCURRENCY)
+
+        async def _sync_track_contests(ttype: str, tid: int, tname: str) -> None:
+            sessions_list = await _fetch_all_track_sessions(upstream, session, ttype, tid, strict=True)
+            for item in sessions_list:
+                sid = int(item.get("id") or item.get("session_id") or 0)
+                if sid <= 0:
+                    continue
+                existing_contest = db.get_contest(session.user_id, sid)
+                if existing_contest is not None:
+                    title = item.get("lesson_title") or item.get("custom_title") or existing_contest.get("title") or ""
+                    start_time = item.get("start_time") or existing_contest.get("start_time")
+                    end_time = item.get("end_time") or existing_contest.get("end_time")
+                    status = item.get("status") or existing_contest.get("status") or ""
+                    db.upsert_contest(
+                        user_id=session.user_id,
+                        session_id=sid,
+                        track_type=ttype,
+                        track_id=tid,
+                        track_name=tname,
+                        lesson_id=int(item.get("lesson_id") or existing_contest.get("lesson_id") or 0),
+                        lesson_assignment_id=item.get("lesson_assignment_id") or existing_contest.get("lesson_assignment_id"),
+                        title=title,
+                        start_time=start_time,
+                        end_time=end_time,
+                        status=status,
+                        session_data=existing_contest.get("session") or {},
+                        tasks_data=existing_contest.get("tasks") or [],
+                        results_data=existing_contest.get("results") or {},
+                        submissions_data=existing_contest.get("submissions") or {},
+                        statistics_data=existing_contest.get("statistics") or {},
+                    )
+                else:
+                    async with sem:
+                        try:
+                            ctx = await upstream.get_lesson_session_context(
+                                session, sid, timeout=SYNC_REQUEST_TIMEOUT_SECONDS
+                            )
+                        except UpstreamAuthError:
+                            raise
+                        except UpstreamError as exc:
+                            if _is_fatal_upstream_error(exc):
+                                raise
+                            continue
+                        lesson = ctx.get("lesson") or {}
+                        assignment = ctx.get("assignment") or {}
+                        sess_obj = ctx.get("session") or {}
+                        lesson_id = int(lesson.get("id") or sess_obj.get("lesson_id") or item.get("lesson_id") or 0)
+                        assignment_id = assignment.get("id") or sess_obj.get("lesson_assignment_id") or item.get("lesson_assignment_id")
+                        title = lesson.get("title") or item.get("lesson_title") or item.get("custom_title") or f"Занятие #{sid}"
+                        start_time = sess_obj.get("start_time") or item.get("start_time")
+                        end_time = sess_obj.get("end_time") or item.get("end_time")
+                        status = sess_obj.get("status") or item.get("status") or ""
+                        db.upsert_contest(
+                            user_id=session.user_id,
+                            session_id=sid,
+                            track_type=ttype,
+                            track_id=tid,
+                            track_name=tname,
+                            lesson_id=lesson_id,
+                            lesson_assignment_id=assignment_id,
+                            title=title,
+                            start_time=start_time,
+                            end_time=end_time,
+                            status=status,
+                            session_data=ctx,
+                            tasks_data=[],
+                            results_data={},
+                            submissions_data={},
+                            statistics_data={},
+                        )
+
+        await _gather_safe(
+            *(
+                _sync_track_contests(ttype, tid, tname)
+                for ttype, tid, tname in tracks_to_check
+            )
+        )
+        db.update_user_cache_counts(session.user_id)
+        return
