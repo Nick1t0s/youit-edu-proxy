@@ -1,0 +1,1 @@
+import{j as e}from"./mui-CAapIgeE.js";import{bi as r}from"./index-DQytr6Lw.js";import"./vendor-BYOhtk1D.js";import"./utils-ONDFnKRq.js";import"./katex-K7VgAQ9H.js";import"./charts-P6BmIj-I.js";const i=()=>e.jsx(r,{canRequestReports:!1,fillPage:!0,searchParamName:"reports_search",showTeacherFilter:!1,tabParamName:"reports_tab"});export{i as default};

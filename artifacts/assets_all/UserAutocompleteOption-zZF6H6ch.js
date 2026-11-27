@@ -1,0 +1,1 @@
+import{j as e}from"./mui-CAapIgeE.js";import{av as r}from"./index-DQytr6Lw.js";const o=({listItemProps:a,user:t})=>e.jsx("li",{...a,children:e.jsx(r,{src:t.avatar_url??void 0,name:`${t.last_name} ${t.first_name}`,secondaryText:`ID: ${t.id}`,sxInner:{minWidth:0},sxName:{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}})});export{o as U};

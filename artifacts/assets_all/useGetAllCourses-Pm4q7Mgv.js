@@ -1,0 +1,1 @@
+import{i as r,ei as u}from"./index-DQytr6Lw.js";const a=e=>{const s=e?.params;return r({queryKey:["courses",s],queryFn:()=>u.getAllCourses(s),refetchOnWindowFocus:!1,enabled:e?.enabled,staleTime:1e3*60*5,gcTime:1e3*60*30})};export{a as u};

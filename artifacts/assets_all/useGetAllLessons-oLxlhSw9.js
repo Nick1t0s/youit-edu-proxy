@@ -1,0 +1,1 @@
+import{i as r}from"./index-DQytr6Lw.js";import{l as o}from"./api-B8kgTT3N.js";const a=e=>{const s=e?.params;return r({queryKey:["lessons",s],queryFn:()=>o.getAllLessons(e?.params),refetchOnWindowFocus:!1,enabled:e?.enabled,staleTime:1e3*60*5,gcTime:1e3*60*30})};export{a as u};

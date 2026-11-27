@@ -1,0 +1,811 @@
+{
+ "path": "/lesson-sessions/899",
+ "final_url": "https://youit-edu.ru/lesson-sessions/899?lesson_blocks_tab=lesson&lesson_tab=main",
+ "title": "Занятие — YouIT",
+ "text": "Обучение\nМои занятия\nОлПрактика lvl 4. Семестр I — …\n22:38:25\nчт, 26 ноября\n14\nУченик\nН Я\nГлавная слайда\nЗадачи урока\nРезультаты\nПосылки\nСтатистика\nОбсуждение\nСлайды\nУрок\nДЗ\n01\nЗадача\nПерестановки ящиков\n02\nЗадача\nОдин случайный обмен\n03\nЗадача\nСтраница на месте\n04\nЗадача\nНомера для адресов\n05\nЗадача\nСередина списка\n06\nЗадача\nПять множителей\n07\nЗадача\nОдинаковая площадь\nСлайд 1 - задача\nПерестановки ящиков\nОграничения\nВремя на тест\nстандарт\nПамять на тест\nНе указано\nВвод\nСтандарт\nВывод\nСтандарт\nСтатистика\nРешило\n3/5 человек\nПоследняя посылка\nПользователь\nУсловие\nДжуди нужно расставить\nn ящиков так, чтобы числа на них шли по неубыванию. За действие можно поменять местами любые два ящика.\nПокажите любой способ выполнить задачу не более чем за\nn обменов. Минимальное число обменов искать не требуется. В этой задаче позиции нумеруются с\n0 до\nn−1.\nВходные данные\nЧисло\nn(1≤n≤3000), затем\nn чисел\na\ni\n(−10\n9\n≤a\ni\n≤10\n9\n). Повторы разрешены.\nВыходные данные\nСначала число обменов\np(0≤p≤n), затем\np строк с двумя индексами от\n0 до\nn−1. Обмены выполняются в указанном порядке.\nПримеры\nВходные данные\nСкопировать\n5\n5 2 5 1 4\nВыходные данные\nСкопировать\n2\n0 3\n2 4\nВходные данные\nСкопировать\n4\n1 2 2 4\nВыходные данные\nСкопировать\n0\nПримечание\nДля первого примера достаточно обменов\n(0,3) и\n(2,4). Во втором массив уже упорядочен.\nРедактор кода\nСвернуть\nЯзык\nC++\n1\n2\n3\n4\n5\n6\n7\n8\n⌄\n#include <bits/stdc++.h>\n\nusing namespace std;\n\nint main() {\n    }\n\nТерминал\nТест 1\nТест 2\nВходные данные\nЗапустить\nОтладка\nБыстрая сдача\nОтправка решения\nЯзык\nC++\nКод\n1\nДобавьте исходный код\nПрикрепите файл\nЗагрузите или перенесите 1 файл\nПеретащите файл сюда, или загрузите с компьютера. Разрешённые форматы: .py, .cpp, .cc, .cxx, .hpp, .h, .txt\nОтправить\nМои посылки по данной задаче\n№\nДата\nЯзык\nСтатус\nПройдено тестов\nПодробнее\n1\n2026-10-08\n19:00\nC++\nПринято\n92 / 92\nПерейти\n2",
+ "headings": [
+  "Обучение",
+  "Редактор кода"
+ ],
+ "storage": {
+  "local": {
+   "auth-storage": "{\"state\": {\"user\": {\"first_name\": \"Имя\", \"last_name\": \"Фамилия\", \"username\": \"user_103\", \"patronymic\": \"Отчество\", \"email\": \"student@example.com\", \"phone\": \"+70000000000\", \"phone2\": null, \"parent_full_name\": null, \"parent_phone\": null, \"email2\": null, \"gender\": null, \"city\": null, \"about\": null, \"birth_date\": null, \"telegram_nick\": null, \"role\": \"student\", \"weekly_workload_hours\": null, \"is_olympiad\": false, \"is_team_student\": false, \"work_schedule\": [], \"grade_levels\": null, \"student_class\": null, \"group_rate\": null, \"individual_rate\": null, \"subject_interests\": [], \"subject_expectations\": [], \"parent_ids\": [], \"roles\": [\"student\"], \"active_role\": \"student\", \"weekly_budget\": null, \"amocrm_profile_url\": null, \"id\": 103, \"is_active\": true, \"created_at\": \"2026-08-14T11:52:45.826994Z\", \"updated_at\": null, \"team_id\": \"103\", \"avatar_url\": null, \"active_group_sessions\": 0, \"active_individual_sessions\": 0, \"subject_shares\": [], \"educations\": [], \"achievements\": [], \"course_goals\": [], \"nearest_lesson\": null, \"groups\": [{\"id\": 23, \"name\": \"4 Сезона 2026. Параллель 6\"}, {\"id\": 76, \"name\": \"ОлПрактика lvl 4 v1 A\"}], \"individual_lessons\": [], \"children\": [], \"parents\": []}, \"isAuthenticated\": true, \"activeRole\": \"student\", \"pendingSession\": null, \"challengeId\": null}, \"version\": 0}",
+   "lastAuthCheck": "1795721899762",
+   "ui-storage": "{\"state\": {\"isSidebarOpen\": false, \"isLessonSlidesOpen\": true}, \"version\": 2}",
+   "youit:lesson-task-draft:v1:[103,\"student\",906,9024,7319,null]:submission": "{\"langid\": \"cpp\", \"codeText\": \"\"}",
+   "youit:lesson-task-draft:v1:[103,\"student\",931,9279,7482,null]:submission": "{\"langid\": \"cpp\", \"codeText\": \"\"}",
+   "youit:quick-chat-launcher:v1": "{\"left\": 1360, \"top\": 1041}",
+   "youit:quick-chat-window:v1": "{\"left\": 976, \"top\": 425, \"width\": 440, \"height\": 600}"
+  },
+  "session": {
+   "youit:chat-session:v1:103:student": "{\"isOpen\": false, \"conversationId\": null, \"threadRootId\": null, \"messageId\": null}"
+  }
+ },
+ "role": "student",
+ "calls": [
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/auth/session",
+   "status": 200,
+   "ms": 104,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:38:18 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "c0688df3-6a6b-4fe9-bc3b-b2fe32d922bb"
+   },
+   "respBody": "{\"message\": \"ok\", \"active_role\": \"student\", \"roles\": [\"student\"], \"role_selection_required\": false, \"user_id\": 103}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/users/me",
+   "status": 200,
+   "ms": 180,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:38:19 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "738e2c8a-d3c9-45b5-a7fb-7b2d87baa271"
+   },
+   "respBody": "{\"first_name\": \"Имя\", \"last_name\": \"Фамилия\", \"username\": \"user_103\", \"patronymic\": \"Отчество\", \"email\": \"student@example.com\", \"phone\": \"+70000000000\", \"phone2\": null, \"parent_full_name\": null, \"parent_phone\": null, \"email2\": null, \"gender\": null, \"city\": null, \"about\": null, \"birth_date\": null, \"telegram_nick\": null, \"role\": \"student\", \"weekly_workload_hours\": null, \"is_olympiad\": false, \"is_team_student\": false, \"work_schedule\": [], \"grade_levels\": null, \"student_class\": null, \"group_rate\": null, \"individual_rate\": null, \"subject_interests\": [], \"subject_expectations\": [], \"parent_ids\": [], \"roles\": [\"student\"], \"active_role\": \"student\", \"weekly_budget\": null, \"amocrm_profile_url\": null, \"id\": 103, \"is_active\": true, \"created_at\": \"2026-08-14T11:52:45.826994Z\", \"updated_at\": null, \"team_id\": \"103\", \"avatar_url\": null, \"active_group_sessions\": 0, \"active_individual_sessions\": 0, \"subject_shares\": [], \"educations\": [], \"achievements\": [], \"course_goals\": [], \"nearest_lesson\": null, \"groups\": [{\"id\": 23, \"name\": \"4 Сезона 2026. Параллель 6\"}, {\"id\": 76, \"name\": \"ОлПрактика lvl 4 v1 A\"}], \"individual_lessons\": [], \"children\": [], \"parents\": []}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/notifications-api/notifications/unread_count",
+   "status": 200,
+   "ms": 163,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-length": "19",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:38:19 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Origin",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "7236a2b5-3aa7-4b28-822d-2ff6ee6e94b6"
+   },
+   "respBody": "{\"unread_count\": 14}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/realtime/session",
+   "status": 200,
+   "ms": 163,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "459",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:38:19 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-ratelimit-remaining": "28"
+   },
+   "respBody": "{\"transport_mode\": \"centrifugo\", \"centrifugo_ws_url\": \"wss://youit-edu.ru/connection/websocket\", \"centrifugo_channel\": \"chat:user:103\", \"centrifugo_connection_token\": \"<REDACTED_JWT>\", \"centrifugo_subscription_token\": \"<REDACTED_JWT>\", \"token_expires_at\": \"2026-11-26T20:38:19.886728Z\", \"features\": {\"lesson_started\": true, \"track_chats\": true}}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/unread-summary",
+   "status": 200,
+   "ms": 165,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-length": "42",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:38:19 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   },
+   "respBody": "{\"unread_count\": 0, \"thread_unread_count\": 2}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/notifications-api/notifications?page=1&page_size=10",
+   "status": 200,
+   "ms": 165,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "819",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:38:19 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding, Origin",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "83c81eda-b075-4369-8688-bcd1dac7c40b"
+   },
+   "respBody": "{\"total\": 17, \"page\": 1, \"page_size\": 10, \"items\": [{\"id\": 61043, \"date\": \"2026-11-26T14:11:26.848885Z\", \"is_read\": true, \"type\": \"nearest_lesson_reminder\", \"context\": {\"lessonId\": 2099, \"sessionId\": 1523, \"startsAt\": \"2026-11-26T15:45:00Z\", \"groupId\": 76, \"groupName\": \"ОлПрактика lvl 4 v1 A\", \"campId\": null, \"subjectName\": \"ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"teacherId\": 1}}, {\"id\": 57728, \"date\": \"2026-11-19T13:57:40.106220Z\", \"is_read\": true, \"type\": \"nearest_lesson_reminder\", \"context\": {\"lessonId\": 2098, \"sessionId\": 1345, \"startsAt\": \"2026-11-19T15:45:00Z\", \"groupId\": 76, \"groupName\": \"ОлПрактика lvl 4 v1 A\", \"campId\": null, \"subjectName\": \"ОлПрактика lvl 4. Семестр I — 9. Перестановки и очереди при ограниченных действиях\", \"teacherId\": 1}}, {\"id\": 52997, \"date\": \"2026-11-12T13:46:36.978495Z\", \"is_read\": true, \"type\": \"nearest_lesson_reminder\", \"context\": {\"lessonId\": 2097, \"sessionId\": 1266, \"startsAt\": \"2026-11-12T15:45:00Z\", \"groupId\": 76, \"groupName\": \"ОлПрактика lvl 4 v1 A\", \"campId\": null, \"subjectName\": \"ОлПрактика lvl 4. Семестр I — 8. Состояние между событиями: обновление, восстановление, учёт\", \"teacherId\": 1}}, {\"id\": 49706, \"date\": \"2026-11-05T16:40:24.232734Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"Изображение\", \"kind\": \"group\"}}, {\"id\": 49708, \"date\": \"2026-11-05T16:40:24.219792Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"Изображение\", \"kind\": \"group\"}}, {\"id\": 49703, \"date\": \"2026-11-05T16:34:04.677410Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"мопс\", \"kind\": \"group\"}}, {\"id\": 49697, \"date\": \"2026-11-05T16:34:04.288128Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"мопс\", \"kind\": \"group\"}}, {\"id\": 49684, \"date\": \"2026-11-05T16:33:53.777569Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"Изображение\", \"kind\": \"group\"}}, {\"id\": 49693, \"date\": \"2026-11-05T16:33:53.731804Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"Изображение\", \"kind\": \"group\"}}, {\"id\": 49656, \"date\": \"2026-11-05T16:01:16.895505Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"хай хай\", \"kind\": \"group\"}}]}",
+   "error": null
+  },
+  {
+   "kind": "ws-open",
+   "method": "",
+   "url": "wss://youit-edu.ru/connection/websocket",
+   "status": null,
+   "ms": null,
+   "reqHeaders": null,
+   "reqBody": null,
+   "respHeaders": null,
+   "respBody": null,
+   "error": null
+  },
+  {
+   "kind": "ws-out",
+   "method": "",
+   "url": "wss://youit-edu.ru/connection/websocket",
+   "status": null,
+   "ms": null,
+   "reqHeaders": null,
+   "reqBody": "{\"connect\":{\"token\":\"<REDACTED_JWT>\",\"name\":\"js\"},\"id\":1}\n{\"subscribe\":{\"channel\":\"chat:user:103\",\"token\":\"<REDACTED_JWT>\",\"flag\":1},\"id\":2}",
+   "respHeaders": null,
+   "respBody": null,
+   "error": null
+  },
+  {
+   "kind": "ws-in",
+   "method": "",
+   "url": "wss://youit-edu.ru/connection/websocket",
+   "status": null,
+   "ms": null,
+   "reqHeaders": null,
+   "reqBody": null,
+   "respHeaders": null,
+   "respBody": "{\"id\":1,\"connect\":{\"client\":\"c29d4f50-4d65-4450-98f9-f5dc4b3077b5\",\"version\":\"5.4.9\",\"expires\":true,\"ttl\":3599,\"ping\":25,\"pong\":true}}\n{\"id\":2,\"subscribe\":{\"expires\":true,\"ttl\":3599}}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/lesson-sessions/899/thread",
+   "status": 200,
+   "ms": 395,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "412",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:38:20 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   },
+   "respBody": "{\"conversation_id\": 490, \"root_message\": {\"id\": 1276, \"conversation_id\": 490, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: ОлПрактика lvl 4. Семестр I — 4. Сортировки\", \"created_at\": \"2026-10-12T17:39:30.170370Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 899, \"lesson_id\": 931, \"title\": \"ОлПрактика lvl 4. Семестр I — 4. Сортировки\", \"start_time\": \"2026-10-08T15:45:00Z\"}, \"reactions\": [], \"review\": null}}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/lesson-sessions/899",
+   "status": 200,
+   "ms": 538,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:38:19 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "08f47ae0-b533-468b-a354-0dd9cf724a3a"
+   },
+   "respBody": "{\"assignment\": {\"id\": 1267, \"owner_type\": \"group\", \"owner_id\": 76, \"lesson_id\": 931, \"source_lesson_id\": 931, \"position\": 5, \"status\": \"active\", \"is_direct\": true, \"course_ids\": [], \"sessions\": [{\"id\": 899, \"lesson_assignment_id\": 1267, \"lesson_id\": 931, \"custom_title\": null, \"group_id\": 76, \"individual_track_id\": null, \"student_id\": null, \"start_time\": \"2026-10-08T15:45:00Z\", \"end_time\": \"2026-10-08T17:15:00Z\", \"teacher_id\": 1, \"status\": \"completed\"}]}, \"session\": {\"id\": 899, \"lesson_assignment_id\": 1267, \"lesson_id\": 931, \"custom_title\": null, \"group_id\": 76, \"individual_track_id\": null, \"student_id\": null, \"start_time\": \"2026-10-08T15:45:00Z\", \"end_time\": \"2026-10-08T17:15:00Z\", \"teacher_id\": 1, \"status\": \"completed\"}, \"lesson\": {\"id\": 931, \"title\": \"ОлПрактика lvl 4. Семестр I — 4. Сортировки\", \"description\": null, \"course_id\": 36, \"course_order\": 4, \"source_lesson_id\": null, \"parentLessonId\": null, \"is_copy\": false, \"recommended_sessions_count\": 1, \"estimated_duration_minutes\": null, \"minimum_duration_minutes\": null, \"created_at\": \"2026-09-17T15:53:39.437769Z\", \"updated_at\": \"2026-09-29T11:06:57.130571Z\", \"is_archived\": false, \"downloads_disabled\": false, \"lesson_downloads_disabled\": false, \"status\": \"In progress\", \"blocks_count\": 9, \"tags\": [], \"methodologists_fio\": [\"Витер Григорий Сергеевич\"], \"subject_shares\": [{\"subject_id\": 1, \"primary\": true, \"percentage\": 100.0, \"name\": \"Программирование\", \"id\": 830, \"lesson_id\": 931}], \"blocks\": [{\"title\": \"Перестановки ящиков\", \"description\": null, \"problem_id\": 7482, \"is_homework\": false, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9279, \"order\": 1, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Один случайный обмен\", \"description\": null, \"problem_id\": 7483, \"is_homework\": false, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9280, \"order\": 2, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Страница на месте\", \"description\": null, \"problem_id\": 7484, \"is_homework\": false, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9281, \"order\": 3, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Номера для адресов\", \"description\": null, \"problem_id\": 7485, \"is_homework\": false, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9282, \"order\": 4, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Середина списка\", \"description\": null, \"problem_id\": 7486, \"is_homework\": false, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9283, \"order\": 5, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Пять множителей\", \"description\": null, \"problem_id\": 7487, \"is_homework\": false, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9284, \"order\": 6, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Одинаковая площадь\", \"description\": null, \"problem_id\": 7488, \"is_homework\": false, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9285, \"order\": 7, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Два каталога\", \"description\": null, \"problem_id\": 7489, \"is_homework\": true, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9286, \"order\": 8, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Освещение улицы\", \"description\": null, \"problem_id\": 7490, \"is_homework\": true, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9287, \"order\": 9, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}]}}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/problems/7482?lesson_id=931&scope=group:76",
+   "status": 200,
+   "ms": 237,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:38:20 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "fab02eea-e8aa-45c7-a113-1931055f8b74"
+   },
+   "respBody": "{\"id\": 7482, \"taskHeaderData\": {\"title\": \"Перестановки ящиков\", \"shortTitle\": \"A\", \"djTaskId\": \"lvl-4-i-olympiad-practice-lvl4-sem1-04-sorting-les-586756-a79309\", \"contestId\": 689, \"statement\": \"Джуди нужно расставить $n$ ящиков так, чтобы числа на них шли по неубыванию. За действие можно поменять местами любые два ящика.\\n\\nПокажите любой способ выполнить задачу не более чем за $n$ обменов. Минимальное число обменов искать не требуется. В этой задаче позиции нумеруются с $0$ до $n-1$.\", \"input_format\": \"Число $n (1 \\\\le  n \\\\le  3000)$, затем $n$ чисел $a_i (-10^{9} \\\\le  a_i \\\\le  10^{9})$. Повторы разрешены.\", \"output_format\": \"Сначала число обменов $p (0 \\\\le  p \\\\le  n)$, затем $p$ строк с двумя индексами от $0$ до $n-1$. Обмены выполняются в указанном порядке.\", \"difficulty\": null, \"tags\": null, \"isHomework\": false, \"testTime\": null, \"statistics\": {\"solvedCount\": 3, \"totalCount\": 5, \"lastSent\": \"Пользователь\"}}, \"examples\": [{\"id\": 33505, \"inputData\": \"5\\r\\n5 2 5 1 4\\r\", \"outputData\": \"2\\r\\n0 3\\r\\n2 4\\r\", \"description\": null}, {\"id\": 33506, \"inputData\": \"4\\r\\n1 2 2 4\\r\", \"outputData\": \"0\\r\", \"description\": null}], \"note\": {\"title\": \"Note\", \"text\": \"Для первого примера достаточно обменов $(0,3)$ и $(2,4)$. Во втором массив уже упорядочен.\"}, \"files\": []}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/lesson-sessions/899",
+   "status": 200,
+   "ms": 322,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:38:20 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "cd0453aa-a800-411c-a6e6-5bb77b3c48a5"
+   },
+   "respBody": "{\"assignment\": {\"id\": 1267, \"owner_type\": \"group\", \"owner_id\": 76, \"lesson_id\": 931, \"source_lesson_id\": 931, \"position\": 5, \"status\": \"active\", \"is_direct\": true, \"course_ids\": [], \"sessions\": [{\"id\": 899, \"lesson_assignment_id\": 1267, \"lesson_id\": 931, \"custom_title\": null, \"group_id\": 76, \"individual_track_id\": null, \"student_id\": null, \"start_time\": \"2026-10-08T15:45:00Z\", \"end_time\": \"2026-10-08T17:15:00Z\", \"teacher_id\": 1, \"status\": \"completed\"}]}, \"session\": {\"id\": 899, \"lesson_assignment_id\": 1267, \"lesson_id\": 931, \"custom_title\": null, \"group_id\": 76, \"individual_track_id\": null, \"student_id\": null, \"start_time\": \"2026-10-08T15:45:00Z\", \"end_time\": \"2026-10-08T17:15:00Z\", \"teacher_id\": 1, \"status\": \"completed\"}, \"lesson\": {\"id\": 931, \"title\": \"ОлПрактика lvl 4. Семестр I — 4. Сортировки\", \"description\": null, \"course_id\": 36, \"course_order\": 4, \"source_lesson_id\": null, \"parentLessonId\": null, \"is_copy\": false, \"recommended_sessions_count\": 1, \"estimated_duration_minutes\": null, \"minimum_duration_minutes\": null, \"created_at\": \"2026-09-17T15:53:39.437769Z\", \"updated_at\": \"2026-09-29T11:06:57.130571Z\", \"is_archived\": false, \"downloads_disabled\": false, \"lesson_downloads_disabled\": false, \"status\": \"In progress\", \"blocks_count\": 9, \"tags\": [], \"methodologists_fio\": [\"Витер Григорий Сергеевич\"], \"subject_shares\": [{\"subject_id\": 1, \"primary\": true, \"percentage\": 100.0, \"name\": \"Программирование\", \"id\": 830, \"lesson_id\": 931}], \"blocks\": [{\"title\": \"Перестановки ящиков\", \"description\": null, \"problem_id\": 7482, \"is_homework\": false, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9279, \"order\": 1, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Один случайный обмен\", \"description\": null, \"problem_id\": 7483, \"is_homework\": false, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9280, \"order\": 2, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Страница на месте\", \"description\": null, \"problem_id\": 7484, \"is_homework\": false, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9281, \"order\": 3, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Номера для адресов\", \"description\": null, \"problem_id\": 7485, \"is_homework\": false, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9282, \"order\": 4, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Середина списка\", \"description\": null, \"problem_id\": 7486, \"is_homework\": false, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9283, \"order\": 5, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Пять множителей\", \"description\": null, \"problem_id\": 7487, \"is_homework\": false, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9284, \"order\": 6, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Одинаковая площадь\", \"description\": null, \"problem_id\": 7488, \"is_homework\": false, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9285, \"order\": 7, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Два каталога\", \"description\": null, \"problem_id\": 7489, \"is_homework\": true, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9286, \"order\": 8, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Освещение улицы\", \"description\": null, \"problem_id\": 7490, \"is_homework\": true, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9287, \"order\": 9, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}]}}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/lessons/931/tasks/7482/submissions?lesson_assignment_id=1267&session_id=899&page=1&page_size=10&test_submit=false&only_my=true",
+   "status": 200,
+   "ms": 218,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:38:20 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "cffb367c-ba8b-4a76-9f23-ee5f7f3d8a54"
+   },
+   "respBody": "{\"total\": 1, \"page\": 1, \"page_size\": 10, \"items\": [{\"id\": \"42868\", \"submissionNumber\": \"1\", \"when\": \"2026-10-08T16:00:00.390600Z\", \"time\": \"0.018 s\", \"language\": \"C++\", \"verdict\": {\"code\": \"correct\"}, \"status\": {\"type\": \"accepted\"}, \"result\": \"correct\", \"contestTime\": \"\", \"externalId\": null, \"score\": null, \"memory\": null, \"teamId\": \"103\", \"teamName\": \"Пользователь #42868\", \"student\": {\"id\": 103, \"name\": \"Пользователь #103\", \"teamId\": \"103\"}, \"task\": {\"id\": 7482, \"shortName\": \"A\", \"name\": \"Перестановки ящиков\", \"slug\": \"a\", \"link\": \"/problems/7482/a\"}, \"difficulty\": null, \"testsPassed\": 92, \"testsTotal\": 92}]}",
+   "error": null
+  }
+ ],
+ "clicks": [
+  {
+   "element": {
+    "href": "",
+    "idx": 1,
+    "role": "",
+    "tag": "button",
+    "text": "Развернуть меню",
+    "zone": "main"
+   },
+   "calls": 14,
+   "navigated": false,
+   "url_after": "https://youit-edu.ru/lesson-sessions/899?lesson_blocks_tab=lesson&lesson_tab=main"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 8,
+    "role": "tab",
+    "tag": "button",
+    "text": "Главная слайда",
+    "zone": "main"
+   },
+   "calls": 0,
+   "navigated": false,
+   "url_after": "https://youit-edu.ru/lesson-sessions/899?lesson_blocks_tab=lesson&lesson_tab=main"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 9,
+    "role": "tab",
+    "tag": "button",
+    "text": "Задачи урока",
+    "zone": "main"
+   },
+   "calls": 0,
+   "navigated": false,
+   "url_after": "https://youit-edu.ru/lesson-sessions/899?lesson_blocks_tab=lesson&lesson_tab=main"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 10,
+    "role": "tab",
+    "tag": "button",
+    "text": "Результаты",
+    "zone": "main"
+   },
+   "calls": 0,
+   "navigated": false,
+   "url_after": "https://youit-edu.ru/lesson-sessions/899?lesson_blocks_tab=lesson&lesson_tab=main"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 11,
+    "role": "tab",
+    "tag": "button",
+    "text": "Посылки",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <a href=\"/\" data-discover=\"true\" style=\"text-decoration: none;\">...</a> is not clickable at point (1392, 44). Other element would receive the click: <div ar"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 12,
+    "role": "tab",
+    "tag": "button",
+    "text": "Статистика",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiTab-root MuiTab-textColorPrimary Mui-selected css-1ld0z9b\" tabindex=\"0\" type=\"button\" role=\"tab\" aria-selected=\"true\">."
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 13,
+    "role": "tab",
+    "tag": "button",
+    "text": "Обсуждение",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiTab-root MuiTab-textColorPrimary css-1ld0z9b\" tabindex=\"-1\" type=\"button\" role=\"tab\" aria-selected=\"false\">...</button>"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 15,
+    "role": "tab",
+    "tag": "button",
+    "text": "Урок",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiTab-root MuiTab-textColorPrimary css-1ld0z9b\" tabindex=\"-1\" type=\"button\" role=\"tab\" aria-selected=\"false\">...</button>"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 16,
+    "role": "tab",
+    "tag": "button",
+    "text": "ДЗ",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiTab-root MuiTab-textColorPrimary css-1ld0z9b\" tabindex=\"-1\" type=\"button\" role=\"tab\" aria-selected=\"false\">...</button>"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 17,
+    "role": "",
+    "tag": "button",
+    "text": "01 Задача Перестановки ящиков",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiTab-root MuiTab-textColorPrimary css-1ld0z9b\" tabindex=\"-1\" type=\"button\" role=\"tab\" aria-selected=\"false\">...</button>"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 18,
+    "role": "",
+    "tag": "button",
+    "text": "02 Задача Один случайный обмен",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary M"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 19,
+    "role": "",
+    "tag": "button",
+    "text": "03 Задача Страница на месте",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiTab-root MuiTab-textColorPrimary Mui-selected css-1ld0z9b\" tabindex=\"0\" type=\"button\" role=\"tab\" aria-selected=\"true\">."
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 20,
+    "role": "",
+    "tag": "button",
+    "text": "04 Задача Номера для адресов",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiTab-root MuiTab-textColorPrimary css-1ld0z9b\" tabindex=\"-1\" type=\"button\" role=\"tab\" aria-selected=\"false\">...</button>"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 21,
+    "role": "",
+    "tag": "button",
+    "text": "05 Задача Середина списка",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root css-1skodk2\" tabindex=\"0\" type=\"button\" aria-label=\"Слайд 1: Перестановки ящиков\" aria-current=\"step\">...</button> is not "
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 22,
+    "role": "",
+    "tag": "button",
+    "text": "06 Задача Пять множителей",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root css-1skodk2\" tabindex=\"0\" type=\"button\" aria-label=\"Слайд 2: Один случайный обмен\">...</button> is not clickable at point "
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 23,
+    "role": "",
+    "tag": "button",
+    "text": "07 Задача Одинаковая площадь",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root css-1skodk2\" tabindex=\"0\" type=\"button\" aria-label=\"Слайд 3: Страница на месте\">...</button> is not clickable at point (41"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 24,
+    "role": "",
+    "tag": "button",
+    "text": "Предыдущий слайд",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root css-1skodk2\" tabindex=\"0\" type=\"button\" aria-label=\"Слайд 4: Номера для адресов\">...</button> is not clickable at point (4"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 25,
+    "role": "",
+    "tag": "button",
+    "text": "Следующий слайд",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root css-1skodk2\" tabindex=\"0\" type=\"button\" aria-label=\"Слайд 5: Середина списка\">...</button> is not clickable at point (413,"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 26,
+    "role": "",
+    "tag": "button",
+    "text": "Открыть панель",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root css-1skodk2\" tabindex=\"0\" type=\"button\" aria-label=\"Слайд 6: Пять множителей\">...</button> is not clickable at point (413,"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 27,
+    "role": "",
+    "tag": "button",
+    "text": "Маркер (P)",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root css-1skodk2\" tabindex=\"0\" type=\"button\" aria-label=\"Слайд 7: Одинаковая площадь\">...</button> is not clickable at point (4"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 28,
+    "role": "",
+    "tag": "button",
+    "text": "Указка (Q)",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary M"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 29,
+    "role": "",
+    "tag": "button",
+    "text": "Стрелка (A)",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary M"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 30,
+    "role": "",
+    "tag": "button",
+    "text": "Ластик (E)",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-u77y36\" tabindex=\"0\" type=\"button\" aria-label=\"Открыть панель\">...</button"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 31,
+    "role": "",
+    "tag": "button",
+    "text": "Очистить рисунок",
+    "zone": "main"
+   },
+   "error": "Message: element not interactable\n  (Session info: chrome=157.0.8103.50); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#element"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 32,
+    "role": "",
+    "tag": "button",
+    "text": "Текущий цвет: Красный",
+    "zone": "main"
+   },
+   "error": "Message: element not interactable\n  (Session info: chrome=157.0.8103.50); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#element"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 33,
+    "role": "",
+    "tag": "button",
+    "text": "Показать шорткаты",
+    "zone": "main"
+   },
+   "error": "Message: element not interactable\n  (Session info: chrome=157.0.8103.50); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#element"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 34,
+    "role": "",
+    "tag": "button",
+    "text": "Скопировать",
+    "zone": "main"
+   },
+   "error": "Message: element not interactable\n  (Session info: chrome=157.0.8103.50); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#element"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 38,
+    "role": "",
+    "tag": "button",
+    "text": "Свернуть",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary M"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 39,
+    "role": "combobox",
+    "tag": "div",
+    "text": "C++",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary M"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 40,
+    "role": "",
+    "tag": "button",
+    "text": "Включить тёмную тему",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary M"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 41,
+    "role": "tab",
+    "tag": "button",
+    "text": "Тест 1",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary M"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 42,
+    "role": "tab",
+    "tag": "button",
+    "text": "Тест 2",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeSmall MuiButton-textSizeSmall MuiButton-colorPrimary Mui"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 44,
+    "role": "",
+    "tag": "button",
+    "text": "Закрыть выбранный тест",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall editor-theme-toggle css-epjah8\" tabindex=\"0\" type=\"button\" aria-label=\"Включить"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 45,
+    "role": "",
+    "tag": "button",
+    "text": "Запустить",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiTab-root MuiTab-textColorPrimary Mui-selected css-1p7hsou\" tabindex=\"0\" type=\"button\" role=\"tab\" aria-selected=\"true\" i"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 46,
+    "role": "",
+    "tag": "button",
+    "text": "Отладка",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiTab-root MuiTab-textColorPrimary css-1p7hsou\" tabindex=\"-1\" type=\"button\" role=\"tab\" aria-selected=\"false\" id=\"«r2g»-ta"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 47,
+    "role": "",
+    "tag": "button",
+    "text": "Быстрая сдача",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-xz9haa\" tabindex=\"0\" type=\"button\" aria-label=\"Добавить тест\">...</button> "
+  },
+  {
+   "element": {
+    "href": "#",
+    "idx": 51,
+    "role": "",
+    "tag": "a",
+    "text": "1",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-co"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 52,
+    "role": "",
+    "tag": "button",
+    "text": "Перейти",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <div tabindex=\"0\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-labelledby=\"«r2n» «r2n»-select\" id=\"«r2n»-select\" class=\"MuiSelect-sele"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 53,
+    "role": "",
+    "tag": "button",
+    "text": "2",
+    "zone": "main"
+   },
+   "error": "Message: element click intercepted: Element <button class=\"MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall editor-theme-toggle css-afcvso\" tabindex=\"0\" type=\"button\" aria-label=\"Включить"
+  }
+ ],
+ "crawled_at": "2026-11-26T19:39:13.647586+00:00"
+}

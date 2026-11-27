@@ -1,0 +1,1 @@
+import{i as n,bF as t}from"./index-DQytr6Lw.js";const s=e=>["users","events","calendar",e],r=e=>n({queryKey:[...s(e.userId),e.month_offset,e.event_types,e.group_id,e.group_ids,e.only_active_goals,e.include_archived,e.year],queryFn:()=>t.getEventsCalendarByUserId(e),enabled:!!e?.userId,staleTime:1e3*60*5});export{s as a,r as u};

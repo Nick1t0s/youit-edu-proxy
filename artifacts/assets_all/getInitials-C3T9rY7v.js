@@ -1,0 +1,1 @@
+const r=t=>{if(typeof t=="string")return t.trim().split(/\s+/).slice(0,2).map(i=>i[0]?.toUpperCase()).join("");const s=t,e=s.first_name?.[0]||"",n=s.last_name?.[0]||"";return`${e}${n}`.toUpperCase()};export{r as g};

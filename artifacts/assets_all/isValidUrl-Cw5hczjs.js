@@ -1,0 +1,1 @@
+const e=new Set(["http:","https:"]),l=r=>{const n=r.trim();if(!n)return null;try{const t=new URL(n);return!e.has(t.protocol)||t.username||t.password?null:t.href}catch{return null}},s=r=>l(r)!==null;export{l as g,s as i};

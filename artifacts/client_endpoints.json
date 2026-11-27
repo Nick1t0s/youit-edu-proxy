@@ -1,0 +1,5927 @@
+[
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/auth/login",
+    "count": 1,
+    "functions": [],
+    "sample_args": "t, {\n     allowDuringAuthTransition: !0,\n     headers: {\n      \"Content-Type\": \"application/x-www-form-urlencoded\"\n     }\n    }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/auth/logout",
+    "count": 1,
+    "functions": [],
+    "sample_args": "void 0, {\n    allowDuringAuthTransition: !0\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/auth/password-reset/confirm",
+    "count": 1,
+    "functions": [],
+    "sample_args": "e",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/auth/password-reset/request",
+    "count": 1,
+    "functions": [],
+    "sample_args": "e",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/auth/refresh_token",
+    "count": 1,
+    "functions": [],
+    "sample_args": "void 0, {\n    allowDuringAuthTransition: !0\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/auth/session",
+    "count": 1,
+    "functions": [
+      "getRoleSession"
+    ],
+    "sample_args": "V0",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/auth/sessions",
+    "count": 1,
+    "functions": [
+      "getSessions"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/auth/sessions/{e}",
+    "count": 1,
+    "functions": [
+      "revokeSession"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/auth/switch-role",
+    "count": 1,
+    "functions": [
+      "switchRole"
+    ],
+    "sample_args": "e, V0",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/auth/users/{e}/password-reset",
+    "count": 1,
+    "functions": [
+      "resetPasswordByManager"
+    ],
+    "sample_args": "{\n    new_password: t\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/calendar/conference-rooms",
+    "count": 1,
+    "functions": [
+      "getConferenceRooms"
+    ],
+    "sample_args": "{params:{search:e}}",
+    "source_files": [
+      "useGetCalendarEvents-PL4u0OVS.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/calendar/conference-rooms",
+    "count": 1,
+    "functions": [
+      "createConferenceRoom"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "useGetCalendarEvents-PL4u0OVS.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/calendar/conference-rooms/{e.roomId}",
+    "count": 1,
+    "functions": [
+      "updateConferenceRoom"
+    ],
+    "sample_args": "e.data",
+    "source_files": [
+      "useGetCalendarEvents-PL4u0OVS.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/calendar/conflicts/preview",
+    "count": 1,
+    "functions": [
+      "previewConflicts"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "useGetCalendarEvents-PL4u0OVS.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/calendar/events",
+    "count": 1,
+    "functions": [
+      "getEvents"
+    ],
+    "sample_args": "{params:e,paramsSerializer:{indexes:null}}",
+    "source_files": [
+      "useGetCalendarEvents-PL4u0OVS.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/calendar/events",
+    "count": 1,
+    "functions": [
+      "createEvent"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "useGetCalendarEvents-PL4u0OVS.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/calendar/events/{e.eventId}",
+    "count": 1,
+    "functions": [
+      "updateEvent"
+    ],
+    "sample_args": "e.data, {params:{scope:e.scope}}",
+    "source_files": [
+      "useGetCalendarEvents-PL4u0OVS.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/calendar/events/{e.eventId}/{e.action}",
+    "count": 1,
+    "functions": [
+      "runEventAction"
+    ],
+    "sample_args": "{scope:e.scope,reason:e.reason}",
+    "source_files": [
+      "useGetCalendarEvents-PL4u0OVS.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/calendar/events/{e}",
+    "count": 1,
+    "functions": [
+      "getEvent"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "useGetCalendarEvents-PL4u0OVS.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/calendar/events/{e}/changes",
+    "count": 1,
+    "functions": [
+      "getChanges"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "useGetCalendarEvents-PL4u0OVS.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/calendar/layers",
+    "count": 1,
+    "functions": [
+      "getLayers"
+    ],
+    "sample_args": "{params:e,paramsSerializer:{indexes:null}}",
+    "source_files": [
+      "useGetCalendarEvents-PL4u0OVS.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/calendar/rates/{e.ownerType}/{e.ownerId}/{e.teacherId}",
+    "count": 1,
+    "functions": [
+      "getTrackRates"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "useGetCalendarEvents-PL4u0OVS.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/camps/",
+    "count": 1,
+    "functions": [
+      "getAllCamps"
+    ],
+    "sample_args": "{params:{page:e?.page??1,page_size:e?.page_size??12,search:e?.search??\"\",is_archived:e?.is_archived??!1,student_id:e?.student_id,status:e?.status}}",
+    "source_files": [
+      "api-DyV9DQLN.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/camps/",
+    "count": 1,
+    "functions": [
+      "createCamp"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "api-DyV9DQLN.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/camps/{e}",
+    "count": 1,
+    "functions": [
+      "deleteCampById"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "api-DyV9DQLN.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/camps/{e}",
+    "count": 1,
+    "functions": [
+      "getCampById"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "api-DyV9DQLN.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/camps/{e}",
+    "count": 1,
+    "functions": [
+      "updateCamp"
+    ],
+    "sample_args": "s",
+    "source_files": [
+      "api-DyV9DQLN.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/camps/{e}/groups/",
+    "count": 1,
+    "functions": [
+      "createCampByGroups"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/camps/{e}/intensive/reports",
+    "count": 1,
+    "functions": [
+      "getIntensiveCampReports"
+    ],
+    "sample_args": "{params:s}",
+    "source_files": [
+      "api-DyV9DQLN.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/camps/{t}/groups/",
+    "count": 1,
+    "functions": [
+      "getGroupByCampById"
+    ],
+    "sample_args": "{\n    params: n\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/camps/{t}/groups/{n}",
+    "count": 1,
+    "functions": [
+      "deleteCampGroupById"
+    ],
+    "sample_args": "{\n    params: {\n     archive: r\n    }\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/camps/{t}/groups/{n}",
+    "count": 1,
+    "functions": [
+      "updateCampGroupById"
+    ],
+    "sample_args": "r",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/camps/{t}/groups/{n}/participants/{r}",
+    "count": 1,
+    "functions": [
+      "removeCampParticipantByGroup"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/camps/{t}/groups/{n}/participants/{r}",
+    "count": 1,
+    "functions": [
+      "addCampParticipantByGroup"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/chat-api/chat/conversations",
+    "count": 1,
+    "functions": [
+      "getConversations"
+    ],
+    "sample_args": "{\n   params: e\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/chat-api/chat/conversations",
+    "count": 1,
+    "functions": [
+      "createConversation"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/chat-api/chat/conversations/candidates",
+    "count": 1,
+    "functions": [
+      "getConversationCandidates"
+    ],
+    "sample_args": "{\n   params: e\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/chat-api/chat/conversations/lookup",
+    "count": 1,
+    "functions": [
+      "lookupConversation"
+    ],
+    "sample_args": "{\n   params: e\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/chat-api/chat/conversations/{e}",
+    "count": 1,
+    "functions": [
+      "deleteConversation"
+    ],
+    "sample_args": "{\n   params: t\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/chat-api/chat/conversations/{e}",
+    "count": 1,
+    "functions": [
+      "getConversation"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/chat-api/chat/conversations/{e}/messages",
+    "count": 2,
+    "functions": [
+      "getMessages",
+      "getThreadMessages"
+    ],
+    "sample_args": "{\n    params: t\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/chat-api/chat/conversations/{e}/messages",
+    "count": 1,
+    "functions": [
+      "sendMessage"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/chat-api/chat/conversations/{e}/messages/media",
+    "count": 1,
+    "functions": [
+      "sendMessageWithMedia"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/chat-api/chat/conversations/{e}/messages/search",
+    "count": 1,
+    "functions": [
+      "searchMessages"
+    ],
+    "sample_args": "{\n    params: t\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/chat-api/chat/conversations/{e}/messages/{t}",
+    "count": 1,
+    "functions": [
+      "deleteMessage"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/chat-api/chat/conversations/{e}/messages/{t}",
+    "count": 1,
+    "functions": [
+      "getMessage"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/chat-api/chat/conversations/{e}/messages/{t}",
+    "count": 1,
+    "functions": [
+      "editMessage"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/chat-api/chat/conversations/{e}/messages/{t}/reactions/{encodeURIComponent(n)}",
+    "count": 1,
+    "functions": [
+      "removeReaction"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/chat-api/chat/conversations/{e}/messages/{t}/reactions/{encodeURIComponent(n)}",
+    "count": 1,
+    "functions": [
+      "addReaction"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/chat-api/chat/conversations/{e}/notifications",
+    "count": 1,
+    "functions": [
+      "updateConversationNotifications"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/chat-api/chat/conversations/{e}/participants",
+    "count": 1,
+    "functions": [
+      "getConversationParticipants"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/chat-api/chat/conversations/{e}/participants",
+    "count": 1,
+    "functions": [
+      "addConversationParticipant"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/chat-api/chat/conversations/{e}/participants/{t}",
+    "count": 1,
+    "functions": [
+      "removeConversationParticipant"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/chat-api/chat/conversations/{e}/participants/{t}/permissions",
+    "count": 1,
+    "functions": [
+      "updateConversationParticipantPermissions"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/chat-api/chat/conversations/{e}/participants/{t}/role",
+    "count": 1,
+    "functions": [
+      "updateConversationParticipantRole"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/chat-api/chat/conversations/{e}/read",
+    "count": 1,
+    "functions": [
+      "markConversationRead"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/chat-api/chat/conversations/{e}/reviews",
+    "count": 1,
+    "functions": [
+      "getConversationReviews"
+    ],
+    "sample_args": "{\n    params: t\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/chat-api/chat/conversations/{e}/status",
+    "count": 1,
+    "functions": [
+      "updateConversationStatus"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/chat-api/chat/conversations/{e}/threads/{t}/read",
+    "count": 1,
+    "functions": [
+      "markThreadRead"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/chat-api/chat/lesson-sessions/{e}/reviews",
+    "count": 1,
+    "functions": [
+      "getLessonSessionReviews"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/chat-api/chat/lesson-sessions/{e}/thread",
+    "count": 1,
+    "functions": [
+      "getLessonSessionThread"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/chat-api/chat/lesson-sessions/{e}/thread",
+    "count": 1,
+    "functions": [
+      "startLessonSessionThread"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/chat-api/chat/participant-roles",
+    "count": 1,
+    "functions": [
+      "getParticipantRoles"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/chat-api/chat/permissions",
+    "count": 1,
+    "functions": [
+      "getPermissions"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/chat-api/chat/realtime/session",
+    "count": 1,
+    "functions": [
+      "getRealtimeSession"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/chat-api/chat/support",
+    "count": 1,
+    "functions": [
+      "getSupportChat"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/chat-api/chat/support/ticket-categories",
+    "count": 1,
+    "functions": [
+      "getSupportTicketCategories"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/chat-api/chat/support/tickets",
+    "count": 1,
+    "functions": [
+      "getSupportTickets"
+    ],
+    "sample_args": "{\n   params: e\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/chat-api/chat/support/tickets",
+    "count": 1,
+    "functions": [
+      "createSupportTicket"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/chat-api/chat/support/tickets/{e}",
+    "count": 1,
+    "functions": [
+      "getSupportTicket"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/chat-api/chat/support/tickets/{e}/close",
+    "count": 1,
+    "functions": [
+      "closeSupportTicket"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/chat-api/chat/support/tickets/{e}/reopen",
+    "count": 1,
+    "functions": [
+      "reopenSupportTicket"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Chat",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/chat-api/chat/unread-summary",
+    "count": 1,
+    "functions": [
+      "getUnreadSummary"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "sendBeacon/fetch",
+    "method": "POST",
+    "full_path": "/api/client-errors",
+    "count": 1,
+    "functions": [
+      "hF (client error telemetry)"
+    ],
+    "sample_args": "JSON payload (componentStack / error), {credentials:\"same-origin\",keepalive:true}",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/contests/submissions/queue",
+    "count": 1,
+    "functions": [
+      "getSubmissionQueue"
+    ],
+    "sample_args": "{params:e,signal:s}",
+    "source_files": [
+      "api-YS3-Qi_s.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "fetch-sse",
+    "method": "GET",
+    "full_path": "/api/contests/{contestId}/submissions/stream",
+    "count": 1,
+    "functions": [
+      "Pi (submission status SSE)"
+    ],
+    "sample_args": "?submission_id={submissionId}, {credentials:\"include\",signal}",
+    "source_files": [
+      "CodeEditorExecutableWidget-D4pOZ9X5.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/contests/{e}/submissions/{s}",
+    "count": 1,
+    "functions": [
+      "getSubmission"
+    ],
+    "sample_args": "{signal:i}",
+    "source_files": [
+      "api-YS3-Qi_s.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/contests/{e}/submissions/{s}/details",
+    "count": 1,
+    "functions": [
+      "getSubmissionDetails"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "api-YS3-Qi_s.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/contests/{e}/submit",
+    "count": 1,
+    "functions": [
+      "submitContest"
+    ],
+    "sample_args": "n, {params:a?.scope?{scope:a.scope}:void 0}",
+    "source_files": [
+      "api-YS3-Qi_s.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/course-avatar-templates",
+    "count": 1,
+    "functions": [
+      "getTemplatesCourses"
+    ],
+    "sample_args": "{\n   params: e\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/course-enrollments/",
+    "count": 1,
+    "functions": [
+      "getAll"
+    ],
+    "sample_args": "{\n   params: di(e, {\n    removeEmptyString: !0\n   })\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/course-enrollments/",
+    "count": 1,
+    "functions": [
+      "create"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/course-enrollments/access-codes/redeem",
+    "count": 1,
+    "functions": [
+      "redeemAccessCode"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/course-enrollments/invitations/unassigned",
+    "count": 1,
+    "functions": [
+      "getUnassigned"
+    ],
+    "sample_args": "{\n   params: di(e, {\n    removeEmptyString: !0\n   })\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/course-enrollments/invitations/unassigned",
+    "count": 1,
+    "functions": [
+      "saveUnassigned"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/course-enrollments/invitations/unassigned/{e.inviteId}/code",
+    "count": 1,
+    "functions": [
+      "shareInvite"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/course-enrollments/my",
+    "count": 1,
+    "functions": [
+      "getMy"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/course-enrollments/students",
+    "count": 1,
+    "functions": [
+      "getStudents"
+    ],
+    "sample_args": "{\n   params: di(e, {\n    removeEmptyString: !0\n   })\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/course-enrollments/{e.enrollmentId}/invitation",
+    "count": 1,
+    "functions": [
+      "shareInvite"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/course-enrollments/{e}",
+    "count": 1,
+    "functions": [
+      "getById"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/course-enrollments/{e}",
+    "count": 1,
+    "functions": [
+      "update"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/course-enrollments/{e}/lessons/{t}/content",
+    "count": 1,
+    "functions": [
+      "getLessonContent"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/course-enrollments/{e}/lessons/{t}/progress",
+    "count": 1,
+    "functions": [
+      "updateLessonProgress"
+    ],
+    "sample_args": "{\n   current_block_id: n\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/courses/",
+    "count": 1,
+    "functions": [
+      "getAllCourses"
+    ],
+    "sample_args": "{\n   params: {\n    page: e?.page ?? 1,\n    page_size: e?.page_size ?? 12,\n    is_archived: e?.is_archived ?? !1,\n    status: e?.status ?? null,\n    search: e?.search ?? null,\n    s",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/courses/",
+    "count": 1,
+    "functions": [
+      "createCourse"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/courses/{e}",
+    "count": 2,
+    "functions": [
+      "getCourseById",
+      "getCurrentCourse"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/courses/{e}/forks",
+    "count": 1,
+    "functions": [
+      "forkCourse"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/courses/{e}/lessons",
+    "count": 1,
+    "functions": [
+      "getCourseLessons"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/courses/{e}/lessons/{t}",
+    "count": 1,
+    "functions": [
+      "deleteLessonByCourse"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/courses/{e}/materials.zip",
+    "count": 1,
+    "functions": [
+      "downloadMaterials"
+    ],
+    "sample_args": "{\n    responseType: \"blob\",\n    timeout: 3e5,\n    params: t\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/courses/{t}",
+    "count": 1,
+    "functions": [
+      "updateCourse"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/courses/{t}/lessons",
+    "count": 1,
+    "functions": [
+      "createLessonByCourse"
+    ],
+    "sample_args": "{\n    lesson_ids: n\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/courses/{t}/lessons/{n}",
+    "count": 1,
+    "functions": [
+      "updateLessonByCourse"
+    ],
+    "sample_args": "{\n    course_order: r\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/education/cities",
+    "count": 1,
+    "functions": [
+      "getEducationsByCities"
+    ],
+    "sample_args": "{\n   params: {\n    page: e?.page ?? 1,\n    page_size: e?.page_size ?? 12,\n    search: e?.search ?? void 0,\n    region_id: e?.region_id ?? void 0\n   }\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/education/institutions",
+    "count": 1,
+    "functions": [
+      "getEducationInstitutions"
+    ],
+    "sample_args": "{\n   params: e\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/education/regions",
+    "count": 1,
+    "functions": [
+      "getEducationsByRegions"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/faq/admin/categories",
+    "count": 1,
+    "functions": [
+      "getAdminCategories"
+    ],
+    "sample_args": "{params:e}",
+    "source_files": [
+      "queryKeys-mOUey_m3.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/faq/admin/categories",
+    "count": 1,
+    "functions": [
+      "createCategory"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "queryKeys-mOUey_m3.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/faq/admin/categories/reorder",
+    "count": 1,
+    "functions": [
+      "reorderCategories"
+    ],
+    "sample_args": "{ordered_ids:e}",
+    "source_files": [
+      "queryKeys-mOUey_m3.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/faq/admin/categories/{e.categoryId}/subcategories/reorder",
+    "count": 1,
+    "functions": [
+      "reorderSubcategories"
+    ],
+    "sample_args": "{ordered_ids:e.orderedIds}",
+    "source_files": [
+      "queryKeys-mOUey_m3.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/faq/admin/categories/{e}",
+    "count": 1,
+    "functions": [
+      "deleteCategory"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "queryKeys-mOUey_m3.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/faq/admin/categories/{e}",
+    "count": 1,
+    "functions": [
+      "updateCategory"
+    ],
+    "sample_args": "a",
+    "source_files": [
+      "queryKeys-mOUey_m3.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/faq/admin/pages",
+    "count": 1,
+    "functions": [
+      "getAdminPages"
+    ],
+    "sample_args": "{params:{category_id:e?.category_id??void 0,subcategory_id:e?.subcategory_id??void 0,include_archived:e?.include_archived??!1}}",
+    "source_files": [
+      "queryKeys-mOUey_m3.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/faq/admin/pages",
+    "count": 1,
+    "functions": [
+      "createPage"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "queryKeys-mOUey_m3.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/faq/admin/pages/{a}/inline-media/batch",
+    "count": 1,
+    "functions": [
+      "uploadInlineMediaBatch"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "queryKeys-mOUey_m3.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/faq/admin/pages/{e.pageId}/inline-media/batch",
+    "count": 1,
+    "functions": [
+      "deleteInlineMediaBatch"
+    ],
+    "sample_args": "{data:{items:s}}",
+    "source_files": [
+      "queryKeys-mOUey_m3.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/faq/admin/pages/{e}",
+    "count": 1,
+    "functions": [
+      "deletePage"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "queryKeys-mOUey_m3.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/faq/admin/pages/{e}",
+    "count": 1,
+    "functions": [
+      "updatePage"
+    ],
+    "sample_args": "a",
+    "source_files": [
+      "queryKeys-mOUey_m3.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/faq/admin/subcategories",
+    "count": 1,
+    "functions": [
+      "getAdminSubcategories"
+    ],
+    "sample_args": "{params:{category_id:e?.category_id??void 0,include_archived:e?.include_archived??!1}}",
+    "source_files": [
+      "queryKeys-mOUey_m3.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/faq/admin/subcategories",
+    "count": 1,
+    "functions": [
+      "createSubcategory"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "queryKeys-mOUey_m3.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/faq/admin/subcategories/{e.subcategoryId}/pages/reorder",
+    "count": 1,
+    "functions": [
+      "reorderPages"
+    ],
+    "sample_args": "{ordered_ids:e.orderedIds}",
+    "source_files": [
+      "queryKeys-mOUey_m3.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/faq/admin/subcategories/{e}",
+    "count": 1,
+    "functions": [
+      "deleteSubcategory"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "queryKeys-mOUey_m3.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/faq/admin/subcategories/{e}",
+    "count": 1,
+    "functions": [
+      "updateSubcategory"
+    ],
+    "sample_args": "a",
+    "source_files": [
+      "queryKeys-mOUey_m3.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/faq/categories",
+    "count": 1,
+    "functions": [
+      "getCategories"
+    ],
+    "sample_args": "{params:{search:e?.search?.trim()||void 0}}",
+    "source_files": [
+      "queryKeys-mOUey_m3.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/faq/pages",
+    "count": 1,
+    "functions": [
+      "getPages"
+    ],
+    "sample_args": "{params:{category_id:e?.category_id??void 0,subcategory_id:e?.subcategory_id??void 0,q:e?.q?.trim()||void 0,page:e?.page??1,page_size:e?.page_size??10}}",
+    "source_files": [
+      "queryKeys-mOUey_m3.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/faq/pages/{e}",
+    "count": 1,
+    "functions": [
+      "getPage"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "queryKeys-mOUey_m3.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/faq/pages/{pageId}/inline-media/{mediaId}",
+    "count": 1,
+    "functions": [],
+    "sample_args": "{responseType:\"arraybuffer\"}",
+    "source_files": [
+      "RichTextEditorPreview-t6VVjSTW.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/finance/billing-periods",
+    "count": 1,
+    "functions": [
+      "createBillingPeriod"
+    ],
+    "sample_args": "a",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/finance/billing-periods/{a}",
+    "count": 1,
+    "functions": [
+      "getBillingPeriod"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/finance/billing-periods/{a}",
+    "count": 1,
+    "functions": [
+      "updateBillingPeriod"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/finance/bonuses",
+    "count": 1,
+    "functions": [
+      "addBonus"
+    ],
+    "sample_args": "a",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/finance/bonuses/{a}",
+    "count": 1,
+    "functions": [
+      "updateBonus"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/finance/charges",
+    "count": 1,
+    "functions": [
+      "addCharge"
+    ],
+    "sample_args": "a",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/finance/charges/{a}",
+    "count": 1,
+    "functions": [
+      "updateCharge"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/finance/groups/{a}/summary",
+    "count": 1,
+    "functions": [
+      "getGroupSummary"
+    ],
+    "sample_args": "{params:e}",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/finance/history",
+    "count": 1,
+    "functions": [
+      "getFinanceHistory"
+    ],
+    "sample_args": "{params:a}",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/finance/invoices",
+    "count": 1,
+    "functions": [
+      "createInvoice"
+    ],
+    "sample_args": "a",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/finance/invoices/{a}",
+    "count": 1,
+    "functions": [
+      "updateInvoice"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/finance/me/summary",
+    "count": 1,
+    "functions": [
+      "getFinanceSummary"
+    ],
+    "sample_args": "{params:a}",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/finance/payroll/adjustments/{a}",
+    "count": 1,
+    "functions": [
+      "patchPayrollAdjustment"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/finance/payroll/me/periods",
+    "count": 1,
+    "functions": [
+      "listMyPayrollPeriods"
+    ],
+    "sample_args": "{params:a}",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/finance/payroll/me/periods/{a}/lessons",
+    "count": 1,
+    "functions": [
+      "listMyPayrollPeriodLessons"
+    ],
+    "sample_args": "{params:e}",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/finance/payroll/me/statistics",
+    "count": 1,
+    "functions": [
+      "getMyPayrollYearStatistics"
+    ],
+    "sample_args": "{params:a}",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/finance/payroll/periods/{a}",
+    "count": 1,
+    "functions": [
+      "patchPayrollPeriod"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/finance/payroll/periods/{a}/adjustments",
+    "count": 1,
+    "functions": [
+      "createPayrollAdjustment"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/finance/payroll/teachers/{a}/periods",
+    "count": 1,
+    "functions": [
+      "listTeacherPayrollPeriods"
+    ],
+    "sample_args": "{params:e}",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/finance/payroll/teachers/{a}/periods/{e}/lessons",
+    "count": 1,
+    "functions": [
+      "listTeacherPayrollPeriodLessons"
+    ],
+    "sample_args": "{params:t}",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/finance/users/{a}/summary",
+    "count": 1,
+    "functions": [
+      "getUserSummary"
+    ],
+    "sample_args": "{params:e}",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/finance/wallets/users/{a}",
+    "count": 1,
+    "functions": [
+      "getUserWallet"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "api-BYU9CjGG.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/goals",
+    "count": 1,
+    "functions": [
+      "getAllGoals"
+    ],
+    "sample_args": "{params:s}",
+    "source_files": [
+      "GoalsTimelineWidget-CtzfJVm7.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/goals/",
+    "count": 1,
+    "functions": [
+      "createGoal"
+    ],
+    "sample_args": "s, {params:r}",
+    "source_files": [
+      "GoalsTimelineWidget-CtzfJVm7.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/goals/olympiads",
+    "count": 1,
+    "functions": [
+      "getOlympiads"
+    ],
+    "sample_args": "{params:{month:s,year:r}}",
+    "source_files": [
+      "GoalsTimelineWidget-CtzfJVm7.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/goals/olympiads/{s}",
+    "count": 1,
+    "functions": [
+      "getOlympiadItem"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "GoalsTimelineWidget-CtzfJVm7.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/goals/{s}",
+    "count": 1,
+    "functions": [
+      "deleteGoal"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "GoalsTimelineWidget-CtzfJVm7.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/goals/{s}",
+    "count": 1,
+    "functions": [
+      "updateGoal"
+    ],
+    "sample_args": "r",
+    "source_files": [
+      "GoalsTimelineWidget-CtzfJVm7.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/gradebooks/",
+    "count": 1,
+    "functions": [
+      "getGradebooks"
+    ],
+    "sample_args": "{params:o(s)}",
+    "source_files": [
+      "api-CeFnn0Sa.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/gradebooks/entries/{s}",
+    "count": 1,
+    "functions": [
+      "updateGradebookEntry"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "api-CeFnn0Sa.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/gradebooks/groups/{s}/summary",
+    "count": 1,
+    "functions": [
+      "getGroupSummary"
+    ],
+    "sample_args": "{params:o(e)}",
+    "source_files": [
+      "api-CeFnn0Sa.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/gradebooks/individual/sessions/{s}/attendance",
+    "count": 1,
+    "functions": [
+      "markIndividualAttendance"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "api-CeFnn0Sa.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/gradebooks/individual/sessions/{s}/sheet",
+    "count": 1,
+    "functions": [
+      "getIndividualSheet"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "api-CeFnn0Sa.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/gradebooks/individual/sessions/{s}/sheet",
+    "count": 1,
+    "functions": [
+      "updateIndividualSheet"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "api-CeFnn0Sa.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/gradebooks/individual/sessions/{s}/submit",
+    "count": 1,
+    "functions": [
+      "submitIndividualSheet"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "api-CeFnn0Sa.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/gradebooks/individual/tracks/{s}/history",
+    "count": 1,
+    "functions": [
+      "getIndividualTrackHistory"
+    ],
+    "sample_args": "{params:o(e)}",
+    "source_files": [
+      "api-CeFnn0Sa.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/gradebooks/sessions/{s}/attendance/confirm",
+    "count": 1,
+    "functions": [
+      "confirmAttendanceSuggestions"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "api-CeFnn0Sa.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/gradebooks/sessions/{s}/rows/{e}",
+    "count": 1,
+    "functions": [
+      "updateLessonSheetRow"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "api-CeFnn0Sa.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/gradebooks/sessions/{s}/sheet",
+    "count": 1,
+    "functions": [
+      "getLessonSheet"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "api-CeFnn0Sa.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/gradebooks/statistics",
+    "count": 1,
+    "functions": [
+      "getGradebookStatistics"
+    ],
+    "sample_args": "{params:o(s)}",
+    "source_files": [
+      "api-CeFnn0Sa.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/gradebooks/{s}",
+    "count": 1,
+    "functions": [
+      "getGradebook"
+    ],
+    "sample_args": "{params:e}",
+    "source_files": [
+      "api-CeFnn0Sa.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/gradebooks/{s}",
+    "count": 1,
+    "functions": [
+      "updateGradebook"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "api-CeFnn0Sa.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/groups/",
+    "count": 1,
+    "functions": [
+      "getAllGroups"
+    ],
+    "sample_args": "{\n   params: di(e, {\n    removeEmptyString: !0\n   }),\n   paramsSerializer: {\n    indexes: null\n   }\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/groups/",
+    "count": 1,
+    "functions": [
+      "createGroup"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/groups/schedule/slots",
+    "count": 1,
+    "functions": [
+      "getAllScheduleSlotsByGroup"
+    ],
+    "sample_args": "{\n    params: l\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/groups/sessions",
+    "count": 1,
+    "functions": [
+      "getSessions"
+    ],
+    "sample_args": "{\n   params: e\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/groups/{e}",
+    "count": 1,
+    "functions": [
+      "archiveGroup"
+    ],
+    "sample_args": "{\n    params: {\n     archive: !0\n    }\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/groups/{e}",
+    "count": 1,
+    "functions": [
+      "getGroupsById"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/groups/{e}",
+    "count": 1,
+    "functions": [
+      "updateGroup"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/groups/{e}/conference",
+    "count": 1,
+    "functions": [
+      "getGroupConference"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/groups/{e}/conference",
+    "count": 1,
+    "functions": [
+      "updateGroupConference"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/groups/{e}/courses",
+    "count": 1,
+    "functions": [
+      "getCoursesByGroupId"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/groups/{e}/courses/{t}",
+    "count": 1,
+    "functions": [
+      "removeCourseByGroup"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/groups/{e}/courses?generate_course_schedule_for_full_period={n??!1}",
+    "count": 1,
+    "functions": [
+      "addCourseByGroup"
+    ],
+    "sample_args": "{\n   ids: t\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/groups/{e}/info",
+    "count": 1,
+    "functions": [
+      "getInfoByGroup"
+    ],
+    "sample_args": "{\n   params: t,\n   paramsSerializer: {\n    indexes: null\n   }\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/groups/{e}/lessons",
+    "count": 1,
+    "functions": [
+      "getLessonsByGroupId"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/groups/{e}/lessons",
+    "count": 1,
+    "functions": [
+      "addLessonByGroup"
+    ],
+    "sample_args": "{\n   ids: t\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/groups/{e}/lessons/{t}",
+    "count": 1,
+    "functions": [
+      "removeLessonByGroup"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/groups/{e}/plan",
+    "count": 1,
+    "functions": [
+      "getPlanByGroup"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/groups/{e}/schedule/slots/generate",
+    "count": 1,
+    "functions": [
+      "generateScheduleByGroupId"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/groups/{e}/teacher",
+    "count": 1,
+    "functions": [
+      "changeGroupTeacher"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/groups/{e}/users",
+    "count": 1,
+    "functions": [
+      "getUsersByGroupsId"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/groups/{e}/users",
+    "count": 1,
+    "functions": [
+      "addUsersByGroup"
+    ],
+    "sample_args": "{\n   ids: t\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/groups/{e}/users/{t}",
+    "count": 1,
+    "functions": [
+      "removeUsersByGroup"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/groups/{t}/schedule/slots",
+    "count": 2,
+    "functions": [
+      "getScheduleByGroupId",
+      "getScheduleSlotsByGroupId"
+    ],
+    "sample_args": "{\n    params: n\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/groups/{t}/schedule/slots",
+    "count": 1,
+    "functions": [
+      "createScheduleByGroupId"
+    ],
+    "sample_args": "{\n    ...n\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/groups/{t}/schedule/slots/fill",
+    "count": 1,
+    "functions": [
+      "fillScheduleSlotsByGroupId"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/groups/{t}/schedule/slots/save",
+    "count": 1,
+    "functions": [
+      "saveScheduleSlotsByGroupId"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/groups/{t}/schedule/slots/{n}",
+    "count": 1,
+    "functions": [
+      "updateScheduleByGroupIdAndScheduleId"
+    ],
+    "sample_args": "{\n    ...r\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/groups/{t}/schedule/slots/{n}/status",
+    "count": 1,
+    "functions": [
+      "updateScheduleStatusBySlotId"
+    ],
+    "sample_args": "{\n    ...r\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/groups/{t}/schedule/slots/{n}/teacher",
+    "count": 1,
+    "functions": [
+      "updateScheduleTeacherBySlotId"
+    ],
+    "sample_args": "{\n    ...r\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/homeworks/",
+    "count": 1,
+    "functions": [
+      "getHomeWorks"
+    ],
+    "sample_args": "{params:s}",
+    "source_files": [
+      "api-BADyuTF2.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/homeworks/statistics",
+    "count": 1,
+    "functions": [
+      "getAllHomeWorksStatistics"
+    ],
+    "sample_args": "{params:s}",
+    "source_files": [
+      "api-BADyuTF2.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/homeworks/{s}/manual-submissions",
+    "count": 1,
+    "functions": [
+      "getManualHomeWorkSubmissions"
+    ],
+    "sample_args": "{params:e,signal:a}",
+    "source_files": [
+      "api-BADyuTF2.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/homeworks/{s}/submissions",
+    "count": 1,
+    "functions": [
+      "getHomeWorkSubmissions"
+    ],
+    "sample_args": "{params:e}",
+    "source_files": [
+      "api-BADyuTF2.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/homeworks/{s}/submit",
+    "count": 1,
+    "functions": [
+      "submitHomeWork"
+    ],
+    "sample_args": "o",
+    "source_files": [
+      "api-BADyuTF2.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/individual/",
+    "count": 1,
+    "functions": [
+      "getIndividualTracks"
+    ],
+    "sample_args": "{\n   params: di(e, {\n    removeEmptyString: !0\n   }),\n   paramsSerializer: {\n    indexes: null\n   }\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/individual/",
+    "count": 1,
+    "functions": [
+      "createIndividualTrack"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/individual/schedule/slots",
+    "count": 1,
+    "functions": [
+      "getIndividualSessionsSlots"
+    ],
+    "sample_args": "{\n   params: e\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/individual/sessions",
+    "count": 1,
+    "functions": [
+      "createIndividualSessions"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/individual/sessions/{e}",
+    "count": 1,
+    "functions": [
+      "deleteIndividualSessionsById"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/individual/sessions/{e}",
+    "count": 1,
+    "functions": [
+      "updateIndividualSessionsById"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/individual/templates",
+    "count": 1,
+    "functions": [
+      "getIndividualTemplates"
+    ],
+    "sample_args": "{\n   params: e\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/individual/templates",
+    "count": 1,
+    "functions": [
+      "createIndividualTemplate"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/individual/templates/{e}",
+    "count": 1,
+    "functions": [
+      "deleteIndividualTemplate"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/individual/templates/{e}",
+    "count": 1,
+    "functions": [
+      "getIndividualTemplate"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/individual/templates/{t}",
+    "count": 1,
+    "functions": [
+      "updateIndividualTemplate"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/individual/templates/{t}/generate",
+    "count": 1,
+    "functions": [
+      "generateIndividualTemplateSessions"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/individual/{e}/schedule/slots/{t}",
+    "count": 1,
+    "functions": [
+      "getIndividualScheduleSlotsByIndividualTrackIdAndSlotId"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/individual/{t}",
+    "count": 1,
+    "functions": [
+      "getIndividualTrackHeader"
+    ],
+    "sample_args": "{\n    params: n\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/individual/{t}",
+    "count": 1,
+    "functions": [
+      "updateIndividualTrack"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/individual/{t}/schedule/slots",
+    "count": 1,
+    "functions": [
+      "getIndividualScheduleSlotsByIndividualTrackId"
+    ],
+    "sample_args": "{\n    params: n\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/individual/{t}/schedule/slots",
+    "count": 1,
+    "functions": [
+      "createIndividualScheduleSlot"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/individual/{t}/schedule/slots/generate",
+    "count": 1,
+    "functions": [
+      "generateIndividualScheduleSlots"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/individual/{t}/schedule/slots/{n}",
+    "count": 1,
+    "functions": [
+      "deleteIndividualScheduleSlot"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/individual/{t}/schedule/slots/{n}",
+    "count": 1,
+    "functions": [
+      "updateIndividualScheduleSlot"
+    ],
+    "sample_args": "r",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/individual/{t}/schedule/slots/{n}/generate",
+    "count": 1,
+    "functions": [
+      "generateIndividualScheduleSlotSessions"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/individual/{t}/schedule/slots/{n}/status",
+    "count": 1,
+    "functions": [
+      "updateIndividualScheduleSlotStatus"
+    ],
+    "sample_args": "r",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/individual/{t}/schedule/slots/{n}/teacher",
+    "count": 1,
+    "functions": [
+      "updateIndividualScheduleSlotTeacher"
+    ],
+    "sample_args": "r",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/learning-tracks/{s}/{a}",
+    "count": 1,
+    "functions": [
+      "getDetail"
+    ],
+    "sample_args": "{params:{student_id:t}}",
+    "source_files": [
+      "api-CyerOGKF.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/learning-tracks/{s}/{a}/activity",
+    "count": 1,
+    "functions": [
+      "getActivity"
+    ],
+    "sample_args": "{params:{student_id:t,period:e,page:r,limit:c}}",
+    "source_files": [
+      "api-CyerOGKF.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/learning-tracks/{s}/{a}/sessions",
+    "count": 1,
+    "functions": [
+      "getSessions"
+    ],
+    "sample_args": "{params:{student_id:t,list_status:e,page:r,page_size:c}}",
+    "source_files": [
+      "api-CyerOGKF.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/learning-tracks/{s}/{a}/stage-steps/{t}",
+    "count": 1,
+    "functions": [
+      "updateStageStep"
+    ],
+    "sample_args": "{is_completed:e}",
+    "source_files": [
+      "api-CyerOGKF.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/learning-tracks/{s}/{a}/stages",
+    "count": 1,
+    "functions": [
+      "getStages"
+    ],
+    "sample_args": "{params:{archived:t,student_id:e}}",
+    "source_files": [
+      "api-CyerOGKF.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/learning-tracks/{s}/{a}/stages",
+    "count": 1,
+    "functions": [
+      "createStage"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "api-CyerOGKF.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/learning-tracks/{s}/{a}/stages/{t}",
+    "count": 1,
+    "functions": [
+      "updateStage"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "api-CyerOGKF.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/learning-tracks/{s}/{a}/stages/{t}/archive",
+    "count": 1,
+    "functions": [
+      "archiveStage"
+    ],
+    "sample_args": "{is_archived:e}",
+    "source_files": [
+      "api-CyerOGKF.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/learning-tracks/{s}/{a}/stages/{t}/steps",
+    "count": 1,
+    "functions": [
+      "syncStageSteps"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "api-CyerOGKF.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/learning-tracks/{s}/{a}/statistics",
+    "count": 1,
+    "functions": [
+      "getStatistics"
+    ],
+    "sample_args": "{params:{student_id:t,period:e}}",
+    "source_files": [
+      "api-CyerOGKF.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/learning-tracks/{s}/{a}/statistics/{t}/details",
+    "count": 1,
+    "functions": [
+      "getStatisticDetails"
+    ],
+    "sample_args": "{params:{student_id:e,period:r,page:c,page_size:i}}",
+    "source_files": [
+      "api-CyerOGKF.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/learning-tracks/{s}/{a}/task-statistics",
+    "count": 1,
+    "functions": [
+      "getTaskStatistics"
+    ],
+    "sample_args": "{params:{student_id:t,period:e}}",
+    "source_files": [
+      "api-CyerOGKF.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/lesson-copies/{s}/targets/{e}/{t}",
+    "count": 1,
+    "functions": [
+      "deleteLessonCopyTarget"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lesson-credits/me/balance-overview",
+    "count": 1,
+    "functions": [
+      "getParentBalanceOverview"
+    ],
+    "sample_args": "{params:t}",
+    "source_files": [
+      "ParentPaymentsPage-Y5t3Umtn.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lesson-sessions/{s}",
+    "count": 1,
+    "functions": [
+      "getLessonSessionContext"
+    ],
+    "sample_args": "{signal:e}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lessons/",
+    "count": 1,
+    "functions": [
+      "getAllLessons"
+    ],
+    "sample_args": "{params:{page:s?.page??1,page_size:s?.page_size??12,search:s?.search??\"\",is_archived:s?.is_archived??!1,status:s?.status,subject_id:s?.subject_id??null,subject_ids:s?.subject_ids??",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/",
+    "count": 1,
+    "functions": [
+      "createLessons"
+    ],
+    "sample_args": "s",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/blocks/{a}/runs",
+    "count": 1,
+    "functions": [
+      "runTaskCode"
+    ],
+    "sample_args": "y, {params:_?{scope:_}:void 0,timeout:38e3}",
+    "source_files": [
+      "CodeEditorExecutableWidget-D4pOZ9X5.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/blocks/{e}/theory-contents",
+    "count": 1,
+    "functions": [
+      "createBlockTheoryContents"
+    ],
+    "sample_args": "s",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lessons/blocks/{s}/hint-slides",
+    "count": 1,
+    "functions": [
+      "getLessonBlockHintSlides"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/lessons/blocks/{s}/hint-slides",
+    "count": 1,
+    "functions": [
+      "updateLessonBlockHintSlidesBulk"
+    ],
+    "sample_args": "{...e}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lessons/blocks/{s}/questions",
+    "count": 1,
+    "functions": [
+      "getLessonBlockQuestions"
+    ],
+    "sample_args": "{params:{lesson_id:e}}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/blocks/{s}/questions",
+    "count": 1,
+    "functions": [
+      "createLessonBlockQuestions"
+    ],
+    "sample_args": "{...e}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/lessons/blocks/{s}/questions/bulk",
+    "count": 1,
+    "functions": [
+      "updateLessonBlockQuestionsBulk"
+    ],
+    "sample_args": "{...e}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/lessons/blocks/{s}/questions/{e}",
+    "count": 1,
+    "functions": [
+      "deleteLessonBlockQuestionsDelete"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/lessons/blocks/{s}/theory-contents/{e}",
+    "count": 1,
+    "functions": [
+      "deleteBlockTheoryContents"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/lessons/blocks/{s}/theory-contents/{e}",
+    "count": 1,
+    "functions": [
+      "updateBlockTheoryContents"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/blocks/{s}/theory-contents/{e}/runs",
+    "count": 1,
+    "functions": [
+      "runTheoryContent"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/from-blocks",
+    "count": 1,
+    "functions": [
+      "createLessonFromBlocks"
+    ],
+    "sample_args": "s",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lessons/{a}/blocks/{_}/attempts/my",
+    "count": 1,
+    "functions": [
+      "getMyAttempts"
+    ],
+    "sample_args": "{params:y}",
+    "source_files": [
+      "CodeEditorExecutableWidget-D4pOZ9X5.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/{e}/blocks",
+    "count": 1,
+    "functions": [
+      "createSlide"
+    ],
+    "sample_args": "s",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/{e}/blocks/bulk",
+    "count": 1,
+    "functions": [
+      "createLessonTheoryBlocksBulk"
+    ],
+    "sample_args": "s",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/lessons/{e}/blocks/{t}",
+    "count": 1,
+    "functions": [
+      "updateSlide"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/{e}/blocks/{t}/hint-media",
+    "count": 1,
+    "functions": [
+      "uploadTaskHintMedia"
+    ],
+    "sample_args": "a",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/{e}/inline-media",
+    "count": 1,
+    "functions": [
+      "uploadInlineMedia"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/lessons/{e}/inline-media/batch",
+    "count": 1,
+    "functions": [
+      "deleteInlineMediaBatch"
+    ],
+    "sample_args": "{data:{items:a}}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/{e}/inline-media/batch",
+    "count": 1,
+    "functions": [
+      "uploadInlineMediaBatch"
+    ],
+    "sample_args": "i",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lessons/{e}/manual-tasks/submissions",
+    "count": 1,
+    "functions": [
+      "getManualTaskSubmissions"
+    ],
+    "sample_args": "{params:t}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/lessons/{e}/manual-tasks/submissions/{t}/review",
+    "count": 1,
+    "functions": [
+      "reviewManualTaskSubmission"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/{e}/manual-tasks/{t}/attachments/presign",
+    "count": 1,
+    "functions": [
+      "presignManualTaskAttachment"
+    ],
+    "sample_args": "{filename:n.name,content_type:r,content_length:n.size}, {params:a}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/{e}/manual-tasks/{t}/submissions",
+    "count": 1,
+    "functions": [
+      "createManualTaskSubmission"
+    ],
+    "sample_args": "n, {params:a}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lessons/{e}/notebook-tasks/submissions",
+    "count": 1,
+    "functions": [
+      "getLessonNotebookSubmissions"
+    ],
+    "sample_args": "{params:t}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/{e}/notebook-tasks/submissions/{t}/executions/retry",
+    "count": 1,
+    "functions": [
+      "retryLessonNotebookExecution"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/lessons/{e}/notebook-tasks/submissions/{t}/review",
+    "count": 1,
+    "functions": [
+      "reviewLessonNotebookSubmission"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lessons/{e}/notebook-tasks/{t}",
+    "count": 1,
+    "functions": [
+      "getLessonNotebookWorkspace"
+    ],
+    "sample_args": "{params:n}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/{e}/notebook-tasks/{t}/attachments/presign",
+    "count": 1,
+    "functions": [
+      "presignLessonNotebookAttachment"
+    ],
+    "sample_args": "{filename:n.name,content_type:r,content_length:n.size}, {params:a}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/lessons/{e}/notebook-tasks/{t}/grader",
+    "count": 1,
+    "functions": [
+      "deleteLessonNotebookGrader"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lessons/{e}/notebook-tasks/{t}/grader",
+    "count": 1,
+    "functions": [
+      "getLessonNotebookGrader"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/lessons/{e}/notebook-tasks/{t}/grader",
+    "count": 1,
+    "functions": [
+      "updateLessonNotebookGrader"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/{e}/notebook-tasks/{t}/grader/presign",
+    "count": 1,
+    "functions": [
+      "presignLessonNotebookGrader"
+    ],
+    "sample_args": "{filename:n.name,content_type:a,content_length:n.size}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/lessons/{e}/notebook-tasks/{t}/grading",
+    "count": 1,
+    "functions": [
+      "updateLessonNotebookGrading"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lessons/{e}/notebook-tasks/{t}/preview-runs",
+    "count": 1,
+    "functions": [
+      "getLessonNotebookPreviewExecutions"
+    ],
+    "sample_args": "{params:n}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/{e}/notebook-tasks/{t}/preview-runs",
+    "count": 1,
+    "functions": [
+      "createLessonNotebookPreviewExecution"
+    ],
+    "sample_args": "void 0, {params:n}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/lessons/{e}/notebook-tasks/{t}/submissions/draft",
+    "count": 1,
+    "functions": [
+      "upsertLessonNotebookSubmissionDraft"
+    ],
+    "sample_args": "n, {params:a}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/{e}/notebook-tasks/{t}/submit",
+    "count": 1,
+    "functions": [
+      "submitLessonNotebook"
+    ],
+    "sample_args": "void 0, {params:n}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/lessons/{e}/notebook-tasks/{t}/template",
+    "count": 1,
+    "functions": [
+      "updateLessonNotebookTemplate"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/{e}/notebook-tasks/{t}/template/presign",
+    "count": 1,
+    "functions": [
+      "presignLessonNotebookTemplate"
+    ],
+    "sample_args": "{filename:n.name,content_type:a,content_length:n.size}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lessons/{lessonId}/inline-media/{mediaId}",
+    "count": 2,
+    "functions": [
+      "getInlineMediaBlob"
+    ],
+    "sample_args": "{responseType:\"arraybuffer\"}",
+    "source_files": [
+      "RichTextEditorPreview-t6VVjSTW.js",
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lessons/{s}",
+    "count": 1,
+    "functions": [
+      "getLessonItem"
+    ],
+    "sample_args": "{params:e}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/lessons/{s}",
+    "count": 1,
+    "functions": [
+      "updateLessonById"
+    ],
+    "sample_args": "k(e)",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/{s}/attempts/{e}/submit",
+    "count": 1,
+    "functions": [
+      "testSubmit"
+    ],
+    "sample_args": "t, {params:n}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/{s}/attempts/{e}/test/answer",
+    "count": 2,
+    "functions": [
+      "testSubmitAnswer",
+      "submitTestAnswer"
+    ],
+    "sample_args": "t, {params:n}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lessons/{s}/attempts/{e}/test/state",
+    "count": 1,
+    "functions": [
+      "getTestState"
+    ],
+    "sample_args": "{params:t}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lessons/{s}/blocks",
+    "count": 1,
+    "functions": [
+      "getLessonBlocks"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/{s}/blocks/from-lesson/{e}",
+    "count": 1,
+    "functions": [
+      "addLessonBlocksFromLesson"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/lessons/{s}/blocks/{e}",
+    "count": 1,
+    "functions": [
+      "deleteSlide"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/{s}/blocks/{e}/hint-slides/view",
+    "count": 1,
+    "functions": [
+      "requestTaskHintSlides"
+    ],
+    "sample_args": "void 0, {params:t}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/{s}/blocks/{e}/test/start",
+    "count": 1,
+    "functions": [
+      "testStart"
+    ],
+    "sample_args": "void 0, {params:t}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/{s}/blocks/{e}/test/start-flow",
+    "count": 2,
+    "functions": [
+      "startTest",
+      "testSubmitPreview"
+    ],
+    "sample_args": "void 0, {params:t}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/{s}/blocks/{e}/view",
+    "count": 1,
+    "functions": [
+      "markTheoryBlockViewed"
+    ],
+    "sample_args": "void 0, {params:t}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/lessons/{s}/copies",
+    "count": 1,
+    "functions": [
+      "createLessonCopy"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lessons/{s}/materials.zip",
+    "count": 1,
+    "functions": [
+      "downloadMaterials"
+    ],
+    "sample_args": "{responseType:\"blob\",timeout:3e5,params:e}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lessons/{s}/results",
+    "count": 1,
+    "functions": [
+      "getLessonResults"
+    ],
+    "sample_args": "{params:e}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lessons/{s}/statistics",
+    "count": 1,
+    "functions": [
+      "getLessonStatistics"
+    ],
+    "sample_args": "{params:e}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lessons/{s}/submissions",
+    "count": 1,
+    "functions": [
+      "getLessonSubmissions"
+    ],
+    "sample_args": "{params:e,paramsSerializer:{indexes:null}}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lessons/{s}/task-statements.zip",
+    "count": 1,
+    "functions": [
+      "downloadTaskStatements"
+    ],
+    "sample_args": "{params:e,responseType:\"blob\"}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lessons/{s}/tasks",
+    "count": 1,
+    "functions": [
+      "getLessonTasks"
+    ],
+    "sample_args": "{params:e}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/lessons/{s}/tasks/{e}/submissions",
+    "count": 1,
+    "functions": [
+      "getLessonSubmissionsForProblemAllGroup"
+    ],
+    "sample_args": "{params:t}",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Billing",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/payments/bills/{e}",
+    "count": 1,
+    "functions": [
+      "getPaymentBill"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "money-S5Br3qkU.js"
+    ]
+  },
+  {
+    "service": "Billing",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/payments/my/bills/{e}",
+    "count": 1,
+    "functions": [
+      "getMyPaymentBill"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "money-S5Br3qkU.js"
+    ]
+  },
+  {
+    "service": "Billing",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/payments/my/table",
+    "count": 1,
+    "functions": [
+      "getMyPaymentsTable"
+    ],
+    "sample_args": "{params:e}",
+    "source_files": [
+      "money-S5Br3qkU.js"
+    ]
+  },
+  {
+    "service": "Billing",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/payments/my/wallet/top-up",
+    "count": 1,
+    "functions": [
+      "createMyWalletTopUpCheckout"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "money-S5Br3qkU.js"
+    ]
+  },
+  {
+    "service": "Billing",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/payments/my/{e}/checkout",
+    "count": 1,
+    "functions": [
+      "createMyPaymentCheckout"
+    ],
+    "sample_args": "t, {headers:{\"Idempotency-Key\":a}}",
+    "source_files": [
+      "money-S5Br3qkU.js"
+    ]
+  },
+  {
+    "service": "Billing",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/payments/platform/bills",
+    "count": 1,
+    "functions": [
+      "createPaymentBill"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "money-S5Br3qkU.js"
+    ]
+  },
+  {
+    "service": "Billing",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/payments/platform/scopes/{e.scopeType}/{e.scopeId}/preview",
+    "count": 1,
+    "functions": [
+      "getPaymentScopePreview"
+    ],
+    "sample_args": "{params:{student_id:e.studentId}}",
+    "source_files": [
+      "money-S5Br3qkU.js"
+    ]
+  },
+  {
+    "service": "Billing",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/payments/table",
+    "count": 1,
+    "functions": [
+      "getPaymentsTable"
+    ],
+    "sample_args": "{params:e}",
+    "source_files": [
+      "money-S5Br3qkU.js"
+    ]
+  },
+  {
+    "service": "Billing",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/payments/turnover",
+    "count": 1,
+    "functions": [
+      "getTurnover"
+    ],
+    "sample_args": "{params:{start:e}}",
+    "source_files": [
+      "money-S5Br3qkU.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/problem-editor/jobs/{encodeURIComponent(t)}",
+    "count": 1,
+    "functions": [
+      "getJob"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "platformRepository-BuEQZH4E.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/problem-editor/jobs/{encodeURIComponent(t)}/cancel",
+    "count": 1,
+    "functions": [
+      "cancelJob"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "platformRepository-BuEQZH4E.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/problem-editor/problems",
+    "count": 1,
+    "functions": [
+      "catalog"
+    ],
+    "sample_args": "{params:t}",
+    "source_files": [
+      "platformRepository-BuEQZH4E.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/problem-editor/problems",
+    "count": 1,
+    "functions": [
+      "create"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "platformRepository-BuEQZH4E.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/problem-editor/problems/open",
+    "count": 1,
+    "functions": [
+      "openFromLesson"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "platformRepository-BuEQZH4E.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/problem-editor/problems/{n.problemId}/versions/{n.contentRevision}",
+    "count": 2,
+    "functions": [
+      "getVersion",
+      "getJob"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "platformRepository-BuEQZH4E.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/problem-editor/problems/{t}",
+    "count": 1,
+    "functions": [
+      "get"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "platformRepository-BuEQZH4E.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/problem-editor/problems/{t}/draft",
+    "count": 1,
+    "functions": [
+      "save"
+    ],
+    "sample_args": "g",
+    "source_files": [
+      "platformRepository-BuEQZH4E.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/problem-editor/problems/{t}/import-execution",
+    "count": 1,
+    "functions": [
+      "importExecution"
+    ],
+    "sample_args": "{draftRevision:n}",
+    "source_files": [
+      "platformRepository-BuEQZH4E.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/problem-editor/problems/{t}/jobs",
+    "count": 1,
+    "functions": [
+      "jobs"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "platformRepository-BuEQZH4E.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/problem-editor/problems/{t}/jobs",
+    "count": 1,
+    "functions": [
+      "startJob"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "platformRepository-BuEQZH4E.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/problem-editor/publications/{e}/attachments/{t}",
+    "count": 1,
+    "functions": [
+      "downloadPublishedAttachment"
+    ],
+    "sample_args": "{responseType:\"blob\"}",
+    "source_files": [
+      "api--Vaw5NEQ.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/problem-editor/sources/{e.sourceProblemId}/draft",
+    "count": 1,
+    "functions": [
+      "save"
+    ],
+    "sample_args": "c",
+    "source_files": [
+      "useEditorSource-BbO5FPld.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/problem-editor/sources/{e}",
+    "count": 1,
+    "functions": [
+      "get"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "useEditorSource-BbO5FPld.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/problems",
+    "count": 2,
+    "functions": [
+      "catalog",
+      "getAllProblems"
+    ],
+    "sample_args": "{params:r}",
+    "source_files": [
+      "api--Vaw5NEQ.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/problems/examples/{e}",
+    "count": 1,
+    "functions": [
+      "deleteProblemExamplesById"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "api--Vaw5NEQ.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/problems/examples/{t}",
+    "count": 1,
+    "functions": [
+      "updateProblemExamplesId"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "api--Vaw5NEQ.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/problems/{e}",
+    "count": 2,
+    "functions": [
+      "getProblemById",
+      "getTaskItem"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "api--Vaw5NEQ.js",
+      "api-YS3-Qi_s.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/problems/{e}/statement.pdf",
+    "count": 1,
+    "functions": [
+      "downloadStatementPdf"
+    ],
+    "sample_args": "{responseType:\"blob\"}",
+    "source_files": [
+      "api--Vaw5NEQ.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/problems/{problemId}/statement-media/{mediaId}",
+    "count": 1,
+    "functions": [],
+    "sample_args": "{responseType:\"arraybuffer\"}",
+    "source_files": [
+      "RichTextEditorPreview-t6VVjSTW.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/problems/{t}/examples",
+    "count": 1,
+    "functions": [
+      "addProblemExamplesId"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "api--Vaw5NEQ.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/problems/{t}/extra",
+    "count": 1,
+    "functions": [
+      "updateContestExtra"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "api--Vaw5NEQ.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/problems/{t}/statement-media/batch",
+    "count": 1,
+    "functions": [
+      "deleteStatementMediaBatch"
+    ],
+    "sample_args": "{data:{items:a}}",
+    "source_files": [
+      "api--Vaw5NEQ.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/problems/{t}/statement-media/batch",
+    "count": 1,
+    "functions": [
+      "uploadStatementMediaBatch"
+    ],
+    "sample_args": "p",
+    "source_files": [
+      "api--Vaw5NEQ.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/programming-languages/",
+    "count": 1,
+    "functions": [
+      "getLanguages"
+    ],
+    "sample_args": "{params:{active_only:t}}",
+    "source_files": [
+      "LessonsMethodologistPreview-DynfFFpf.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/reports/",
+    "count": 1,
+    "functions": [
+      "getAllReports"
+    ],
+    "sample_args": "{\n   params: di(e, {\n    removeEmptyString: !0\n   }),\n   paramsSerializer: VQ\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/reports/",
+    "count": 1,
+    "functions": [
+      "createReport"
+    ],
+    "sample_args": "e, {\n   params: t\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/reports/{e}",
+    "count": 1,
+    "functions": [
+      "getReport"
+    ],
+    "sample_args": "{\n   params: t\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/reports/{e}",
+    "count": 1,
+    "functions": [
+      "updateReport"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/schedule/plan",
+    "count": 1,
+    "functions": [
+      "getSchedulePlan"
+    ],
+    "sample_args": "{params:e}",
+    "source_files": [
+      "api-yIvPSx4a.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/schedule/plan/courses",
+    "count": 1,
+    "functions": [
+      "addSchedulePlanCourses"
+    ],
+    "sample_args": "e.params, {params:e.owner}",
+    "source_files": [
+      "api-yIvPSx4a.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/schedule/plan/courses/{s}",
+    "count": 1,
+    "functions": [
+      "removeSchedulePlanCourse"
+    ],
+    "sample_args": "{params:n}",
+    "source_files": [
+      "api-yIvPSx4a.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/schedule/plan/lessons",
+    "count": 1,
+    "functions": [
+      "addSchedulePlanLessons"
+    ],
+    "sample_args": "e.params, {params:e.owner}",
+    "source_files": [
+      "api-yIvPSx4a.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/schedule/plan/lessons/order",
+    "count": 1,
+    "functions": [
+      "updateSchedulePlanLessonOrder"
+    ],
+    "sample_args": "e.params, {params:e.owner}",
+    "source_files": [
+      "api-yIvPSx4a.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/schedule/plan/lessons/{s}",
+    "count": 1,
+    "functions": [
+      "removeSchedulePlanLesson"
+    ],
+    "sample_args": "{params:n}",
+    "source_files": [
+      "api-yIvPSx4a.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/schedule/recurrence/change",
+    "count": 1,
+    "functions": [
+      "changeScheduleRecurrence"
+    ],
+    "sample_args": "e.params, {params:e.owner}",
+    "source_files": [
+      "api-yIvPSx4a.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/schedule/sessions/{s}",
+    "count": 1,
+    "functions": [
+      "updateStandaloneSession"
+    ],
+    "sample_args": "n, {params:e}",
+    "source_files": [
+      "api-yIvPSx4a.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/schedule/slots",
+    "count": 1,
+    "functions": [
+      "getScheduleSlots"
+    ],
+    "sample_args": "{params:e}",
+    "source_files": [
+      "api-yIvPSx4a.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/schedule/slots/assignments/clear",
+    "count": 1,
+    "functions": [
+      "clearScheduleSlotAssignments"
+    ],
+    "sample_args": "e.params, {params:e.owner}",
+    "source_files": [
+      "api-yIvPSx4a.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/schedule/slots/fill",
+    "count": 1,
+    "functions": [
+      "fillScheduleSlots"
+    ],
+    "sample_args": "e.params, {params:e.owner}",
+    "source_files": [
+      "api-yIvPSx4a.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/schedule/slots/generate",
+    "count": 1,
+    "functions": [
+      "generateScheduleSlots"
+    ],
+    "sample_args": "e.params, {params:e.owner}",
+    "source_files": [
+      "api-yIvPSx4a.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/schedule/slots/save",
+    "count": 1,
+    "functions": [
+      "saveScheduleSlots"
+    ],
+    "sample_args": "e.params, {params:e.owner}",
+    "source_files": [
+      "api-yIvPSx4a.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/schedule/slots/{e.slotId}/early-access",
+    "count": 1,
+    "functions": [
+      "updateScheduleSlotEarlyAccess"
+    ],
+    "sample_args": "e.params, {params:e.owner}",
+    "source_files": [
+      "api-yIvPSx4a.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/schedule/slots/{n}/teacher",
+    "count": 1,
+    "functions": [
+      "updateScheduleSlotTeacher"
+    ],
+    "sample_args": "{teacher_id:t}, {params:s}",
+    "source_files": [
+      "api-yIvPSx4a.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/schedule/slots/{s.id}",
+    "count": 1,
+    "functions": [
+      "updateScheduleSlotTime"
+    ],
+    "sample_args": "n, {params:e}",
+    "source_files": [
+      "api-yIvPSx4a.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/schedule/slots/{s}",
+    "count": 1,
+    "functions": [
+      "deleteScheduleSlot"
+    ],
+    "sample_args": "{params:e}",
+    "source_files": [
+      "api-yIvPSx4a.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/schedule/slots/{s}/reschedule",
+    "count": 1,
+    "functions": [
+      "rescheduleSlotWithTeacher"
+    ],
+    "sample_args": "{...n,teacher_id:t}, {params:e}",
+    "source_files": [
+      "api-yIvPSx4a.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/subjects/",
+    "count": 1,
+    "functions": [
+      "getAllSubjects"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/subjects/",
+    "count": 1,
+    "functions": [
+      "createSubjects"
+    ],
+    "sample_args": "{\n   name: e\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/subjects/{e}",
+    "count": 1,
+    "functions": [
+      "deleteSubjects"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/subjects/{t}",
+    "count": 1,
+    "functions": [
+      "updateSubjects"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/users",
+    "count": 1,
+    "functions": [
+      "createUser"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/",
+    "count": 1,
+    "functions": [
+      "getAllUsers"
+    ],
+    "sample_args": "{\n   params: di(e, {\n    removeEmptyString: !0\n   }),\n   paramsSerializer: {\n    indexes: null\n   }\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/absences/all",
+    "count": 1,
+    "functions": [
+      "list"
+    ],
+    "sample_args": "{params:e,signal:t}",
+    "source_files": [
+      "EditAbsenceFeature-DGapMZlk.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/absences/calendar",
+    "count": 1,
+    "functions": [
+      "calendar"
+    ],
+    "sample_args": "{params:e,signal:t}",
+    "source_files": [
+      "EditAbsenceFeature-DGapMZlk.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/users/bulk",
+    "count": 1,
+    "functions": [
+      "createUsersBulk"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/lookup-by-email",
+    "count": 1,
+    "functions": [
+      "lookupUserByEmail"
+    ],
+    "sample_args": "{\n   params: e\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/manager-dashboard/new-students",
+    "count": 1,
+    "functions": [
+      "getNewStudents"
+    ],
+    "sample_args": "{\n   params: {\n    start: e\n   }\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/manager-dashboard/teacher-debts",
+    "count": 1,
+    "functions": [
+      "getTeacherDebts"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/me",
+    "count": 2,
+    "functions": [
+      "getMe",
+      "getSessionUser"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/users/me",
+    "count": 1,
+    "functions": [
+      "updateProfilePatch"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/users/me",
+    "count": 1,
+    "functions": [
+      "updateProfile"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/me/children",
+    "count": 1,
+    "functions": [
+      "getMyChildren"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/users/me/password",
+    "count": 1,
+    "functions": [
+      "updatePassword"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/users/register",
+    "count": 1,
+    "functions": [
+      "register"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/users/register/confirm",
+    "count": 1,
+    "functions": [
+      "registerConfirm"
+    ],
+    "sample_args": "e",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/users/register/resend",
+    "count": 1,
+    "functions": [
+      "resendConfirmRegistration"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/statistics",
+    "count": 1,
+    "functions": [
+      "getStatistics"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/{e}",
+    "count": 1,
+    "functions": [
+      "getUserById"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/users/{e}",
+    "count": 1,
+    "functions": [
+      "updateUserByIdPatch"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/users/{e}",
+    "count": 1,
+    "functions": [
+      "updateUserById"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/{e}/absences",
+    "count": 2,
+    "functions": [
+      "listUserAbsences",
+      "own"
+    ],
+    "sample_args": "{\n    params: t,\n    signal: n\n   }",
+    "source_files": [
+      "index.pretty.js",
+      "EditAbsenceFeature-DGapMZlk.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/users/{e}/absences",
+    "count": 2,
+    "functions": [
+      "createUserAbsence",
+      "save"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js",
+      "EditAbsenceFeature-DGapMZlk.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/users/{e}/absences/{t}",
+    "count": 1,
+    "functions": [
+      "cancel"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "EditAbsenceFeature-DGapMZlk.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/{e}/absences/{t}",
+    "count": 1,
+    "functions": [
+      "get"
+    ],
+    "sample_args": "{signal:s}",
+    "source_files": [
+      "EditAbsenceFeature-DGapMZlk.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/users/{e}/absences/{t}",
+    "count": 1,
+    "functions": [
+      "save"
+    ],
+    "sample_args": "s",
+    "source_files": [
+      "EditAbsenceFeature-DGapMZlk.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/users/{e}/absences/{t}/status",
+    "count": 1,
+    "functions": [
+      "decide"
+    ],
+    "sample_args": "s",
+    "source_files": [
+      "EditAbsenceFeature-DGapMZlk.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/users/{e}/avatar",
+    "count": 1,
+    "functions": [
+      "deleteAvatarByUserId"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/users/{e}/avatar",
+    "count": 1,
+    "functions": [
+      "updateAvatarByUserId"
+    ],
+    "sample_args": "n, {\n    headers: {\n     \"Content-Type\": \"multipart/form-data\"\n    }\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/users/{e}/children",
+    "count": 1,
+    "functions": [
+      "replaceParentChildren"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/{e}/debts",
+    "count": 1,
+    "functions": [
+      "getDebts"
+    ],
+    "sample_args": "{\n   params: t\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/{e}/debts/items",
+    "count": 1,
+    "functions": [
+      "listTeacherDebts"
+    ],
+    "sample_args": "{\n    params: t,\n    signal: n,\n    paramsSerializer: {\n     indexes: null\n    }\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/{e}/educations",
+    "count": 1,
+    "functions": [
+      "getUserEducations"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/users/{e}/educations",
+    "count": 1,
+    "functions": [
+      "createEducation"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/users/{e}/educations/{t}",
+    "count": 1,
+    "functions": [
+      "deleteEducation"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/users/{e}/educations/{t}",
+    "count": 1,
+    "functions": [
+      "updateEducation"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/{e}/groups",
+    "count": 1,
+    "functions": [
+      "getUserGroups"
+    ],
+    "sample_args": "{\n   params: di(t, {\n    removeEmptyString: !0\n   }),\n   paramsSerializer: {\n    indexes: null\n   }\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/{e}/preview",
+    "count": 1,
+    "functions": [
+      "getUserPreview"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PUT",
+    "full_path": "/api/users/{e}/roles",
+    "count": 1,
+    "functions": [
+      "replaceRoles"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/{e}/subject-experiences",
+    "count": 1,
+    "functions": [
+      "getSubjectExperiences"
+    ],
+    "sample_args": "{\n   params: di(t),\n   paramsSerializer: {\n    indexes: null\n   }\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/users/{e}/subject-experiences",
+    "count": 1,
+    "functions": [
+      "createSubjectExperience"
+    ],
+    "sample_args": "t",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/users/{e}/subject-experiences/{t}",
+    "count": 1,
+    "functions": [
+      "deleteSubjectExperience"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/users/{e}/subject-experiences/{t}",
+    "count": 1,
+    "functions": [
+      "updateSubjectExperience"
+    ],
+    "sample_args": "n",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/{e}/task-analytics",
+    "count": 1,
+    "functions": [
+      "getStudentTaskAnalytics"
+    ],
+    "sample_args": "{\n    params: t\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/{n}/events/calendar",
+    "count": 1,
+    "functions": [
+      "getEventsCalendarByUserId"
+    ],
+    "sample_args": "{\n    params: r,\n    signal: t\n   }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/{s}/calendar",
+    "count": 2,
+    "functions": [
+      "getLessonsCalendar",
+      "getUserSchedule"
+    ],
+    "sample_args": "{params:e}",
+    "source_files": [
+      "api-B8kgTT3N.js",
+      "api-yIvPSx4a.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/{s}/learning-tracks/overview",
+    "count": 1,
+    "functions": [
+      "getOverview"
+    ],
+    "sample_args": "{params:a}",
+    "source_files": [
+      "api-CyerOGKF.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/{s}/lessons",
+    "count": 1,
+    "functions": [
+      "getUserLessons"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/api/users/{t}/recommendations",
+    "count": 1,
+    "functions": [
+      "getRecommendations"
+    ],
+    "sample_args": "{params:bt(s),paramsSerializer:{indexes:null}}",
+    "source_files": [
+      "StudentProfilePage-GGOhRxAO.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/api/users/{t}/recommendations",
+    "count": 1,
+    "functions": [
+      "createRecommendation"
+    ],
+    "sample_args": "s",
+    "source_files": [
+      "StudentProfilePage-GGOhRxAO.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "DELETE",
+    "full_path": "/api/users/{t}/recommendations/{s}",
+    "count": 1,
+    "functions": [
+      "deleteRecommendation"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "StudentProfilePage-GGOhRxAO.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/users/{t}/recommendations/{s}",
+    "count": 1,
+    "functions": [
+      "updateRecommendation"
+    ],
+    "sample_args": "a",
+    "source_files": [
+      "StudentProfilePage-GGOhRxAO.js"
+    ]
+  },
+  {
+    "service": "Main",
+    "transport": "axios",
+    "method": "PATCH",
+    "full_path": "/api/users/{t}/recommendations/{s}/status",
+    "count": 1,
+    "functions": [
+      "updateRecommendationStatus"
+    ],
+    "sample_args": "a",
+    "source_files": [
+      "StudentProfilePage-GGOhRxAO.js"
+    ]
+  },
+  {
+    "service": "Notifications",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/notifications-api/notifications",
+    "count": 1,
+    "functions": [
+      "getList"
+    ],
+    "sample_args": "{\n   params: e\n  }",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Notifications",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/notifications-api/notifications/read_all",
+    "count": 1,
+    "functions": [
+      "markAllAsRead"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Notifications",
+    "transport": "fetch-sse",
+    "method": "GET",
+    "full_path": "/notifications-api/notifications/stream",
+    "count": 1,
+    "functions": [
+      "sie (notifications SSE)"
+    ],
+    "sample_args": "{credentials:\"include\",signal}",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Notifications",
+    "transport": "axios",
+    "method": "GET",
+    "full_path": "/notifications-api/notifications/unread_count",
+    "count": 1,
+    "functions": [
+      "getUnreadCount"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "Notifications",
+    "transport": "axios",
+    "method": "POST",
+    "full_path": "/notifications-api/notifications/{e}/read",
+    "count": 1,
+    "functions": [
+      "markAsRead"
+    ],
+    "sample_args": "",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  },
+  {
+    "service": "External S3",
+    "transport": "fetch-presigned",
+    "method": "POST",
+    "full_path": "<presigned.url>",
+    "count": 1,
+    "functions": [
+      "p (presigned multipart upload)"
+    ],
+    "sample_args": "FormData(presigned.fields + file)",
+    "source_files": [
+      "api-B8kgTT3N.js"
+    ]
+  },
+  {
+    "service": "Realtime WS",
+    "transport": "websocket",
+    "method": "WS",
+    "full_path": "wss://youit-edu.ru/connection/websocket",
+    "count": 1,
+    "functions": [
+      "qse (Centrifugo v5 JSON)"
+    ],
+    "sample_args": "connect / subscribe / {} ping frames, channel chat:user:{userId}",
+    "source_files": [
+      "index.pretty.js"
+    ]
+  }
+]

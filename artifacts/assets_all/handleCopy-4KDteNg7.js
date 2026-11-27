@@ -1,0 +1,1 @@
+import{V as a}from"./index-DQytr6Lw.js";const s=async({data:r,messageSuccess:t="Данные скопированы!",messageError:o="Не удалось скопировать данные"})=>{try{await navigator.clipboard.writeText(r),a.success(t)}catch{a.error(o)}};export{s as h};

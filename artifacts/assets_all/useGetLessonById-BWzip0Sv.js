@@ -1,0 +1,1 @@
+import{i as n}from"./index-DQytr6Lw.js";import{l as o}from"./api-B8kgTT3N.js";const i=({lessonId:e,params:s,enabled:t=!0})=>n({queryKey:["lesson-item",e,s?.scope??null,s?.include_hints??!1],queryFn:()=>o.getLessonItem(e,s),enabled:t&&!!e,refetchOnWindowFocus:!1});export{i as u};

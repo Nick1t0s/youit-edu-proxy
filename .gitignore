@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+*cookies*.sqlite*
+*.sqlite
+*.db
+.env

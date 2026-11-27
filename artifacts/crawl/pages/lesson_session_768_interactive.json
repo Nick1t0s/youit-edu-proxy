@@ -1,0 +1,542 @@
+{
+ "path": "/lesson-sessions/768",
+ "final_url": "https://youit-edu.ru/lesson-sessions/768?lesson_blocks_tab=homework&lesson_tab=tasks&lesson_tasks_tab=tasks&lesson_results_tab=tasks&sendings_tab=code&lesson_statistics_tab=lesson",
+ "title": "Занятие — YouIT",
+ "text": "Обучение\nМои занятия\nОлПрактика lvl 4. Семестр I — …\n22:52:11\nчт, 26 ноября\n14\nУченик\nН Я\nГлавная слайда\nЗадачи урока\nРезультаты\nПосылки\nСтатистика\nОбсуждение\nСлайды\nУрок\nДЗ\n01\nЗадача\nДежурство по кругу\n02\nЗадача\nКонтрастные ленты\nЗадачи урока\nДомашние задания\n№ Слайда № Задачи Название задачи Решило\n1 7319\nЦветная гирлянда\n4\n/4\n2 7320\nСовместимые ключи\n4\n/4\n3 7321\nКороткое сообщение\n4\n/4\n4 7322\nДвижение по полкам\n4\n/4\n5 7323\nДиагональные сигналы\n4\n/4\n6 7324\nПолный ряд номеров\n4\n/4\n7 7325\nРавные подарки\n2\n/2\n1\n2",
+ "headings": [
+  "Обучение"
+ ],
+ "storage": {
+  "local": {
+   "auth-storage": "{\"state\": {\"user\": {\"first_name\": \"Имя\", \"last_name\": \"Фамилия\", \"username\": \"user_103\", \"patronymic\": \"Отчество\", \"email\": \"student@example.com\", \"phone\": \"+70000000000\", \"phone2\": null, \"parent_full_name\": null, \"parent_phone\": null, \"email2\": null, \"gender\": null, \"city\": null, \"about\": null, \"birth_date\": null, \"telegram_nick\": null, \"role\": \"student\", \"weekly_workload_hours\": null, \"is_olympiad\": false, \"is_team_student\": false, \"work_schedule\": [], \"grade_levels\": null, \"student_class\": null, \"group_rate\": null, \"individual_rate\": null, \"subject_interests\": [], \"subject_expectations\": [], \"parent_ids\": [], \"roles\": [\"student\"], \"active_role\": \"student\", \"weekly_budget\": null, \"amocrm_profile_url\": null, \"id\": 103, \"is_active\": true, \"created_at\": \"2026-08-14T11:52:45.826994Z\", \"updated_at\": null, \"team_id\": \"103\", \"avatar_url\": null, \"active_group_sessions\": 0, \"active_individual_sessions\": 0, \"subject_shares\": [], \"educations\": [], \"achievements\": [], \"course_goals\": [], \"nearest_lesson\": null, \"groups\": [{\"id\": 23, \"name\": \"4 Сезона 2026. Параллель 6\"}, {\"id\": 76, \"name\": \"ОлПрактика lvl 4 v1 A\"}], \"individual_lessons\": [], \"children\": [], \"parents\": []}, \"isAuthenticated\": true, \"activeRole\": \"student\", \"pendingSession\": null, \"challengeId\": null}, \"version\": 0}",
+   "lastAuthCheck": "1795722700733",
+   "youit:lesson-task-draft:v1:[103,\"student\",906,9024,7319,null]:submission": "{\"langid\": \"cpp\", \"codeText\": \"\"}",
+   "youit:quick-chat-launcher:v1": "{\"left\": 1360, \"top\": 1041}",
+   "youit:quick-chat-window:v1": "{\"left\": 976, \"top\": 425, \"width\": 440, \"height\": 600}"
+  },
+  "session": {
+   "youit:chat-session:v1:103:student": "{\"isOpen\": false, \"conversationId\": null, \"threadRootId\": null, \"messageId\": null}"
+  }
+ },
+ "role": "student",
+ "calls": [
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/auth/session",
+   "status": 200,
+   "ms": 126,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:51:39 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "09fc98b2-8920-4730-895a-1cd797933b38"
+   },
+   "respBody": "{\"message\": \"ok\", \"active_role\": \"student\", \"roles\": [\"student\"], \"role_selection_required\": false, \"user_id\": 103}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/users/me",
+   "status": 200,
+   "ms": 172,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:51:40 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "0106f8cf-c72e-4107-8ea0-1cdb372a2db9"
+   },
+   "respBody": "{\"first_name\": \"Имя\", \"last_name\": \"Фамилия\", \"username\": \"user_103\", \"patronymic\": \"Отчество\", \"email\": \"student@example.com\", \"phone\": \"+70000000000\", \"phone2\": null, \"parent_full_name\": null, \"parent_phone\": null, \"email2\": null, \"gender\": null, \"city\": null, \"about\": null, \"birth_date\": null, \"telegram_nick\": null, \"role\": \"student\", \"weekly_workload_hours\": null, \"is_olympiad\": false, \"is_team_student\": false, \"work_schedule\": [], \"grade_levels\": null, \"student_class\": null, \"group_rate\": null, \"individual_rate\": null, \"subject_interests\": [], \"subject_expectations\": [], \"parent_ids\": [], \"roles\": [\"student\"], \"active_role\": \"student\", \"weekly_budget\": null, \"amocrm_profile_url\": null, \"id\": 103, \"is_active\": true, \"created_at\": \"2026-08-14T11:52:45.826994Z\", \"updated_at\": null, \"team_id\": \"103\", \"avatar_url\": null, \"active_group_sessions\": 0, \"active_individual_sessions\": 0, \"subject_shares\": [], \"educations\": [], \"achievements\": [], \"course_goals\": [], \"nearest_lesson\": null, \"groups\": [{\"id\": 23, \"name\": \"4 Сезона 2026. Параллель 6\"}, {\"id\": 76, \"name\": \"ОлПрактика lvl 4 v1 A\"}], \"individual_lessons\": [], \"children\": [], \"parents\": []}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/realtime/session",
+   "status": 200,
+   "ms": 395,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "459",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:51:40 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-ratelimit-remaining": "28"
+   },
+   "respBody": "{\"transport_mode\": \"centrifugo\", \"centrifugo_ws_url\": \"wss://youit-edu.ru/connection/websocket\", \"centrifugo_channel\": \"chat:user:103\", \"centrifugo_connection_token\": \"<REDACTED_JWT>\", \"centrifugo_subscription_token\": \"<REDACTED_JWT>\", \"token_expires_at\": \"2026-11-26T20:51:40.878883Z\", \"features\": {\"lesson_started\": true, \"track_chats\": true}}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/notifications-api/notifications/unread_count",
+   "status": 200,
+   "ms": 396,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-length": "19",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:51:39 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Origin",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "1b68e397-9b2b-425a-9fed-c8e8fc257379"
+   },
+   "respBody": "{\"unread_count\": 14}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/notifications-api/notifications?page=1&page_size=10",
+   "status": 200,
+   "ms": 396,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "819",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:51:39 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding, Origin",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "1cf44b1c-0325-4f92-aaec-54f3b674a3eb"
+   },
+   "respBody": "{\"total\": 17, \"page\": 1, \"page_size\": 10, \"items\": [{\"id\": 61043, \"date\": \"2026-11-26T14:11:26.848885Z\", \"is_read\": true, \"type\": \"nearest_lesson_reminder\", \"context\": {\"lessonId\": 2099, \"sessionId\": 1523, \"startsAt\": \"2026-11-26T15:45:00Z\", \"groupId\": 76, \"groupName\": \"ОлПрактика lvl 4 v1 A\", \"campId\": null, \"subjectName\": \"ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"teacherId\": 1}}, {\"id\": 57728, \"date\": \"2026-11-19T13:57:40.106220Z\", \"is_read\": true, \"type\": \"nearest_lesson_reminder\", \"context\": {\"lessonId\": 2098, \"sessionId\": 1345, \"startsAt\": \"2026-11-19T15:45:00Z\", \"groupId\": 76, \"groupName\": \"ОлПрактика lvl 4 v1 A\", \"campId\": null, \"subjectName\": \"ОлПрактика lvl 4. Семестр I — 9. Перестановки и очереди при ограниченных действиях\", \"teacherId\": 1}}, {\"id\": 52997, \"date\": \"2026-11-12T13:46:36.978495Z\", \"is_read\": true, \"type\": \"nearest_lesson_reminder\", \"context\": {\"lessonId\": 2097, \"sessionId\": 1266, \"startsAt\": \"2026-11-12T15:45:00Z\", \"groupId\": 76, \"groupName\": \"ОлПрактика lvl 4 v1 A\", \"campId\": null, \"subjectName\": \"ОлПрактика lvl 4. Семестр I — 8. Состояние между событиями: обновление, восстановление, учёт\", \"teacherId\": 1}}, {\"id\": 49706, \"date\": \"2026-11-05T16:40:24.232734Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"Изображение\", \"kind\": \"group\"}}, {\"id\": 49708, \"date\": \"2026-11-05T16:40:24.219792Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"Изображение\", \"kind\": \"group\"}}, {\"id\": 49703, \"date\": \"2026-11-05T16:34:04.677410Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"мопс\", \"kind\": \"group\"}}, {\"id\": 49697, \"date\": \"2026-11-05T16:34:04.288128Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"мопс\", \"kind\": \"group\"}}, {\"id\": 49684, \"date\": \"2026-11-05T16:33:53.777569Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"Изображение\", \"kind\": \"group\"}}, {\"id\": 49693, \"date\": \"2026-11-05T16:33:53.731804Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"Изображение\", \"kind\": \"group\"}}, {\"id\": 49656, \"date\": \"2026-11-05T16:01:16.895505Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"хай хай\", \"kind\": \"group\"}}]}",
+   "error": null
+  },
+  {
+   "kind": "ws-open",
+   "method": "",
+   "url": "wss://youit-edu.ru/connection/websocket",
+   "status": null,
+   "ms": null,
+   "reqHeaders": null,
+   "reqBody": null,
+   "respHeaders": null,
+   "respBody": null,
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/unread-summary",
+   "status": 200,
+   "ms": 397,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-length": "42",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:51:40 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   },
+   "respBody": "{\"unread_count\": 0, \"thread_unread_count\": 2}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/lesson-sessions/768/thread",
+   "status": 200,
+   "ms": 192,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "428",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:51:41 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   },
+   "respBody": "{\"conversation_id\": 490, \"root_message\": {\"id\": 1229, \"conversation_id\": 490, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: ОлПрактика lvl 4. Семестр I — 3. Частоты и множества\", \"created_at\": \"2026-10-12T17:39:28.148210Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 768, \"lesson_id\": 906, \"title\": \"ОлПрактика lvl 4. Семестр I — 3. Частоты и множества\", \"start_time\": \"2026-10-01T15:45:00Z\"}, \"reactions\": [], \"review\": null}}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/lesson-sessions/768",
+   "status": 200,
+   "ms": 306,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:51:40 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "95ceb53c-c12c-43d4-b61b-cb49f4665207"
+   },
+   "respBody": "{\"assignment\": {\"id\": 947, \"owner_type\": \"group\", \"owner_id\": 76, \"lesson_id\": 906, \"source_lesson_id\": 906, \"position\": 1, \"status\": \"active\", \"is_direct\": true, \"course_ids\": [], \"sessions\": [{\"id\": 768, \"lesson_assignment_id\": 947, \"lesson_id\": 906, \"custom_title\": null, \"group_id\": 76, \"individual_track_id\": null, \"student_id\": null, \"start_time\": \"2026-10-01T15:45:00Z\", \"end_time\": \"2026-10-01T17:15:00Z\", \"teacher_id\": 1, \"status\": \"completed\"}]}, \"session\": {\"id\": 768, \"lesson_assignment_id\": 947, \"lesson_id\": 906, \"custom_title\": null, \"group_id\": 76, \"individual_track_id\": null, \"student_id\": null, \"start_time\": \"2026-10-01T15:45:00Z\", \"end_time\": \"2026-10-01T17:15:00Z\", \"teacher_id\": 1, \"status\": \"completed\"}, \"lesson\": {\"id\": 906, \"title\": \"ОлПрактика lvl 4. Семестр I — 3. Частоты и множества\", \"description\": null, \"course_id\": 36, \"course_order\": 3, \"source_lesson_id\": null, \"parentLessonId\": null, \"is_copy\": false, \"recommended_sessions_count\": 1, \"estimated_duration_minutes\": null, \"minimum_duration_minutes\": null, \"created_at\": \"2026-09-16T15:57:06.514624Z\", \"updated_at\": \"2026-09-29T11:06:50.125000Z\", \"is_archived\": false, \"downloads_disabled\": false, \"lesson_downloads_disabled\": false, \"status\": \"In progress\", \"blocks_count\": 9, \"tags\": [], \"methodologists_fio\": [\"Витер Григорий Сергеевич\"], \"subject_shares\": [{\"subject_id\": 1, \"primary\": true, \"percentage\": 100.0, \"name\": \"Программирование\", \"id\": 812, \"lesson_id\": 906}], \"blocks\": [{\"title\": \"Цветная гирлянда\", \"description\": null, \"problem_id\": 7319, \"is_homework\": false, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9024, \"order\": 1, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Совместимые ключи\", \"description\": null, \"problem_id\": 7320, \"is_homework\": false, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9025, \"order\": 2, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Короткое сообщение\", \"description\": null, \"problem_id\": 7321, \"is_homework\": false, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9026, \"order\": 3, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Движение по полкам\", \"description\": null, \"problem_id\": 7322, \"is_homework\": false, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9027, \"order\": 4, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Диагональные сигналы\", \"description\": null, \"problem_id\": 7323, \"is_homework\": false, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9028, \"order\": 5, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Полный ряд номеров\", \"description\": null, \"problem_id\": 7324, \"is_homework\": false, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9029, \"order\": 6, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"completed\"}, {\"title\": \"Равные подарки\", \"description\": null, \"problem_id\": 7325, \"is_homework\": false, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9030, \"order\": 7, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"not_started\"}, {\"title\": \"Дежурство по кругу\", \"description\": null, \"problem_id\": 7326, \"is_homework\": true, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9031, \"order\": 8, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"not_started\"}, {\"title\": \"Контрастные ленты\", \"description\": null, \"problem_id\": 7327, \"is_homework\": true, \"is_required\": true, \"homework_details\": null, \"max_attempts\": null, \"time_limit_minutes\": null, \"type\": \"task\", \"id\": 9032, \"order\": 9, \"questions\": [], \"theory_contents\": [], \"manual_task_contents\": [], \"notebook_template_filename\": null, \"notebook_template_content_type\": null, \"notebook_template_size_bytes\": null, \"notebook_grading_mode\": \"manual\", \"notebook_grader_configured\": false, \"notebook_max_score\": null, \"notebook_total_tests\": null, \"notebook_timeout_seconds\": 120, \"notebook_memory_mb\": 384, \"notebook_cpu_millis\": 750, \"hint_slides\": [], \"hint_slides_count\": 0, \"hint_viewed\": false, \"hint_viewed_at\": null, \"test_total_questions\": null, \"test_score\": null, \"test_first_question\": null, \"status\": \"not_started\"}]}}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/problems/7319?lesson_id=906&scope=group:76",
+   "status": 200,
+   "ms": 339,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:51:41 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "7c27ce99-af42-4515-8ef2-baf20602e0dc"
+   },
+   "respBody": "{\"id\": 7319, \"taskHeaderData\": {\"title\": \"Цветная гирлянда\", \"shortTitle\": \"A\", \"djTaskId\": \"lvl-4-i-olympiad-practice-lvl4-sem1-03-frequencies-586296-948258\", \"contestId\": 672, \"statement\": \"Гермиона делает гирлянду из ровно $m$ цветных деталей. Имеются $n$ квадратных листов площади $1$; цвет каждого задан буквой.\\n\\nЛист можно разрезать на сколько угодно деталей положительной площади, но склеивать куски в одну деталь нельзя. Требуемые цвета $m$ деталей известны; порядок деталей свободен. Какую наибольшую общую площадь может иметь гирлянда? Лишние листы и обрезки разрешено не использовать.\", \"input_format\": \"Две непустые строки из маленьких английских букв. Первая задаёт цвета листов, вторая – цвета требуемых деталей. Длины обеих строк от $1$ до $1000$.\", \"output_format\": \"Максимальную общую площадь; если гирлянду сделать невозможно – $-1$. Ответ всегда целый.\", \"difficulty\": null, \"tags\": null, \"isHomework\": false, \"testTime\": null, \"statistics\": {\"solvedCount\": 4, \"totalCount\": 5, \"lastSent\": \"Пользователь\"}}, \"examples\": [{\"id\": 33289, \"inputData\": \"aaabbac\\r\\naabbccac\\r\", \"outputData\": \"6\\r\", \"description\": null}, {\"id\": 33290, \"inputData\": \"a\\r\\nz\\r\", \"outputData\": \"-1\\r\", \"description\": null}], \"note\": {\"title\": \"Note\", \"text\": \"В первом примере используются три листа $a$, два $b$ и один $c$; лист $c$ можно разделить на три детали. Цвета $z$ во втором примере нет.\"}, \"files\": []}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/lessons/906/tasks/7319/submissions?lesson_assignment_id=947&session_id=768&page=1&page_size=10&test_submit=false&only_my=true",
+   "status": 200,
+   "ms": 197,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:51:41 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "264ffe31-c0fe-4b83-b147-da89107832bd"
+   },
+   "respBody": "{\"total\": 1, \"page\": 1, \"page_size\": 10, \"items\": [{\"id\": \"37952\", \"submissionNumber\": \"1\", \"when\": \"2026-10-01T16:09:25.600300Z\", \"time\": \"0.019 s\", \"language\": \"C++\", \"verdict\": {\"code\": \"correct\"}, \"status\": {\"type\": \"accepted\"}, \"result\": \"correct\", \"contestTime\": \"\", \"externalId\": null, \"score\": null, \"memory\": null, \"teamId\": \"103\", \"teamName\": \"Пользователь #37952\", \"student\": {\"id\": 103, \"name\": \"Пользователь #103\", \"teamId\": \"103\"}, \"task\": {\"id\": 7319, \"shortName\": \"A\", \"name\": \"Цветная гирлянда\", \"slug\": \"a\", \"link\": \"/problems/7319/a\"}, \"difficulty\": null, \"testsPassed\": 88, \"testsTotal\": 88}]}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/lesson-sessions/768/reviews",
+   "status": 200,
+   "ms": 151,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-length": "2",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:51:45 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   },
+   "respBody": "[]",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/lessons/906/tasks?lesson_assignment_id=947&session_id=768",
+   "status": 200,
+   "ms": 584,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:51:45 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "049142ef-1a0e-42fa-85c7-bba1522d92eb"
+   },
+   "respBody": "[{\"taskId\": 7319, \"slideNumber\": 1, \"title\": \"Цветная гирлянда\", \"hasHomework\": false, \"solvedCount\": 4, \"totalCount\": 4, \"difficulty\": null, \"status\": \"completed\"}, {\"taskId\": 7320, \"slideNumber\": 2, \"title\": \"Совместимые ключи\", \"hasHomework\": false, \"solvedCount\": 4, \"totalCount\": 4, \"difficulty\": null, \"status\": \"completed\"}, {\"taskId\": 7321, \"slideNumber\": 3, \"title\": \"Короткое сообщение\", \"hasHomework\": false, \"solvedCount\": 4, \"totalCount\": 4, \"difficulty\": null, \"status\": \"completed\"}, {\"taskId\": 7322, \"slideNumber\": 4, \"title\": \"Движение по полкам\", \"hasHomework\": false, \"solvedCount\": 4, \"totalCount\": 4, \"difficulty\": null, \"status\": \"completed\"}, {\"taskId\": 7323, \"slideNumber\": 5, \"title\": \"Диагональные сигналы\", \"hasHomework\": false, \"solvedCount\": 4, \"totalCount\": 4, \"difficulty\": null, \"status\": \"completed\"}, {\"taskId\": 7324, \"slideNumber\": 6, \"title\": \"Полный ряд номеров\", \"hasHomework\": false, \"solvedCount\": 4, \"totalCount\": 4, \"difficulty\": null, \"status\": \"completed\"}, {\"taskId\": 7325, \"slideNumber\": 7, \"title\": \"Равные подарки\", \"hasHomework\": false, \"solvedCount\": 2, \"totalCount\": 2, \"difficulty\": null, \"status\": \"not_started\"}, {\"taskId\": 7326, \"slideNumber\": 8, \"title\": \"Дежурство по кругу\", \"hasHomework\": true, \"solvedCount\": 2, \"totalCount\": 2, \"difficulty\": null, \"status\": \"not_started\"}, {\"taskId\": 7327, \"slideNumber\": 9, \"title\": \"Контрастные ленты\", \"hasHomework\": true, \"solvedCount\": 1, \"totalCount\": 2, \"difficulty\": null, \"status\": \"not_started\"}]",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/lessons/906/results?lesson_assignment_id=947&session_id=768",
+   "status": 200,
+   "ms": 487,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:51:53 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "4f866137-6df4-4e48-9e50-cc0374b1b182"
+   },
+   "respBody": "{\"track_type\": \"group\", \"group_id\": 76, \"student_id\": null, \"tasksList\": [{\"blockId\": 9024, \"problemId\": 7319, \"isScored\": false, \"taskId\": \"A\", \"taskName\": \"Цветная гирлянда\", \"resolvesCount\": 4, \"attemptedCount\": 4}, {\"blockId\": 9025, \"problemId\": 7320, \"isScored\": false, \"taskId\": \"B\", \"taskName\": \"Совместимые ключи\", \"resolvesCount\": 4, \"attemptedCount\": 4}, {\"blockId\": 9026, \"problemId\": 7321, \"isScored\": false, \"taskId\": \"C\", \"taskName\": \"Короткое сообщение\", \"resolvesCount\": 4, \"attemptedCount\": 4}, {\"blockId\": 9027, \"problemId\": 7322, \"isScored\": false, \"taskId\": \"D\", \"taskName\": \"Движение по полкам\", \"resolvesCount\": 4, \"attemptedCount\": 4}, {\"blockId\": 9028, \"problemId\": 7323, \"isScored\": false, \"taskId\": \"E\", \"taskName\": \"Диагональные сигналы\", \"resolvesCount\": 4, \"attemptedCount\": 4}, {\"blockId\": 9029, \"problemId\": 7324, \"isScored\": false, \"taskId\": \"F\", \"taskName\": \"Полный ряд номеров\", \"resolvesCount\": 4, \"attemptedCount\": 4}, {\"blockId\": 9030, \"problemId\": 7325, \"isScored\": false, \"taskId\": \"G\", \"taskName\": \"Равные подарки\", \"resolvesCount\": 2, \"attemptedCount\": 2}, {\"blockId\": 9031, \"problemId\": 7326, \"isScored\": false, \"taskId\": \"H\", \"taskName\": \"Дежурство по кругу\", \"resolvesCount\": 2, \"attemptedCount\": 2}, {\"blockId\": 9032, \"problemId\": 7327, \"isScored\": false, \"taskId\": \"I\", \"taskName\": \"Контрастные ленты\", \"resolvesCount\": 1, \"attemptedCount\": 2}], \"students\": [{\"id\": \"59\", \"name\": \"Пользователь\", \"solvedTasks\": 8, \"penalty\": 3, \"tasks\": [{\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 0}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 0}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 3}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 0}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 0}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 0}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 0}, {\"score\": null, \"isSolved\": false, \"wrongAttempts\": null}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 0}]}, {\"id\": \"56\", \"name\": \"Пользователь\", \"solvedTasks\": 8, \"penalty\": 7, \"tasks\": [{\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 2}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 1}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 0}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 0}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 0}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 2}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 1}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 0}, {\"score\": 0.0, \"isSolved\": false, \"wrongAttempts\": 1}]}, {\"id\": \"64\", \"name\": \"Пользователь\", \"solvedTasks\": 7, \"penalty\": 5, \"tasks\": [{\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 0}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 2}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 0}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 0}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 0}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 2}, {\"score\": null, \"isSolved\": false, \"wrongAttempts\": null}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 1}, {\"score\": null, \"isSolved\": false, \"wrongAttempts\": null}]}, {\"id\": \"103\", \"name\": \"Пользователь\", \"solvedTasks\": 6, \"penalty\": 5, \"tasks\": [{\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 0}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 5}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 0}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 0}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 0}, {\"score\": 1.0, \"isSolved\": true, \"wrongAttempts\": 0}, {\"score\": null, \"isSolved\": false, \"wrongAttempts\": null}, {\"score\": null, \"isSolved\": false, \"wrongAttempts\": null}, {\"score\": null, \"isSolved\": false, \"wrongAttempts\": null}]}], \"tests\": [], \"testList\": [], \"testStudents\": [], \"manualTaskList\": [], \"manualTaskStudents\": []}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/lessons/906/submissions?page=1&page_size=50&lesson_assignment_id=947&session_id=768",
+   "status": 200,
+   "ms": 313,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:51:56 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "783595d3-a9f0-4b41-b8cb-d226369243af"
+   },
+   "respBody": "{\"total\": 11, \"page\": 1, \"page_size\": 50, \"items\": [{\"id\": \"38152\", \"submissionNumber\": \"1\", \"when\": \"2026-10-01T17:31:55.836600Z\", \"time\": \"0.451 s\", \"language\": \"C++\", \"verdict\": {\"code\": \"correct\"}, \"status\": {\"type\": \"accepted\"}, \"result\": \"correct\", \"contestTime\": \"\", \"externalId\": null, \"score\": null, \"memory\": null, \"teamId\": \"103\", \"teamName\": \"Пользователь #38152\", \"student\": {\"id\": 103, \"name\": \"Пользователь #103\", \"teamId\": \"103\"}, \"task\": {\"id\": 7324, \"shortName\": \"F\", \"name\": \"Полный ряд номеров\", \"slug\": \"f\", \"link\": \"/problems/7324/f\"}, \"difficulty\": null, \"testsPassed\": 90, \"testsTotal\": 90, \"block_id\": 9029, \"problem_id\": 7324, \"problem_name\": \"Полный ряд номеров\", \"contest_id\": 672}, {\"id\": \"38101\", \"submissionNumber\": \"2\", \"when\": \"2026-10-01T17:01:59.048800Z\", \"time\": \"0.178 s\", \"language\": \"C++\", \"verdict\": {\"code\": \"correct\"}, \"status\": {\"type\": \"accepted\"}, \"result\": \"correct\", \"contestTime\": \"\", \"externalId\": null, \"score\": null, \"memory\": null, \"teamId\": \"103\", \"teamName\": \"Пользователь #38101\", \"student\": {\"id\": 103, \"name\": \"Пользователь #103\", \"teamId\": \"103\"}, \"task\": {\"id\": 7320, \"shortName\": \"B\", \"name\": \"Совместимые ключи\", \"slug\": \"b\", \"link\": \"/problems/7320/b\"}, \"difficulty\": null, \"testsPassed\": 92, \"testsTotal\": 92, \"block_id\": 9025, \"problem_id\": 7320, \"problem_name\": \"Совместимые ключи\", \"contest_id\": 672}, {\"id\": \"38098\", \"submissionNumber\": \"3\", \"when\": \"2026-10-01T17:00:48.151500Z\", \"time\": \"0.188 s\", \"language\": \"C++\", \"verdict\": {\"code\": \"wrong-answer\"}, \"status\": {\"type\": \"resubmit\"}, \"result\": \"wrong-answer\", \"contestTime\": \"\", \"externalId\": null, \"score\": null, \"memory\": null, \"teamId\": \"103\", \"teamName\": \"Пользователь #38098\", \"student\": {\"id\": 103, \"name\": \"Пользователь #103\", \"teamId\": \"103\"}, \"task\": {\"id\": 7320, \"shortName\": \"B\", \"name\": \"Совместимые ключи\", \"slug\": \"b\", \"link\": \"/problems/7320/b\"}, \"difficulty\": null, \"testsPassed\": 41, \"testsTotal\": 92, \"block_id\": 9025, \"problem_id\": 7320, \"problem_name\": \"Совместимые ключи\", \"contest_id\": 672}, {\"id\": \"38093\", \"submissionNumber\": \"4\", \"when\": \"2026-10-01T16:58:21.947500Z\", \"time\": \"0.099 s\", \"language\": \"C++\", \"verdict\": {\"code\": \"wrong-answer\"}, \"status\": {\"type\": \"resubmit\"}, \"result\": \"wrong-answer\", \"contestTime\": \"\", \"externalId\": null, \"score\": null, \"memory\": null, \"teamId\": \"103\", \"teamName\": \"Пользователь #38093\", \"student\": {\"id\": 103, \"name\": \"Пользователь #103\", \"teamId\": \"103\"}, \"task\": {\"id\": 7320, \"shortName\": \"B\", \"name\": \"Совместимые ключи\", \"slug\": \"b\", \"link\": \"/problems/7320/b\"}, \"difficulty\": null, \"testsPassed\": 37, \"testsTotal\": 92, \"block_id\": 9025, \"problem_id\": 7320, \"problem_name\": \"Совместимые ключи\", \"contest_id\": 672}, {\"id\": \"38081\", \"submissionNumber\": \"5\", \"when\": \"2026-10-01T16:52:21.227000Z\", \"time\": \"0.039 s\", \"language\": \"C++\", \"verdict\": {\"code\": \"wrong-answer\"}, \"status\": {\"type\": \"resubmit\"}, \"result\": \"wrong-answer\", \"contestTime\": \"\", \"externalId\": null, \"score\": null, \"memory\": null, \"teamId\": \"103\", \"teamName\": \"Пользователь #38081\", \"student\": {\"id\": 103, \"name\": \"Пользователь #103\", \"teamId\": \"103\"}, \"task\": {\"id\": 7320, \"shortName\": \"B\", \"name\": \"Совместимые ключи\", \"slug\": \"b\", \"link\": \"/problems/7320/b\"}, \"difficulty\": null, \"testsPassed\": 33, \"testsTotal\": 92, \"block_id\": 9025, \"problem_id\": 7320, \"problem_name\": \"Совместимые ключи\", \"contest_id\": 672}, {\"id\": \"38073\", \"submissionNumber\": \"6\", \"when\": \"2026-10-01T16:49:38.187100Z\", \"time\": \"0.097 s\", \"language\": \"C++\", \"verdict\": {\"code\": \"wrong-answer\"}, \"status\": {\"type\": \"resubmit\"}, \"result\": \"wrong-answer\", \"contestTime\": \"\", \"externalId\": null, \"score\": null, \"memory\": null, \"teamId\": \"103\", \"teamName\": \"Пользователь #38073\", \"student\": {\"id\": 103, \"name\": \"Пользователь #103\", \"teamId\": \"103\"}, \"task\": {\"id\": 7320, \"shortName\": \"B\", \"name\": \"Совместимые ключи\", \"slug\": \"b\", \"link\": \"/problems/7320/b\"}, \"difficulty\": null, \"testsPassed\": 36, \"testsTotal\": 92, \"block_id\": 9025, \"problem_id\": 7320, \"problem_name\": \"Совместимые ключи\", \"contest_id\": 672}, {\"id\": \"38068\", \"submissionNumber\": \"7\", \"when\": \"2026-10-01T16:47:38.040900Z\", \"time\": \"0.111 s\", \"language\": \"C++\", \"verdict\": {\"code\": \"wrong-answer\"}, \"status\": {\"type\": \"resubmit\"}, \"result\": \"wrong-answer\", \"contestTime\": \"\", \"externalId\": null, \"score\": null, \"memory\": null, \"teamId\": \"103\", \"teamName\": \"Пользователь #38068\", \"student\": {\"id\": 103, \"name\": \"Пользователь #103\", \"teamId\": \"103\"}, \"task\": {\"id\": 7320, \"shortName\": \"B\", \"name\": \"Совместимые ключи\", \"slug\": \"b\", \"link\": \"/problems/7320/b\"}, \"difficulty\": null, \"testsPassed\": 38, \"testsTotal\": 92, \"block_id\": 9025, \"problem_id\": 7320, \"problem_name\": \"Совместимые ключи\", \"contest_id\": 672}, {\"id\": \"38039\", \"submissionNumber\": \"8\", \"when\": \"2026-10-01T16:36:59.702300Z\", \"time\": \"0.179 s\", \"language\": \"C++\", \"verdict\": {\"code\": \"correct\"}, \"status\": {\"type\": \"accepted\"}, \"result\": \"correct\", \"contestTime\": \"\", \"externalId\": null, \"score\": null, \"memory\": null, \"teamId\": \"103\", \"teamName\": \"Пользователь #38039\", \"student\": {\"id\": 103, \"name\": \"Пользователь #103\", \"teamId\": \"103\"}, \"task\": {\"id\": 7322, \"shortName\": \"D\", \"name\": \"Движение по полкам\", \"slug\": \"d\", \"link\": \"/problems/7322/d\"}, \"difficulty\": null, \"testsPassed\": 90, \"testsTotal\": 90, \"block_id\": 9027, \"problem_id\": 7322, \"problem_name\": \"Движение по полкам\", \"contest_id\": 672}, {\"id\": \"37996\", \"submissionNumber\": \"9\", \"when\": \"2026-10-01T16:22:17.420900Z\", \"time\": \"0.516 s\", \"language\": \"C++\", \"verdict\": {\"code\": \"correct\"}, \"status\": {\"type\": \"accepted\"}, \"result\": \"correct\", \"contestTime\": \"\", \"externalId\": null, \"score\": null, \"memory\": null, \"teamId\": \"103\", \"teamName\": \"Пользователь #37996\", \"student\": {\"id\": 103, \"name\": \"Пользователь #103\", \"teamId\": \"103\"}, \"task\": {\"id\": 7321, \"shortName\": \"C\", \"name\": \"Короткое сообщение\", \"slug\": \"c\", \"link\": \"/problems/7321/c\"}, \"difficulty\": null, \"testsPassed\": 100, \"testsTotal\": 100, \"block_id\": 9026, \"problem_id\": 7321, \"problem_name\": \"Короткое сообщение\", \"contest_id\": 672}, {\"id\": \"37952\", \"submissionNumber\": \"10\", \"when\": \"2026-10-01T16:09:25.600300Z\", \"time\": \"0.019 s\", \"language\": \"C++\", \"verdict\": {\"code\": \"correct\"}, \"status\": {\"type\": \"accepted\"}, \"result\": \"correct\", \"contestTime\": \"\", \"externalId\": null, \"score\": null, \"memory\": null, \"teamId\": \"103\", \"teamName\": \"Пользователь #37952\", \"student\": {\"id\": 103, \"name\": \"Пользователь #103\", \"teamId\": \"103\"}, \"task\": {\"id\": 7319, \"shortName\": \"A\", \"name\": \"Цветная гирлянда\", \"slug\": \"a\", \"link\": \"/problems/7319/a\"}, \"difficulty\": null, \"testsPassed\": 88, \"testsTotal\": 88, \"block_id\": 9024, \"problem_id\": 7319, \"problem_name\": \"Цветная гирлянда\", \"contest_id\": 672}, {\"id\": \"37933\", \"submissionNumber\": \"11\", \"when\": \"2026-10-01T16:02:21.221600Z\", \"time\": \"0.206 s\", \"language\": \"C++\", \"verdict\": {\"code\": \"correct\"}, \"status\": {\"type\": \"accepted\"}, \"result\": \"correct\", \"contestTime\": \"\", \"externalId\": null, \"score\": null, \"memory\": null, \"teamId\": \"103\", \"teamName\": \"Пользователь #37933\", \"student\": {\"id\": 103, \"name\": \"Пользователь #103\", \"teamId\": \"103\"}, \"task\": {\"id\": 7323, \"shortName\": \"E\", \"name\": \"Диагональные сигналы\", \"slug\": \"e\", \"link\": \"/problems/7323/e\"}, \"difficulty\": null, \"testsPassed\": 102, \"testsTotal\": 102, \"block_id\": 9028, \"problem_id\": 7323, \"problem_name\": \"Диагональные сигналы\", \"contest_id\": 672}], \"filters\": {\"students\": [{\"id\": 1, \"name\": \"Пользователь\"}, {\"id\": 64, \"name\": \"Пользователь\"}, {\"id\": 59, \"name\": \"Пользователь\"}, {\"id\": 56, \"name\": \"Пользователь\"}, {\"id\": 103, \"name\": \"Пользователь\"}], \"problems\": [{\"id\": 7319, \"name\": \"Цветная гирлянда\"}, {\"id\": 7320, \"name\": \"Совместимые ключи\"}, {\"id\": 7321, \"name\": \"Короткое сообщение\"}, {\"id\": 7322, \"name\": \"Движение по полкам\"}, {\"id\": 7323, \"name\": \"Диагональные сигналы\"}, {\"id\": 7324, \"name\": \"Полный ряд номеров\"}, {\"id\": 7325, \"name\": \"Равные подарки\"}, {\"id\": 7326, \"name\": \"Дежурство по кругу\"}, {\"id\": 7327, \"name\": \"Контрастные ленты\"}], \"languages\": [{\"id\": 2, \"name\": \"C++\"}, {\"id\": 1, \"name\": \"python\"}]}}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/lessons/906/statistics?lesson_assignment_id=947&session_id=768",
+   "status": 200,
+   "ms": 316,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:51:59 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "9941506b-32dc-46bf-8291-e9a3c08718fd"
+   },
+   "respBody": "{\"lesson_id\": 906, \"track_type\": \"group\", \"group_id\": 76, \"student_id\": null, \"solved_tasks\": {\"student_count\": 4, \"total_tasks\": 9, \"average_solved\": 7.25}, \"tasks\": [{\"block_id\": 9024, \"problem_id\": 7319, \"order\": 1, \"title\": \"Цветная гирлянда\", \"problem_name\": \"Цветная гирлянда\", \"problem_shortname\": \"A\", \"dj_task_id\": \"lvl-4-i-olympiad-practice-lvl4-sem1-03-frequencies-586296-948258\", \"attempted_count\": 4, \"solved_count\": 4}, {\"block_id\": 9025, \"problem_id\": 7320, \"order\": 2, \"title\": \"Совместимые ключи\", \"problem_name\": \"Совместимые ключи\", \"problem_shortname\": \"B\", \"dj_task_id\": \"lvl-4-i-olympiad-practice-lvl4-sem1-03-frequencies-586297-631340\", \"attempted_count\": 4, \"solved_count\": 4}, {\"block_id\": 9026, \"problem_id\": 7321, \"order\": 3, \"title\": \"Короткое сообщение\", \"problem_name\": \"Короткое сообщение\", \"problem_shortname\": \"C\", \"dj_task_id\": \"lvl-4-i-olympiad-practice-lvl4-sem1-03-frequencies-586298-d51d2a\", \"attempted_count\": 4, \"solved_count\": 4}, {\"block_id\": 9027, \"problem_id\": 7322, \"order\": 4, \"title\": \"Движение по полкам\", \"problem_name\": \"Движение по полкам\", \"problem_shortname\": \"D\", \"dj_task_id\": \"lvl-4-i-olympiad-practice-lvl4-sem1-03-frequencies-586299-ac5c7d\", \"attempted_count\": 4, \"solved_count\": 4}, {\"block_id\": 9028, \"problem_id\": 7323, \"order\": 5, \"title\": \"Диагональные сигналы\", \"problem_name\": \"Диагональные сигналы\", \"problem_shortname\": \"E\", \"dj_task_id\": \"lvl-4-i-olympiad-practice-lvl4-sem1-03-frequencies-586300-9847a5\", \"attempted_count\": 4, \"solved_count\": 4}, {\"block_id\": 9029, \"problem_id\": 7324, \"order\": 6, \"title\": \"Полный ряд номеров\", \"problem_name\": \"Полный ряд номеров\", \"problem_shortname\": \"F\", \"dj_task_id\": \"lvl-4-i-olympiad-practice-lvl4-sem1-03-frequencies-586301-e3bc23\", \"attempted_count\": 4, \"solved_count\": 4}, {\"block_id\": 9030, \"problem_id\": 7325, \"order\": 7, \"title\": \"Равные подарки\", \"problem_name\": \"Равные подарки\", \"problem_shortname\": \"G\", \"dj_task_id\": \"lvl-4-i-olympiad-practice-lvl4-sem1-03-frequencies-586302-97a83c\", \"attempted_count\": 2, \"solved_count\": 2}, {\"block_id\": 9031, \"problem_id\": 7326, \"order\": 8, \"title\": \"Дежурство по кругу\", \"problem_name\": \"Дежурство по кругу\", \"problem_shortname\": \"H\", \"dj_task_id\": \"lvl-4-i-olympiad-practice-lvl4-sem1-03-frequencies-586287-769816\", \"attempted_count\": 2, \"solved_count\": 2}, {\"block_id\": 9032, \"problem_id\": 7327, \"order\": 9, \"title\": \"Контрастные ленты\", \"problem_name\": \"Контрастные ленты\", \"problem_shortname\": \"I\", \"dj_task_id\": \"lvl-4-i-olympiad-practice-lvl4-sem1-03-frequencies-586295-3c815e\", \"attempted_count\": 2, \"solved_count\": 1}], \"languages\": {\"total_solutions\": 29, \"per_language\": {\"cpp\": 29}}, \"performance\": {\"average_time_spent_seconds\": null, \"minimal_solved_tasks\": 6}}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/conversations/490/messages/1229",
+   "status": 200,
+   "ms": 181,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "419",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:52:03 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   },
+   "respBody": "{\"id\": 1229, \"conversation_id\": 490, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: ОлПрактика lvl 4. Семестр I — 3. Частоты и множества\", \"created_at\": \"2026-10-12T17:39:28.148210Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 768, \"lesson_id\": 906, \"title\": \"ОлПрактика lvl 4. Семестр I — 3. Частоты и множества\", \"start_time\": \"2026-10-01T15:45:00Z\"}, \"reactions\": [], \"review\": null}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/conversations/490/messages?limit=30&thread_root_id=1229",
+   "status": 200,
+   "ms": 183,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-length": "151",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:52:03 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   },
+   "respBody": "{\"items\": [], \"limit\": 30, \"before_id\": null, \"next_cursor\": null, \"has_more\": false, \"around_id\": null, \"focus_message_id\": null, \"has_newer\": false, \"after_id\": null}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/conversations/490",
+   "status": 200,
+   "ms": 238,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "1321",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:52:03 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   },
+   "respBody": "{\"id\": 490, \"kind\": \"group\", \"status\": \"open\", \"created_by\": 1, \"identity_key\": \"group:76\", \"group_id\": 76, \"individual_track_id\": null, \"title\": \"ОлПрактика lvl 4 v1 A\", \"avatar_url\": null, \"description\": null, \"is_pinned\": false, \"assignee_manager_id\": null, \"last_message_id\": 2586, \"last_message_at\": \"2026-11-26T15:45:25.054864Z\", \"created_at\": \"2026-09-17T09:09:43.446446Z\", \"closed_at\": null, \"deleted_at\": null, \"deleted_by\": null, \"unread_count\": 0, \"thread_unread_count\": 2, \"current_user_notifications_enabled\": true, \"participants\": [{\"id\": 1, \"role\": \"member\", \"platform_role\": null, \"username\": \"user_1\", \"team_id\": \"3\", \"display_name\": \"Пользователь #1\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\", \"delete_student_messages\"]}, {\"id\": 71, \"role\": \"member\", \"platform_role\": \"methodologist\", \"username\": \"user_71\", \"team_id\": \"71\", \"display_name\": \"Пользователь #71\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\", \"delete_student_messages\"]}, {\"id\": 103, \"role\": \"member\", \"platform_role\": \"student\", \"username\": \"user_103\", \"team_id\": \"103\", \"display_name\": \"Пользователь #103\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\"]}, {\"id\": 56, \"role\": \"member\", \"platform_role\": \"student\", \"username\": \"user_56\", \"team_id\": \"56\", \"display_name\": \"Пользователь #56\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\"]}, {\"id\": 64, \"role\": \"member\", \"platform_role\": \"student\", \"username\": \"user_64\", \"team_id\": \"64\", \"display_name\": \"Пользователь #64\", \"avatar_url\": \"https://s3.twcstorage.ru/226ad248-f3899d05-5e20-4f06-93e6-0799a6a4ad8f/users/64/avatar.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=XVYUL9O21S4CIQ5JXQ16%2F20261126%2Fru-1%2Fs3%2Faws4_request&X-Amz-Date=20261126T195203Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=41def32b9f3af4e24c5ade33e8de3ec2c405d69a702465aff20e1a9a168d604d\", \"permissions\": [\"send_messages\", \"delete_own_messages\"]}, {\"id\": 59, \"role\": \"member\", \"platform_role\": \"student\", \"username\": \"user_59\", \"team_id\": \"59\", \"display_name\": \"Пользователь #59\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\"]}], \"last_message\": {\"id\": 2586, \"conversation_id\": 490, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"created_at\": \"2026-11-26T15:45:25.054864Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 1523, \"lesson_id\": 2099, \"title\": \"ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"start_time\": \"2026-11-26T15:45:00Z\"}, \"reactions\": [], \"review\": null}, \"current_user_permissions\": [\"send_messages\", \"delete_own_messages\"], \"counterpart\": null, \"group\": {\"id\": 76, \"title\": \"ОлПрактика lvl 4 v1 A\", \"avatar_url\": null, \"description\": null}}",
+   "error": null
+  }
+ ],
+ "clicks": [
+  {
+   "step": "lesson_session_768_interactive"
+  }
+ ],
+ "crawled_at": "2026-11-26T19:52:12.184342+00:00"
+}

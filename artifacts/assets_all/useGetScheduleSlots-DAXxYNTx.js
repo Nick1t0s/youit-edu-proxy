@@ -1,0 +1,1 @@
+import{i as o}from"./index-DQytr6Lw.js";import{s}from"./api-yIvPSx4a.js";import{s as t}from"./core.esm-zwcEPr5M.js";const i=e=>o({queryKey:t.list(e),queryFn:()=>s.getScheduleSlots(e),enabled:!!e.owner_id});export{i as u};

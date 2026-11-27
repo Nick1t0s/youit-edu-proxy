@@ -1,0 +1,1 @@
+import{j as a,a5 as i,a9 as e,a4 as t}from"./mui-CAapIgeE.js";const o=()=>a.jsxs(i,{gap:.75,"aria-hidden":"true",sx:{flex:1,minWidth:0},children:[a.jsx(e,{variant:"text",width:"32%",height:16,animation:"wave"}),a.jsx(t,{sx:{border:1,borderColor:"divider",borderRadius:1,px:1.5,py:1.25},children:a.jsx(e,{variant:"text",width:"48%",height:24,animation:"wave"})})]});export{o as S};

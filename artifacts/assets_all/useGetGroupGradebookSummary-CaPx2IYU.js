@@ -1,0 +1,1 @@
+import{i as r}from"./index-DQytr6Lw.js";import{g as o}from"./gradebookSheetsApi-DKRM6GN_.js";const u="groupGradebookSummary",t=e=>r({queryKey:[u,e],queryFn:()=>e==null?Promise.reject(new Error("group_id is required")):o.getGroupGradebookSummary(e),staleTime:300*1e3,refetchOnWindowFocus:!1,enabled:e!=null});export{u as G,t as u};

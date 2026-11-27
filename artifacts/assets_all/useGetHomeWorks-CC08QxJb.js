@@ -1,0 +1,1 @@
+import{i as r}from"./index-DQytr6Lw.js";import{h as s}from"./api-BADyuTF2.js";const m=(e,{enabled:o=!0}={})=>r({queryKey:["homeworks",e],queryFn:()=>s.getHomeWorks(e),enabled:o,staleTime:300*1e3,refetchOnWindowFocus:!1});export{m as u};

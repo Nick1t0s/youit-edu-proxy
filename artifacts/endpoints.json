@@ -1,0 +1,3492 @@
+[
+  {
+    "path": "/api/auth/login",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/auth/logout",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/auth/password-reset/confirm",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/auth/password-reset/request",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/auth/refresh_token",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/auth/session",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/auth/sessions",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/auth/sessions/{e}",
+    "methods": "DELETE",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/auth/switch-role",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/auth/users/{e}/password-reset",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/calendar/conference-rooms",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/calendar/conference-rooms/{e.roomId}",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/calendar/conflicts/preview",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/calendar/events",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/calendar/events/{e.eventId}",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/calendar/events/{e.eventId}/{e.action}",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/calendar/events/{e}",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/calendar/events/{e}/changes",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/calendar/layers",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/calendar/rates/{e.ownerType}/{e.ownerId}/{e.teacherId}",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/camps/",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/camps/{e}",
+    "methods": "DELETE,GET,PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/camps/{e}/groups/",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/camps/{e}/intensive/reports",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/camps/{t}/groups/",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/camps/{t}/groups/{n}",
+    "methods": "DELETE,PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/camps/{t}/groups/{n}/participants/{r}",
+    "methods": "DELETE,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/conversations",
+    "methods": "GET,POST",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/conversations/candidates",
+    "methods": "GET",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/conversations/lookup",
+    "methods": "GET",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/conversations/{e}",
+    "methods": "DELETE,GET",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/conversations/{e}/messages",
+    "methods": "GET,POST",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/conversations/{e}/messages/media",
+    "methods": "POST",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/conversations/{e}/messages/search",
+    "methods": "GET",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/conversations/{e}/messages/{t}",
+    "methods": "DELETE,GET,PATCH",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/conversations/{e}/messages/{t}/reactions/{encodeURIComponent(n)}",
+    "methods": "DELETE,PUT",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/conversations/{e}/notifications",
+    "methods": "PATCH",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/conversations/{e}/participants",
+    "methods": "GET,POST",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/conversations/{e}/participants/{t}",
+    "methods": "DELETE",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/conversations/{e}/participants/{t}/permissions",
+    "methods": "PATCH",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/conversations/{e}/participants/{t}/role",
+    "methods": "PATCH",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/conversations/{e}/read",
+    "methods": "POST",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/conversations/{e}/reviews",
+    "methods": "GET",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/conversations/{e}/status",
+    "methods": "POST",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/conversations/{e}/threads/{t}/read",
+    "methods": "POST",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/lesson-sessions/{e}/reviews",
+    "methods": "GET",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/lesson-sessions/{e}/thread",
+    "methods": "GET,POST",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/participant-roles",
+    "methods": "GET",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/permissions",
+    "methods": "GET",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/realtime/session",
+    "methods": "GET",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/support",
+    "methods": "GET",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/support/ticket-categories",
+    "methods": "GET",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/support/tickets",
+    "methods": "GET,POST",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/support/tickets/{e}",
+    "methods": "GET",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/support/tickets/{e}/close",
+    "methods": "POST",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/support/tickets/{e}/reopen",
+    "methods": "POST",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/chat-api/chat/unread-summary",
+    "methods": "GET",
+    "services": [
+      "Chat"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/client-errors",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "sendBeacon/fetch"
+    ]
+  },
+  {
+    "path": "/api/contests/submissions/queue",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/contests/{contestId}/submissions/stream",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "fetch-sse"
+    ]
+  },
+  {
+    "path": "/api/contests/{e}/submissions/{s}",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/contests/{e}/submissions/{s}/details",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/contests/{e}/submit",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/course-avatar-templates",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/course-enrollments/",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/course-enrollments/access-codes/redeem",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/course-enrollments/invitations/unassigned",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/course-enrollments/invitations/unassigned/{e.inviteId}/code",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/course-enrollments/my",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/course-enrollments/students",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/course-enrollments/{e.enrollmentId}/invitation",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/course-enrollments/{e}",
+    "methods": "GET,PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/course-enrollments/{e}/lessons/{t}/content",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/course-enrollments/{e}/lessons/{t}/progress",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/courses/",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/courses/{e}",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/courses/{e}/forks",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/courses/{e}/lessons",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/courses/{e}/lessons/{t}",
+    "methods": "DELETE",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/courses/{e}/materials.zip",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/courses/{t}",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/courses/{t}/lessons",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/courses/{t}/lessons/{n}",
+    "methods": "PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/education/cities",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/education/institutions",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/education/regions",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/faq/admin/categories",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/faq/admin/categories/reorder",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/faq/admin/categories/{e.categoryId}/subcategories/reorder",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/faq/admin/categories/{e}",
+    "methods": "DELETE,PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/faq/admin/pages",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/faq/admin/pages/{a}/inline-media/batch",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/faq/admin/pages/{e.pageId}/inline-media/batch",
+    "methods": "DELETE",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/faq/admin/pages/{e}",
+    "methods": "DELETE,PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/faq/admin/subcategories",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/faq/admin/subcategories/{e.subcategoryId}/pages/reorder",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/faq/admin/subcategories/{e}",
+    "methods": "DELETE,PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/faq/categories",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/faq/pages",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/faq/pages/{e}",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/faq/pages/{pageId}/inline-media/{mediaId}",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/finance/billing-periods",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/finance/billing-periods/{a}",
+    "methods": "GET,PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/finance/bonuses",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/finance/bonuses/{a}",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/finance/charges",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/finance/charges/{a}",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/finance/groups/{a}/summary",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/finance/history",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/finance/invoices",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/finance/invoices/{a}",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/finance/me/summary",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/finance/payroll/adjustments/{a}",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/finance/payroll/me/periods",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/finance/payroll/me/periods/{a}/lessons",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/finance/payroll/me/statistics",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/finance/payroll/periods/{a}",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/finance/payroll/periods/{a}/adjustments",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/finance/payroll/teachers/{a}/periods",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/finance/payroll/teachers/{a}/periods/{e}/lessons",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/finance/users/{a}/summary",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/finance/wallets/users/{a}",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/goals",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/goals/",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/goals/olympiads",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/goals/olympiads/{s}",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/goals/{s}",
+    "methods": "DELETE,PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/gradebooks/",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/gradebooks/entries/{s}",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/gradebooks/groups/{s}/summary",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/gradebooks/individual/sessions/{s}/attendance",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/gradebooks/individual/sessions/{s}/sheet",
+    "methods": "GET,PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/gradebooks/individual/sessions/{s}/submit",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/gradebooks/individual/tracks/{s}/history",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/gradebooks/sessions/{s}/attendance/confirm",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/gradebooks/sessions/{s}/rows/{e}",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/gradebooks/sessions/{s}/sheet",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/gradebooks/statistics",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/gradebooks/{s}",
+    "methods": "GET,PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/schedule/slots",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/sessions",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/{e}",
+    "methods": "DELETE,GET,PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/{e}/conference",
+    "methods": "GET,PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/{e}/courses",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/{e}/courses/{t}",
+    "methods": "DELETE",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/{e}/courses?generate_course_schedule_for_full_period={n??!1}",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/{e}/info",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/{e}/lessons",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/{e}/lessons/{t}",
+    "methods": "DELETE",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/{e}/plan",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/{e}/schedule/slots/generate",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/{e}/teacher",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/{e}/users",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/{e}/users/{t}",
+    "methods": "DELETE",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/{t}/schedule/slots",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/{t}/schedule/slots/fill",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/{t}/schedule/slots/save",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/{t}/schedule/slots/{n}",
+    "methods": "PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/{t}/schedule/slots/{n}/status",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/groups/{t}/schedule/slots/{n}/teacher",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/homeworks/",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/homeworks/statistics",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/homeworks/{s}/manual-submissions",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/homeworks/{s}/submissions",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/homeworks/{s}/submit",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/individual/",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/individual/schedule/slots",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/individual/sessions",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/individual/sessions/{e}",
+    "methods": "DELETE,PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/individual/templates",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/individual/templates/{e}",
+    "methods": "DELETE,GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/individual/templates/{t}",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/individual/templates/{t}/generate",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/individual/{e}/schedule/slots/{t}",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/individual/{t}",
+    "methods": "GET,PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/individual/{t}/schedule/slots",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/individual/{t}/schedule/slots/generate",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/individual/{t}/schedule/slots/{n}",
+    "methods": "DELETE,PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/individual/{t}/schedule/slots/{n}/generate",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/individual/{t}/schedule/slots/{n}/status",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/individual/{t}/schedule/slots/{n}/teacher",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/learning-tracks/{s}/{a}",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/learning-tracks/{s}/{a}/activity",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/learning-tracks/{s}/{a}/sessions",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/learning-tracks/{s}/{a}/stage-steps/{t}",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/learning-tracks/{s}/{a}/stages",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/learning-tracks/{s}/{a}/stages/{t}",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/learning-tracks/{s}/{a}/stages/{t}/archive",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/learning-tracks/{s}/{a}/stages/{t}/steps",
+    "methods": "PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/learning-tracks/{s}/{a}/statistics",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/learning-tracks/{s}/{a}/statistics/{t}/details",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/learning-tracks/{s}/{a}/task-statistics",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lesson-copies/{s}/targets/{e}/{t}",
+    "methods": "DELETE",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lesson-credits/me/balance-overview",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lesson-sessions/{s}",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/blocks/{a}/runs",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/blocks/{e}/theory-contents",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/blocks/{s}/hint-slides",
+    "methods": "GET,PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/blocks/{s}/questions",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/blocks/{s}/questions/bulk",
+    "methods": "PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/blocks/{s}/questions/{e}",
+    "methods": "DELETE",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/blocks/{s}/theory-contents/{e}",
+    "methods": "DELETE,PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/blocks/{s}/theory-contents/{e}/runs",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/from-blocks",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{a}/blocks/{_}/attempts/my",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/blocks",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/blocks/bulk",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/blocks/{t}",
+    "methods": "PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/blocks/{t}/hint-media",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/inline-media",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/inline-media/batch",
+    "methods": "DELETE,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/manual-tasks/submissions",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/manual-tasks/submissions/{t}/review",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/manual-tasks/{t}/attachments/presign",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/manual-tasks/{t}/submissions",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/notebook-tasks/submissions",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/notebook-tasks/submissions/{t}/executions/retry",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/notebook-tasks/submissions/{t}/review",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/notebook-tasks/{t}",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/notebook-tasks/{t}/attachments/presign",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/notebook-tasks/{t}/grader",
+    "methods": "DELETE,GET,PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/notebook-tasks/{t}/grader/presign",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/notebook-tasks/{t}/grading",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/notebook-tasks/{t}/preview-runs",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/notebook-tasks/{t}/submissions/draft",
+    "methods": "PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/notebook-tasks/{t}/submit",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/notebook-tasks/{t}/template",
+    "methods": "PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{e}/notebook-tasks/{t}/template/presign",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{lessonId}/inline-media/{mediaId}",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{s}",
+    "methods": "GET,PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{s}/attempts/{e}/submit",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{s}/attempts/{e}/test/answer",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{s}/attempts/{e}/test/state",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{s}/blocks",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{s}/blocks/from-lesson/{e}",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{s}/blocks/{e}",
+    "methods": "DELETE",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{s}/blocks/{e}/hint-slides/view",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{s}/blocks/{e}/test/start",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{s}/blocks/{e}/test/start-flow",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{s}/blocks/{e}/view",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{s}/copies",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{s}/materials.zip",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{s}/results",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{s}/statistics",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{s}/submissions",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{s}/task-statements.zip",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{s}/tasks",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/lessons/{s}/tasks/{e}/submissions",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/payments/bills/{e}",
+    "methods": "GET",
+    "services": [
+      "Billing"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/payments/my/bills/{e}",
+    "methods": "GET",
+    "services": [
+      "Billing"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/payments/my/table",
+    "methods": "GET",
+    "services": [
+      "Billing"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/payments/my/wallet/top-up",
+    "methods": "POST",
+    "services": [
+      "Billing"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/payments/my/{e}/checkout",
+    "methods": "POST",
+    "services": [
+      "Billing"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/payments/platform/bills",
+    "methods": "POST",
+    "services": [
+      "Billing"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/payments/platform/scopes/{e.scopeType}/{e.scopeId}/preview",
+    "methods": "GET",
+    "services": [
+      "Billing"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/payments/table",
+    "methods": "GET",
+    "services": [
+      "Billing"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/payments/turnover",
+    "methods": "GET",
+    "services": [
+      "Billing"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/problem-editor/jobs/{encodeURIComponent(t)}",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/problem-editor/jobs/{encodeURIComponent(t)}/cancel",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/problem-editor/problems",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/problem-editor/problems/open",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/problem-editor/problems/{n.problemId}/versions/{n.contentRevision}",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/problem-editor/problems/{t}",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/problem-editor/problems/{t}/draft",
+    "methods": "PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/problem-editor/problems/{t}/import-execution",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/problem-editor/problems/{t}/jobs",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/problem-editor/publications/{e}/attachments/{t}",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/problem-editor/sources/{e.sourceProblemId}/draft",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/problem-editor/sources/{e}",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/problems",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/problems/examples/{e}",
+    "methods": "DELETE",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/problems/examples/{t}",
+    "methods": "PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/problems/{e}",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/problems/{e}/statement.pdf",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/problems/{problemId}/statement-media/{mediaId}",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/problems/{t}/examples",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/problems/{t}/extra",
+    "methods": "PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/problems/{t}/statement-media/batch",
+    "methods": "DELETE,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/programming-languages/",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/reports/",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/reports/{e}",
+    "methods": "GET,PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/schedule/plan",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/schedule/plan/courses",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/schedule/plan/courses/{s}",
+    "methods": "DELETE",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/schedule/plan/lessons",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/schedule/plan/lessons/order",
+    "methods": "PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/schedule/plan/lessons/{s}",
+    "methods": "DELETE",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/schedule/recurrence/change",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/schedule/sessions/{s}",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/schedule/slots",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/schedule/slots/assignments/clear",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/schedule/slots/fill",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/schedule/slots/generate",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/schedule/slots/save",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/schedule/slots/{e.slotId}/early-access",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/schedule/slots/{n}/teacher",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/schedule/slots/{s.id}",
+    "methods": "PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/schedule/slots/{s}",
+    "methods": "DELETE",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/schedule/slots/{s}/reschedule",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/subjects/",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/subjects/{e}",
+    "methods": "DELETE",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/subjects/{t}",
+    "methods": "PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/absences/all",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/absences/calendar",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/bulk",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/lookup-by-email",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/manager-dashboard/new-students",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/manager-dashboard/teacher-debts",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/me",
+    "methods": "GET,PATCH,PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/me/children",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/me/password",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/register",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/register/confirm",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/register/resend",
+    "methods": "POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/statistics",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{e}",
+    "methods": "GET,PATCH,PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{e}/absences",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{e}/absences/{t}",
+    "methods": "DELETE,GET,PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{e}/absences/{t}/status",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{e}/avatar",
+    "methods": "DELETE,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{e}/children",
+    "methods": "PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{e}/debts",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{e}/debts/items",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{e}/educations",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{e}/educations/{t}",
+    "methods": "DELETE,PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{e}/groups",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{e}/preview",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{e}/roles",
+    "methods": "PUT",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{e}/subject-experiences",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{e}/subject-experiences/{t}",
+    "methods": "DELETE,PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{e}/task-analytics",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{n}/events/calendar",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{s}/calendar",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{s}/learning-tracks/overview",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{s}/lessons",
+    "methods": "GET",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{t}/recommendations",
+    "methods": "GET,POST",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{t}/recommendations/{s}",
+    "methods": "DELETE,PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/api/users/{t}/recommendations/{s}/status",
+    "methods": "PATCH",
+    "services": [
+      "Main"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/notifications-api/notifications",
+    "methods": "GET",
+    "services": [
+      "Notifications"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/notifications-api/notifications/read_all",
+    "methods": "POST",
+    "services": [
+      "Notifications"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/notifications-api/notifications/stream",
+    "methods": "GET",
+    "services": [
+      "Notifications"
+    ],
+    "transports": [
+      "fetch-sse"
+    ]
+  },
+  {
+    "path": "/notifications-api/notifications/unread_count",
+    "methods": "GET",
+    "services": [
+      "Notifications"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "/notifications-api/notifications/{e}/read",
+    "methods": "POST",
+    "services": [
+      "Notifications"
+    ],
+    "transports": [
+      "axios"
+    ]
+  },
+  {
+    "path": "<presigned.url>",
+    "methods": "POST",
+    "services": [
+      "External S3"
+    ],
+    "transports": [
+      "fetch-presigned"
+    ]
+  },
+  {
+    "path": "wss://youit-edu.ru/connection/websocket",
+    "methods": "WS",
+    "services": [
+      "Realtime WS"
+    ],
+    "transports": [
+      "websocket"
+    ]
+  }
+]

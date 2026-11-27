@@ -1,0 +1,1 @@
+import{cA as s,b$ as r}from"./index-DQytr6Lw.js";const o=(e={},{enabled:n=!0}={})=>s({queryKey:["course-enrollments","infinite",e],queryFn:t=>r.getAll({...e,page:t}),enabled:n,staleTime:300*1e3,refetchOnWindowFocus:!1});export{o as u};

@@ -1,0 +1,1 @@
+import{cA as o,bF as i}from"./index-DQytr6Lw.js";const y=({userId:e,page:r=1,page_size:u=10,...s},{enabled:t=!0}={})=>o({queryKey:["userGroups",e,u,r,s],queryFn:n=>i.getUserGroups(e,{...s,page:n,page_size:u}),enabled:!!e&&t,page:r});export{y as u};

@@ -1,0 +1,81 @@
+{
+ "path": "/confirm-registration",
+ "final_url": "https://youit-edu.ru/confirm-registration",
+ "title": "Подтверждение регистрации — YouIT",
+ "text": "Подтверждение регистрации\nВведите код, который мы отправили на ваш email\nдля подтверждения регистрации\nОтправить ещё раз\nОтменить\nПодтвердить",
+ "headings": [],
+ "storage": {
+  "local": {
+   "auth-storage": "{\"state\": {\"user\": null, \"isAuthenticated\": false, \"activeRole\": null, \"pendingSession\": null, \"challengeId\": null}, \"version\": 0}",
+   "children-storage": "{\"state\": {\"selectedChildId\": null}, \"version\": 0}",
+   "ui-storage": "{\"state\": {\"isSidebarOpen\": false, \"isLessonSlidesOpen\": true}, \"version\": 2}"
+  },
+  "session": {
+   "chat-drafts": "{\"state\": {\"drafts\": {}}, \"version\": 0}"
+  }
+ },
+ "role": "student",
+ "calls": [
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/auth/session",
+   "status": 401,
+   "ms": 83,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:22:22 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "www-authenticate": "Bearer",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "32ef39b3-9a59-4157-9568-1e82c8acf6ff"
+   },
+   "respBody": "{\"error_code\": \"UNAUTHORIZED\", \"message\": \"Не удалось проверить учетные данные\"}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "POST",
+   "url": "/api/auth/refresh_token",
+   "status": 401,
+   "ms": 100,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "access-control-allow-credentials": "true",
+    "access-control-allow-origin": "https://youit-edu.ru",
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:22:22 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding, Origin",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "21c0d3e1-ce56-4b61-a964-4e62d602cbba"
+   },
+   "respBody": "{\"error_code\": \"UNAUTHORIZED\", \"message\": \"Отсутствует refresh-токен\"}",
+   "error": null
+  }
+ ],
+ "clicks": [],
+ "crawled_at": "2026-11-26T19:22:26.332671+00:00"
+}

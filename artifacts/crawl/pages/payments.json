@@ -1,0 +1,278 @@
+{
+ "path": "/payments",
+ "final_url": "https://youit-edu.ru/payments",
+ "title": "Страница не найдена — YouIT",
+ "text": "Главная\nРасписание\nРежим обучения\nМои занятия\nСамообучение\nДомашние задания\nОтчеты\nЦели\nFAQ\nВыход\nСтраница не найдена\n22:26:50\nчт, 26 ноября\n14\nУченик\nН Я\n404\nСтраница не найдена\nВернуться назад\nВернуться на главную\n2",
+ "headings": [
+  "Страница не найдена",
+  "404"
+ ],
+ "storage": {
+  "local": {
+   "auth-storage": "{\"state\": {\"user\": {\"first_name\": \"Имя\", \"last_name\": \"Фамилия\", \"username\": \"user_103\", \"patronymic\": \"Отчество\", \"email\": \"student@example.com\", \"phone\": \"+70000000000\", \"phone2\": null, \"parent_full_name\": null, \"parent_phone\": null, \"email2\": null, \"gender\": null, \"city\": null, \"about\": null, \"birth_date\": null, \"telegram_nick\": null, \"role\": \"student\", \"weekly_workload_hours\": null, \"is_olympiad\": false, \"is_team_student\": false, \"work_schedule\": [], \"grade_levels\": null, \"student_class\": null, \"group_rate\": null, \"individual_rate\": null, \"subject_interests\": [], \"subject_expectations\": [], \"parent_ids\": [], \"roles\": [\"student\"], \"active_role\": \"student\", \"weekly_budget\": null, \"amocrm_profile_url\": null, \"id\": 103, \"is_active\": true, \"created_at\": \"2026-08-14T11:52:45.826994Z\", \"updated_at\": null, \"team_id\": \"103\", \"avatar_url\": null, \"active_group_sessions\": 0, \"active_individual_sessions\": 0, \"subject_shares\": [], \"educations\": [], \"achievements\": [], \"course_goals\": [], \"nearest_lesson\": null, \"groups\": [{\"id\": 23, \"name\": \"4 Сезона 2026. Параллель 6\"}, {\"id\": 76, \"name\": \"ОлПрактика lvl 4 v1 A\"}], \"individual_lessons\": [], \"children\": [], \"parents\": []}, \"isAuthenticated\": true, \"activeRole\": \"student\", \"pendingSession\": null, \"challengeId\": null}, \"version\": 0}",
+   "lastAuthCheck": "1795721208875",
+   "ui-storage": "{\"state\": {\"isSidebarOpen\": true, \"isLessonSlidesOpen\": true}, \"version\": 2}",
+   "youit:quick-chat-launcher:v1": "{\"left\": 1360, \"top\": 1041}",
+   "youit:quick-chat-window:v1": "{\"left\": 976, \"top\": 425, \"width\": 440, \"height\": 600}"
+  },
+  "session": {
+   "youit:chat-session:v1:103:student": "{\"isOpen\": false, \"conversationId\": null, \"threadRootId\": null, \"messageId\": null}"
+  }
+ },
+ "role": "student",
+ "calls": [
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/auth/session",
+   "status": 200,
+   "ms": 100,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:26:47 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "b0db0a9f-08fc-4d2d-ba7f-043396c4acab"
+   },
+   "respBody": "{\"message\": \"ok\", \"active_role\": \"student\", \"roles\": [\"student\"], \"role_selection_required\": false, \"user_id\": 103}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/users/me",
+   "status": 200,
+   "ms": 164,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:26:47 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "1fe4e4ce-dc7d-4f8b-ac45-72a010a6ecb5"
+   },
+   "respBody": "{\"first_name\": \"Имя\", \"last_name\": \"Фамилия\", \"username\": \"user_103\", \"patronymic\": \"Отчество\", \"email\": \"student@example.com\", \"phone\": \"+70000000000\", \"phone2\": null, \"parent_full_name\": null, \"parent_phone\": null, \"email2\": null, \"gender\": null, \"city\": null, \"about\": null, \"birth_date\": null, \"telegram_nick\": null, \"role\": \"student\", \"weekly_workload_hours\": null, \"is_olympiad\": false, \"is_team_student\": false, \"work_schedule\": [], \"grade_levels\": null, \"student_class\": null, \"group_rate\": null, \"individual_rate\": null, \"subject_interests\": [], \"subject_expectations\": [], \"parent_ids\": [], \"roles\": [\"student\"], \"active_role\": \"student\", \"weekly_budget\": null, \"amocrm_profile_url\": null, \"id\": 103, \"is_active\": true, \"created_at\": \"2026-08-14T11:52:45.826994Z\", \"updated_at\": null, \"team_id\": \"103\", \"avatar_url\": null, \"active_group_sessions\": 0, \"active_individual_sessions\": 0, \"subject_shares\": [], \"educations\": [], \"achievements\": [], \"course_goals\": [], \"nearest_lesson\": null, \"groups\": [{\"id\": 23, \"name\": \"4 Сезона 2026. Параллель 6\"}, {\"id\": 76, \"name\": \"ОлПрактика lvl 4 v1 A\"}], \"individual_lessons\": [], \"children\": [], \"parents\": []}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/notifications-api/notifications/unread_count",
+   "status": 200,
+   "ms": 126,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-length": "19",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:26:48 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Origin",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "70b0d2d0-f39f-4884-8f21-7834d5a115df"
+   },
+   "respBody": "{\"unread_count\": 14}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/notifications-api/notifications?page=1&page_size=10",
+   "status": 200,
+   "ms": 126,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "819",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:26:48 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding, Origin",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "f89c231b-cbea-4201-969a-bd77519725ad"
+   },
+   "respBody": "{\"total\": 17, \"page\": 1, \"page_size\": 10, \"items\": [{\"id\": 61043, \"date\": \"2026-11-26T14:11:26.848885Z\", \"is_read\": true, \"type\": \"nearest_lesson_reminder\", \"context\": {\"lessonId\": 2099, \"sessionId\": 1523, \"startsAt\": \"2026-11-26T15:45:00Z\", \"groupId\": 76, \"groupName\": \"ОлПрактика lvl 4 v1 A\", \"campId\": null, \"subjectName\": \"ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"teacherId\": 1}}, {\"id\": 57728, \"date\": \"2026-11-19T13:57:40.106220Z\", \"is_read\": true, \"type\": \"nearest_lesson_reminder\", \"context\": {\"lessonId\": 2098, \"sessionId\": 1345, \"startsAt\": \"2026-11-19T15:45:00Z\", \"groupId\": 76, \"groupName\": \"ОлПрактика lvl 4 v1 A\", \"campId\": null, \"subjectName\": \"ОлПрактика lvl 4. Семестр I — 9. Перестановки и очереди при ограниченных действиях\", \"teacherId\": 1}}, {\"id\": 52997, \"date\": \"2026-11-12T13:46:36.978495Z\", \"is_read\": true, \"type\": \"nearest_lesson_reminder\", \"context\": {\"lessonId\": 2097, \"sessionId\": 1266, \"startsAt\": \"2026-11-12T15:45:00Z\", \"groupId\": 76, \"groupName\": \"ОлПрактика lvl 4 v1 A\", \"campId\": null, \"subjectName\": \"ОлПрактика lvl 4. Семестр I — 8. Состояние между событиями: обновление, восстановление, учёт\", \"teacherId\": 1}}, {\"id\": 49706, \"date\": \"2026-11-05T16:40:24.232734Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"Изображение\", \"kind\": \"group\"}}, {\"id\": 49708, \"date\": \"2026-11-05T16:40:24.219792Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"Изображение\", \"kind\": \"group\"}}, {\"id\": 49703, \"date\": \"2026-11-05T16:34:04.677410Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"мопс\", \"kind\": \"group\"}}, {\"id\": 49697, \"date\": \"2026-11-05T16:34:04.288128Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"мопс\", \"kind\": \"group\"}}, {\"id\": 49684, \"date\": \"2026-11-05T16:33:53.777569Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"Изображение\", \"kind\": \"group\"}}, {\"id\": 49693, \"date\": \"2026-11-05T16:33:53.731804Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"Изображение\", \"kind\": \"group\"}}, {\"id\": 49656, \"date\": \"2026-11-05T16:01:16.895505Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"хай хай\", \"kind\": \"group\"}}]}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/realtime/session",
+   "status": 200,
+   "ms": 139,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "460",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:26:48 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-ratelimit-remaining": "25"
+   },
+   "respBody": "{\"transport_mode\": \"centrifugo\", \"centrifugo_ws_url\": \"wss://youit-edu.ru/connection/websocket\", \"centrifugo_channel\": \"chat:user:103\", \"centrifugo_connection_token\": \"<REDACTED_JWT>\", \"centrifugo_subscription_token\": \"<REDACTED_JWT>\", \"token_expires_at\": \"2026-11-26T20:26:48.997886Z\", \"features\": {\"lesson_started\": true, \"track_chats\": true}}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/unread-summary",
+   "status": 200,
+   "ms": 140,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-length": "42",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:26:48 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   },
+   "respBody": "{\"unread_count\": 0, \"thread_unread_count\": 2}",
+   "error": null
+  },
+  {
+   "kind": "ws-open",
+   "method": "",
+   "url": "wss://youit-edu.ru/connection/websocket",
+   "status": null,
+   "ms": null,
+   "reqHeaders": null,
+   "reqBody": null,
+   "respHeaders": null,
+   "respBody": null,
+   "error": null
+  },
+  {
+   "kind": "ws-out",
+   "method": "",
+   "url": "wss://youit-edu.ru/connection/websocket",
+   "status": null,
+   "ms": null,
+   "reqHeaders": null,
+   "reqBody": "{\"connect\":{\"token\":\"<REDACTED_JWT>\",\"name\":\"js\"},\"id\":1}\n{\"subscribe\":{\"channel\":\"chat:user:103\",\"token\":\"<REDACTED_JWT>\",\"flag\":1},\"id\":2}",
+   "respHeaders": null,
+   "respBody": null,
+   "error": null
+  },
+  {
+   "kind": "ws-in",
+   "method": "",
+   "url": "wss://youit-edu.ru/connection/websocket",
+   "status": null,
+   "ms": null,
+   "reqHeaders": null,
+   "reqBody": null,
+   "respHeaders": null,
+   "respBody": "{\"id\":1,\"connect\":{\"client\":\"7083b136-116b-40c4-b480-ed19dccb55fa\",\"version\":\"5.4.9\",\"expires\":true,\"ttl\":3599,\"ping\":25,\"pong\":true}}\n{\"id\":2,\"subscribe\":{\"expires\":true,\"ttl\":3599}}",
+   "error": null
+  }
+ ],
+ "clicks": [
+  {
+   "element": {
+    "href": "",
+    "idx": 1,
+    "role": "",
+    "tag": "button",
+    "text": "Свернуть меню",
+    "zone": "main"
+   },
+   "calls": 0,
+   "navigated": false,
+   "url_after": "https://youit-edu.ru/payments"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 11,
+    "role": "",
+    "tag": "button",
+    "text": "Вернуться назад",
+    "zone": "main"
+   },
+   "error": "Message: element not interactable\n  (Session info: chrome=157.0.8103.50); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#element"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 13,
+    "role": "",
+    "tag": "button",
+    "text": "Вернуться на главную",
+    "zone": "main"
+   },
+   "error": "Message: element not interactable\n  (Session info: chrome=157.0.8103.50); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#element"
+  },
+  {
+   "element": {
+    "href": "",
+    "idx": 14,
+    "role": "",
+    "tag": "button",
+    "text": "2",
+    "zone": "main"
+   },
+   "error": "Message: element not interactable\n  (Session info: chrome=157.0.8103.50); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#element"
+  }
+ ],
+ "crawled_at": "2026-11-26T19:26:54.443156+00:00"
+}

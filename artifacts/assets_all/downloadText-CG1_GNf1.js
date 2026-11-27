@@ -1,0 +1,1 @@
+const n=(o,c)=>{const t=URL.createObjectURL(new Blob([c],{type:"text/plain;charset=utf-8"})),e=document.createElement("a");e.href=t,e.download=o,e.click(),setTimeout(()=>URL.revokeObjectURL(t),1e3)};export{n as d};

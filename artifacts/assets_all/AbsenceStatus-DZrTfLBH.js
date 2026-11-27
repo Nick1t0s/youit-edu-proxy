@@ -1,0 +1,1 @@
+import{j as s,Y as e}from"./mui-CAapIgeE.js";import{v as r}from"./absenceTypeTranslations-CFLIVbJC.js";const c=({absence:a})=>{const t=a.vacation_status;return s.jsx(e,{size:"small",color:a.cancelled_at?"default":t==="approved"?"success":t==="rejected"?"error":t==="submitted"?"warning":"default",label:a.cancelled_at?"Отозвано":t?r[t]:"Зарегистрировано"})};export{c as A};

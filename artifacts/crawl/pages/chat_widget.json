@@ -1,0 +1,659 @@
+{
+ "path": "/__chat__",
+ "final_url": "https://youit-edu.ru/?profile_tab=personal",
+ "title": "Личный профиль — YouIT",
+ "text": "Главная\n22:24:45\nчт, 26 ноября\n14\nУченик\nН Я\nНЯ\nПользователь\n- Не указано\n- Не указано\n- Не указано\nУченик\n+70000000000\n- Не указано\nstudent@example.com\n-\nЛичные\nОбразование\nБезопасность\nОбщее\nИмя\nФамилия\nОтчество\nДата рождения\nПол\nНе указан\nГород\nО себе\nКонтакты\nEmail\nEmail2\nТелефон\nТелефон2\nТелеграм\nОтмена\nСохранить\n4С\n4 Сезона 2026. Параллель 6\nУрок начался\n4 сезона 2026. Параллель 6. Мультисет\n20 августа, 10:00\nОткрыть урок\nОбсудить урок\nУрок начался\n4 сезона 2026. Параллель 6. Приоритетная очередь\n20 августа, 10:15\nОткрыть урок\nОбсудить урок\nУрок начался\n4 сезона 2026. Параллель 6. Линейные алгоритмы\n21 августа, 10:00\nОткрыть урок\nОбсудить урок\nУрок начался\n4 сезона 2026. Параллель 6. Sqrt декомпозиция\n22 августа, 10:00\nОткрыть урок\nОбсудить урок\nУрок начался\n4 сезона 2026. Параллель 6. ДП игры\n23 августа, 10:00\nОткрыть урок\nОбсудить урок\nУрок начался\n4 сезона 2026. Параллель 6. ДП рюкзак\n24 августа, 10:00\nОткрыть урок\nОбсудить урок\nУрок начался\n4 сезона 2026. Параллель 6. ДП подстроки\n27 августа, 10:00\nОткрыть урок\nОбсудить урок\nУрок начался\n4 сезона 2026. Параллель 6. Дейкстра\n28 августа, 10:00\nОткрыть урок\nОбсудить урок\nУрок начался\n4 сезона 2026. Параллель 6. Хеши\n29 августа, 10:00\nОткрыть урок\nОбсудить урок\nУрок начался\nРазбор задач - 21.08.2026 07:15\n21 августа, 10:15\nОткрыть урок\nОбсудить урок\nУрок начался\nРазбор задач - 23.08.2026 07:15\n23 августа, 10:15\nОткрыть урок\nОбсудить урок\nУрок начался\nРазбор задач - 24.08.2026 07:15\n24 августа, 10:15\nОткрыть урок\nОбсудить урок\nУрок начался\n4 сезона 2026. Параллель 6. Дерево отрезков\n26 августа, 10:00\nОткрыть урок\nОбсудить урок\nУрок начался\nРазбор задач - 27.08.2026 07:15\n27 августа, 10:15\nОткрыть урок\nОбсудить урок\nЯН\nПользователь • Участник\n<img src=x onerror=alert('XSS')>\n18.11 21:19\nЭтот чат закрыт. Отправка сообщений недоступна.",
+ "headings": [
+  "Главная",
+  "Чаты"
+ ],
+ "storage": {
+  "local": {
+   "auth-storage": "{\"state\": {\"user\": {\"first_name\": \"Имя\", \"last_name\": \"Фамилия\", \"username\": \"user_103\", \"patronymic\": \"Отчество\", \"email\": \"student@example.com\", \"phone\": \"+70000000000\", \"phone2\": null, \"parent_full_name\": null, \"parent_phone\": null, \"email2\": null, \"gender\": null, \"city\": null, \"about\": null, \"birth_date\": null, \"telegram_nick\": null, \"role\": \"student\", \"weekly_workload_hours\": null, \"is_olympiad\": false, \"is_team_student\": false, \"work_schedule\": [], \"grade_levels\": null, \"student_class\": null, \"group_rate\": null, \"individual_rate\": null, \"subject_interests\": [], \"subject_expectations\": [], \"parent_ids\": [], \"roles\": [\"student\"], \"active_role\": \"student\", \"weekly_budget\": null, \"amocrm_profile_url\": null, \"id\": 103, \"is_active\": true, \"created_at\": \"2026-08-14T11:52:45.826994Z\", \"updated_at\": null, \"team_id\": \"103\", \"avatar_url\": null, \"active_group_sessions\": 0, \"active_individual_sessions\": 0, \"subject_shares\": [], \"educations\": [], \"achievements\": [], \"course_goals\": [], \"nearest_lesson\": null, \"groups\": [{\"id\": 23, \"name\": \"4 Сезона 2026. Параллель 6\"}, {\"id\": 76, \"name\": \"ОлПрактика lvl 4 v1 A\"}], \"individual_lessons\": [], \"children\": [], \"parents\": []}, \"isAuthenticated\": true, \"activeRole\": \"student\", \"pendingSession\": null, \"challengeId\": null}, \"version\": 0}",
+   "lastAuthCheck": "1795721062389",
+   "youit:quick-chat-launcher:v1": "{\"left\": 1360, \"top\": 1041}",
+   "youit:quick-chat-window:v1": "{\"width\": 440, \"height\": 600, \"left\": 976, \"top\": 425}"
+  },
+  "session": {
+   "youit:chat-session:v1:103:student": "{\"isOpen\": true, \"conversationId\": 91, \"threadRootId\": null, \"messageId\": null}"
+  }
+ },
+ "role": "student",
+ "calls": [
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/auth/session",
+   "status": 200,
+   "ms": 104,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:24:21 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "c3027f9c-196d-4acd-9d91-e854d9f4005c"
+   },
+   "respBody": "{\"message\": \"ok\", \"active_role\": \"student\", \"roles\": [\"student\"], \"role_selection_required\": false, \"user_id\": 103}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/users/me",
+   "status": 200,
+   "ms": 297,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:24:21 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "f9d73783-cde8-4f85-8e29-51ae83239267"
+   },
+   "respBody": "{\"first_name\": \"Имя\", \"last_name\": \"Фамилия\", \"username\": \"user_103\", \"patronymic\": \"Отчество\", \"email\": \"student@example.com\", \"phone\": \"+70000000000\", \"phone2\": null, \"parent_full_name\": null, \"parent_phone\": null, \"email2\": null, \"gender\": null, \"city\": null, \"about\": null, \"birth_date\": null, \"telegram_nick\": null, \"role\": \"student\", \"weekly_workload_hours\": null, \"is_olympiad\": false, \"is_team_student\": false, \"work_schedule\": [], \"grade_levels\": null, \"student_class\": null, \"group_rate\": null, \"individual_rate\": null, \"subject_interests\": [], \"subject_expectations\": [], \"parent_ids\": [], \"roles\": [\"student\"], \"active_role\": \"student\", \"weekly_budget\": null, \"amocrm_profile_url\": null, \"id\": 103, \"is_active\": true, \"created_at\": \"2026-08-14T11:52:45.826994Z\", \"updated_at\": null, \"team_id\": \"103\", \"avatar_url\": null, \"active_group_sessions\": 0, \"active_individual_sessions\": 0, \"subject_shares\": [], \"educations\": [], \"achievements\": [], \"course_goals\": [], \"nearest_lesson\": null, \"groups\": [{\"id\": 23, \"name\": \"4 Сезона 2026. Параллель 6\"}, {\"id\": 76, \"name\": \"ОлПрактика lvl 4 v1 A\"}], \"individual_lessons\": [], \"children\": [], \"parents\": []}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/notifications-api/notifications/unread_count",
+   "status": 200,
+   "ms": 112,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-length": "19",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:24:22 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Origin",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "e8d0e8d1-4b64-4f8f-bf26-4b2c1c5f405d"
+   },
+   "respBody": "{\"unread_count\": 14}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/realtime/session",
+   "status": 200,
+   "ms": 112,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "456",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:24:21 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-ratelimit-remaining": "29"
+   },
+   "respBody": "{\"transport_mode\": \"centrifugo\", \"centrifugo_ws_url\": \"wss://youit-edu.ru/connection/websocket\", \"centrifugo_channel\": \"chat:user:103\", \"centrifugo_connection_token\": \"<REDACTED_JWT>\", \"centrifugo_subscription_token\": \"<REDACTED_JWT>\", \"token_expires_at\": \"2026-11-26T20:24:22.599274Z\", \"features\": {\"lesson_started\": true, \"track_chats\": true}}",
+   "error": null
+  },
+  {
+   "kind": "ws-open",
+   "method": "",
+   "url": "wss://youit-edu.ru/connection/websocket",
+   "status": null,
+   "ms": null,
+   "reqHeaders": null,
+   "reqBody": null,
+   "respHeaders": null,
+   "respBody": null,
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/notifications-api/notifications?page=1&page_size=10",
+   "status": 200,
+   "ms": 116,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "819",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:24:22 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding, Origin",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "db2a6cb5-843d-445e-9fa9-fbb48f6193e6"
+   },
+   "respBody": "{\"total\": 17, \"page\": 1, \"page_size\": 10, \"items\": [{\"id\": 61043, \"date\": \"2026-11-26T14:11:26.848885Z\", \"is_read\": true, \"type\": \"nearest_lesson_reminder\", \"context\": {\"lessonId\": 2099, \"sessionId\": 1523, \"startsAt\": \"2026-11-26T15:45:00Z\", \"groupId\": 76, \"groupName\": \"ОлПрактика lvl 4 v1 A\", \"campId\": null, \"subjectName\": \"ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"teacherId\": 1}}, {\"id\": 57728, \"date\": \"2026-11-19T13:57:40.106220Z\", \"is_read\": true, \"type\": \"nearest_lesson_reminder\", \"context\": {\"lessonId\": 2098, \"sessionId\": 1345, \"startsAt\": \"2026-11-19T15:45:00Z\", \"groupId\": 76, \"groupName\": \"ОлПрактика lvl 4 v1 A\", \"campId\": null, \"subjectName\": \"ОлПрактика lvl 4. Семестр I — 9. Перестановки и очереди при ограниченных действиях\", \"teacherId\": 1}}, {\"id\": 52997, \"date\": \"2026-11-12T13:46:36.978495Z\", \"is_read\": true, \"type\": \"nearest_lesson_reminder\", \"context\": {\"lessonId\": 2097, \"sessionId\": 1266, \"startsAt\": \"2026-11-12T15:45:00Z\", \"groupId\": 76, \"groupName\": \"ОлПрактика lvl 4 v1 A\", \"campId\": null, \"subjectName\": \"ОлПрактика lvl 4. Семестр I — 8. Состояние между событиями: обновление, восстановление, учёт\", \"teacherId\": 1}}, {\"id\": 49706, \"date\": \"2026-11-05T16:40:24.232734Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"Изображение\", \"kind\": \"group\"}}, {\"id\": 49708, \"date\": \"2026-11-05T16:40:24.219792Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"Изображение\", \"kind\": \"group\"}}, {\"id\": 49703, \"date\": \"2026-11-05T16:34:04.677410Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"мопс\", \"kind\": \"group\"}}, {\"id\": 49697, \"date\": \"2026-11-05T16:34:04.288128Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"мопс\", \"kind\": \"group\"}}, {\"id\": 49684, \"date\": \"2026-11-05T16:33:53.777569Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"Изображение\", \"kind\": \"group\"}}, {\"id\": 49693, \"date\": \"2026-11-05T16:33:53.731804Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"Изображение\", \"kind\": \"group\"}}, {\"id\": 49656, \"date\": \"2026-11-05T16:01:16.895505Z\", \"is_read\": false, \"type\": \"chat_new_message\", \"context\": {\"conversation_id\": 490, \"conversation_title\": \"ОлПрактика lvl 4 v1 A\", \"sender_name\": \"Пользователь\", \"preview\": \"хай хай\", \"kind\": \"group\"}}]}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/unread-summary",
+   "status": 200,
+   "ms": 132,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-length": "42",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:24:21 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   },
+   "respBody": "{\"unread_count\": 1, \"thread_unread_count\": 2}",
+   "error": null
+  },
+  {
+   "kind": "ws-out",
+   "method": "",
+   "url": "wss://youit-edu.ru/connection/websocket",
+   "status": null,
+   "ms": null,
+   "reqHeaders": null,
+   "reqBody": "{\"connect\":{\"token\":\"<REDACTED_JWT>\",\"name\":\"js\"},\"id\":1}\n{\"subscribe\":{\"channel\":\"chat:user:103\",\"token\":\"<REDACTED_JWT>\",\"flag\":1},\"id\":2}",
+   "respHeaders": null,
+   "respBody": null,
+   "error": null
+  },
+  {
+   "kind": "ws-in",
+   "method": "",
+   "url": "wss://youit-edu.ru/connection/websocket",
+   "status": null,
+   "ms": null,
+   "reqHeaders": null,
+   "reqBody": null,
+   "respHeaders": null,
+   "respBody": "{\"id\":1,\"connect\":{\"client\":\"4d372f74-b2d0-4bb4-a565-703038078305\",\"version\":\"5.4.9\",\"expires\":true,\"ttl\":3600,\"ping\":25,\"pong\":true}}\n{\"id\":2,\"subscribe\":{\"expires\":true,\"ttl\":3600}}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/conversations?limit=12&offset=0",
+   "status": 200,
+   "ms": 234,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "1110",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:24:25 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   },
+   "respBody": "{\"items\": [{\"id\": 98, \"kind\": \"support\", \"status\": \"open\", \"created_by\": 103, \"identity_key\": \"support:103\", \"group_id\": null, \"individual_track_id\": null, \"title\": \"Поддержка ЮАЙТИ\", \"avatar_url\": null, \"description\": null, \"is_pinned\": true, \"assignee_manager_id\": null, \"last_message_id\": null, \"last_message_at\": null, \"created_at\": \"2026-08-14T11:52:49.557247Z\", \"closed_at\": null, \"deleted_at\": null, \"deleted_by\": null, \"unread_count\": 0, \"thread_unread_count\": 0, \"current_user_notifications_enabled\": true, \"participants\": [{\"id\": 103, \"role\": \"student\", \"roles\": [\"student\"], \"username\": \"user_103\", \"team_id\": \"103\", \"display_name\": \"Пользователь #103\", \"short_display_name\": \"Пользователь #103\", \"avatar_url\": null}], \"last_message\": null, \"current_user_permissions\": [\"send_messages\", \"delete_own_messages\"]}, {\"id\": 490, \"kind\": \"group\", \"status\": \"open\", \"created_by\": 1, \"identity_key\": \"group:76\", \"group_id\": 76, \"individual_track_id\": null, \"title\": \"ОлПрактика lvl 4 v1 A\", \"avatar_url\": null, \"description\": null, \"is_pinned\": false, \"assignee_manager_id\": null, \"last_message_id\": 2586, \"last_message_at\": \"2026-11-26T15:45:25.054864Z\", \"created_at\": \"2026-09-17T09:09:43.446446Z\", \"closed_at\": null, \"deleted_at\": null, \"deleted_by\": null, \"unread_count\": 1, \"thread_unread_count\": 2, \"current_user_notifications_enabled\": true, \"participants\": [], \"last_message\": {\"id\": 2586, \"conversation_id\": 490, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"created_at\": \"2026-11-26T15:45:25.054864Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 1523, \"lesson_id\": 2099, \"title\": \"ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"start_time\": \"2026-11-26T15:45:00Z\"}, \"reactions\": [], \"review\": null}, \"current_user_permissions\": [\"send_messages\", \"delete_own_messages\"]}, {\"id\": 91, \"kind\": \"group\", \"status\": \"closed\", \"created_by\": 97, \"identity_key\": \"group:23\", \"group_id\": 23, \"individual_track_id\": null, \"title\": \"4 Сезона 2026. Параллель 6\", \"avatar_url\": null, \"description\": null, \"is_pinned\": false, \"assignee_manager_id\": null, \"last_message_id\": 2279, \"last_message_at\": \"2026-11-18T18:19:49.513616Z\", \"created_at\": \"2026-08-14T10:38:06.027623Z\", \"closed_at\": \"2026-11-20T13:12:13.165551Z\", \"deleted_at\": null, \"deleted_by\": null, \"unread_count\": 0, \"thread_unread_count\": 0, \"current_user_notifications_enabled\": true, \"participants\": [], \"last_message\": {\"id\": 2279, \"conversation_id\": 91, \"kind\": \"regular\", \"sender_id\": 103, \"body\": \"<img src=x onerror=alert('XSS')>\", \"created_at\": \"2026-11-18T18:19:49.513616Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": \"8c09274a-0a0b-43a3-9605-33601d57d6e2\", \"sender\": {\"id\": 103, \"role\": \"student\", \"roles\": [\"student\"], \"username\": \"user_103\", \"team_id\": \"103\", \"display_name\": \"Пользователь #103\", \"short_display_name\": \"Пользователь #103\", \"avatar_url\": null}, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": null, \"lesson\": null, \"reactions\": [], \"review\": null}, \"current_user_permissions\": [\"send_messages\", \"delete_own_messages\"]}], \"total\": 3, \"limit\": 12, \"offset\": 0}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/conversations/98",
+   "status": 200,
+   "ms": 116,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "477",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:24:30 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   },
+   "respBody": "{\"id\": 98, \"kind\": \"support\", \"status\": \"open\", \"created_by\": 103, \"identity_key\": \"support:103\", \"group_id\": null, \"individual_track_id\": null, \"title\": \"Поддержка ЮАЙТИ\", \"avatar_url\": null, \"description\": null, \"is_pinned\": true, \"assignee_manager_id\": null, \"last_message_id\": null, \"last_message_at\": null, \"created_at\": \"2026-08-14T11:52:49.557247Z\", \"closed_at\": null, \"deleted_at\": null, \"deleted_by\": null, \"unread_count\": 0, \"thread_unread_count\": 0, \"current_user_notifications_enabled\": true, \"participants\": [{\"id\": 103, \"role\": \"member\", \"platform_role\": \"student\", \"username\": \"user_103\", \"team_id\": \"103\", \"display_name\": \"Пользователь #103\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\"]}], \"last_message\": null, \"current_user_permissions\": [\"send_messages\", \"delete_own_messages\"], \"counterpart\": null, \"group\": null}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/conversations/98/messages?limit=30",
+   "status": 200,
+   "ms": 128,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-length": "151",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:24:30 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   },
+   "respBody": "{\"items\": [], \"limit\": 30, \"before_id\": null, \"next_cursor\": null, \"has_more\": false, \"around_id\": null, \"focus_message_id\": null, \"has_newer\": false, \"after_id\": null}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/users/103/calendar?month_offset=0",
+   "status": 200,
+   "ms": 198,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:24:30 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "e7d91b6c-c922-45d3-83ad-6575b258acc9"
+   },
+   "respBody": "{\"lessons\": [{\"date\": \"2026-11-05\", \"lessons\": [{\"id\": 2096, \"lesson_id\": 2096, \"custom_title\": null, \"session_id\": 1190, \"status\": \"completed\", \"type\": \"group\", \"name\": \"ОлПрактика lvl 4. Семестр I — 7. Графы: форма сети, компоненты и маршруты\", \"course_name\": \"ОлПрактика lvl 4. Семестр I V4\", \"topic_name\": \"7. Графы: форма сети, компоненты и маршруты\", \"description\": null, \"has_homework\": false, \"homework_is_debt\": false, \"has_gradebook\": false, \"gradebook_is_unfilled\": false, \"gradebook_is_debt\": false, \"gradebook_fill_status\": null, \"difficulty\": null, \"teacher_id\": 1, \"teacher\": \"Пользователь Пользователь\", \"student_name\": null, \"subjects\": [{\"subject_id\": 1, \"primary\": true, \"percentage\": 100.0, \"name\": \"Программирование\"}], \"start_time\": \"2026-11-05T15:45:00Z\", \"end_time\": \"2026-11-05T17:15:00Z\", \"attendance\": null, \"early_access_enabled\": false, \"context\": {\"track_id\": 76, \"track_type\": \"group\", \"lesson_assignment_id\": 1785, \"lesson_id\": 2096, \"group_id\": 76, \"student_id\": null, \"session_id\": 1190, \"group_name\": \"ОлПрактика lvl 4 v1 A\"}}]}, {\"date\": \"2026-11-12\", \"lessons\": [{\"id\": 2097, \"lesson_id\": 2097, \"custom_title\": null, \"session_id\": 1266, \"status\": \"completed\", \"type\": \"group\", \"name\": \"ОлПрактика lvl 4. Семестр I — 8. Состояние между событиями: обновление, восстановление, учёт\", \"course_name\": \"ОлПрактика lvl 4. Семестр I V4\", \"topic_name\": \"8. Состояние между событиями: обновление, восстановление, учёт\", \"description\": null, \"has_homework\": false, \"homework_is_debt\": false, \"has_gradebook\": false, \"gradebook_is_unfilled\": false, \"gradebook_is_debt\": false, \"gradebook_fill_status\": null, \"difficulty\": null, \"teacher_id\": 1, \"teacher\": \"Пользователь Пользователь\", \"student_name\": null, \"subjects\": [{\"subject_id\": 1, \"primary\": true, \"percentage\": 100.0, \"name\": \"Программирование\"}], \"start_time\": \"2026-11-12T15:45:00Z\", \"end_time\": \"2026-11-12T17:15:00Z\", \"attendance\": null, \"early_access_enabled\": false, \"context\": {\"track_id\": 76, \"track_type\": \"group\", \"lesson_assignment_id\": 1955, \"lesson_id\": 2097, \"group_id\": 76, \"student_id\": null, \"session_id\": 1266, \"group_name\": \"ОлПрактика lvl 4 v1 A\"}}]}, {\"date\": \"2026-11-19\", \"lessons\": [{\"id\": 2098, \"lesson_id\": 2098, \"custom_title\": null, \"session_id\": 1345, \"status\": \"completed\", \"type\": \"group\", \"name\": \"ОлПрактика lvl 4. Семестр I — 9. Перестановки и очереди при ограниченных действиях\", \"course_name\": \"ОлПрактика lvl 4. Семестр I V4\", \"topic_name\": \"9. Перестановки и очереди при ограниченных действиях\", \"description\": null, \"has_homework\": false, \"homework_is_debt\": false, \"has_gradebook\": false, \"gradebook_is_unfilled\": false, \"gradebook_is_debt\": false, \"gradebook_fill_status\": null, \"difficulty\": null, \"teacher_id\": 1, \"teacher\": \"Пользователь Пользователь\", \"student_name\": null, \"subjects\": [{\"subject_id\": 1, \"primary\": true, \"percentage\": 100.0, \"name\": \"Программирование\"}], \"start_time\": \"2026-11-19T15:45:00Z\", \"end_time\": \"2026-11-19T17:15:00Z\", \"attendance\": null, \"early_access_enabled\": false, \"context\": {\"track_id\": 76, \"track_type\": \"group\", \"lesson_assignment_id\": 1956, \"lesson_id\": 2098, \"group_id\": 76, \"student_id\": null, \"session_id\": 1345, \"group_name\": \"ОлПрактика lvl 4 v1 A\"}}]}, {\"date\": \"2026-11-26\", \"lessons\": [{\"id\": 2099, \"lesson_id\": 2099, \"custom_title\": null, \"session_id\": 1523, \"status\": \"completed\", \"type\": \"group\", \"name\": \"ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"course_name\": \"ОлПрактика lvl 4. Семестр I V4\", \"topic_name\": \"10. Границы допустимого: бинарный поиск и окна\", \"description\": null, \"has_homework\": false, \"homework_is_debt\": false, \"has_gradebook\": false, \"gradebook_is_unfilled\": false, \"gradebook_is_debt\": false, \"gradebook_fill_status\": null, \"difficulty\": null, \"teacher_id\": 1, \"teacher\": \"Пользователь Пользователь\", \"student_name\": null, \"subjects\": [{\"subject_id\": 1, \"primary\": true, \"percentage\": 100.0, \"name\": \"Программирование\"}], \"start_time\": \"2026-11-26T15:45:00Z\", \"end_time\": \"2026-11-26T17:15:00Z\", \"attendance\": null, \"early_access_enabled\": false, \"context\": {\"track_id\": 76, \"track_type\": \"group\", \"lesson_assignment_id\": 1957, \"lesson_id\": 2099, \"group_id\": 76, \"student_id\": null, \"session_id\": 1523, \"group_name\": \"ОлПрактика lvl 4 v1 A\"}}]}], \"pagination\": {\"has_prev\": true, \"has_next\": false}, \"filter_options\": {\"teachers\": [{\"id\": 1, \"name\": \"Пользователь Пользователь\", \"avatar_url\": null}], \"subjects\": [{\"id\": 1, \"name\": \"Программирование\"}]}}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/lesson-sessions/1523/thread",
+   "status": 200,
+   "ms": 104,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "455",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:24:30 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   },
+   "respBody": "{\"conversation_id\": 490, \"root_message\": {\"id\": 2586, \"conversation_id\": 490, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"created_at\": \"2026-11-26T15:45:25.054864Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 1523, \"lesson_id\": 2099, \"title\": \"ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"start_time\": \"2026-11-26T15:45:00Z\"}, \"reactions\": [], \"review\": null}}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/conversations/490",
+   "status": 200,
+   "ms": 163,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "1322",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:24:35 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   },
+   "respBody": "{\"id\": 490, \"kind\": \"group\", \"status\": \"open\", \"created_by\": 1, \"identity_key\": \"group:76\", \"group_id\": 76, \"individual_track_id\": null, \"title\": \"ОлПрактика lvl 4 v1 A\", \"avatar_url\": null, \"description\": null, \"is_pinned\": false, \"assignee_manager_id\": null, \"last_message_id\": 2586, \"last_message_at\": \"2026-11-26T15:45:25.054864Z\", \"created_at\": \"2026-09-17T09:09:43.446446Z\", \"closed_at\": null, \"deleted_at\": null, \"deleted_by\": null, \"unread_count\": 1, \"thread_unread_count\": 2, \"current_user_notifications_enabled\": true, \"participants\": [{\"id\": 1, \"role\": \"member\", \"platform_role\": null, \"username\": \"user_1\", \"team_id\": \"3\", \"display_name\": \"Пользователь #1\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\", \"delete_student_messages\"]}, {\"id\": 71, \"role\": \"member\", \"platform_role\": \"methodologist\", \"username\": \"user_71\", \"team_id\": \"71\", \"display_name\": \"Пользователь #71\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\", \"delete_student_messages\"]}, {\"id\": 103, \"role\": \"member\", \"platform_role\": \"student\", \"username\": \"user_103\", \"team_id\": \"103\", \"display_name\": \"Пользователь #103\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\"]}, {\"id\": 56, \"role\": \"member\", \"platform_role\": \"student\", \"username\": \"user_56\", \"team_id\": \"56\", \"display_name\": \"Пользователь #56\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\"]}, {\"id\": 64, \"role\": \"member\", \"platform_role\": \"student\", \"username\": \"user_64\", \"team_id\": \"64\", \"display_name\": \"Пользователь #64\", \"avatar_url\": \"https://s3.twcstorage.ru/226ad248-f3899d05-5e20-4f06-93e6-0799a6a4ad8f/users/64/avatar.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=XVYUL9O21S4CIQ5JXQ16%2F20261126%2Fru-1%2Fs3%2Faws4_request&X-Amz-Date=20261126T192436Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=d221d1a9e03649344e441ebd4f51c981c6cc4b3b9aa18285608f2d03b9becaf6\", \"permissions\": [\"send_messages\", \"delete_own_messages\"]}, {\"id\": 59, \"role\": \"member\", \"platform_role\": \"student\", \"username\": \"user_59\", \"team_id\": \"59\", \"display_name\": \"Пользователь #59\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\"]}], \"last_message\": {\"id\": 2586, \"conversation_id\": 490, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"created_at\": \"2026-11-26T15:45:25.054864Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 1523, \"lesson_id\": 2099, \"title\": \"ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"start_time\": \"2026-11-26T15:45:00Z\"}, \"reactions\": [], \"review\": null}, \"current_user_permissions\": [\"send_messages\", \"delete_own_messages\"], \"counterpart\": null, \"group\": {\"id\": 76, \"title\": \"ОлПрактика lvl 4 v1 A\", \"avatar_url\": null, \"description\": null}}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/lesson-sessions/1523/thread",
+   "status": 200,
+   "ms": 158,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "455",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:24:35 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   },
+   "respBody": "{\"conversation_id\": 490, \"root_message\": {\"id\": 2586, \"conversation_id\": 490, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"created_at\": \"2026-11-26T15:45:25.054864Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 1523, \"lesson_id\": 2099, \"title\": \"ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"start_time\": \"2026-11-26T15:45:00Z\"}, \"reactions\": [], \"review\": null}}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/users/103/calendar?month_offset=0",
+   "status": 200,
+   "ms": 301,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:24:35 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "cdf3ead1-4a5e-4d00-a177-86b21dbc0595"
+   },
+   "respBody": "{\"lessons\": [{\"date\": \"2026-11-05\", \"lessons\": [{\"id\": 2096, \"lesson_id\": 2096, \"custom_title\": null, \"session_id\": 1190, \"status\": \"completed\", \"type\": \"group\", \"name\": \"ОлПрактика lvl 4. Семестр I — 7. Графы: форма сети, компоненты и маршруты\", \"course_name\": \"ОлПрактика lvl 4. Семестр I V4\", \"topic_name\": \"7. Графы: форма сети, компоненты и маршруты\", \"description\": null, \"has_homework\": false, \"homework_is_debt\": false, \"has_gradebook\": false, \"gradebook_is_unfilled\": false, \"gradebook_is_debt\": false, \"gradebook_fill_status\": null, \"difficulty\": null, \"teacher_id\": 1, \"teacher\": \"Пользователь Пользователь\", \"student_name\": null, \"subjects\": [{\"subject_id\": 1, \"primary\": true, \"percentage\": 100.0, \"name\": \"Программирование\"}], \"start_time\": \"2026-11-05T15:45:00Z\", \"end_time\": \"2026-11-05T17:15:00Z\", \"attendance\": null, \"early_access_enabled\": false, \"context\": {\"track_id\": 76, \"track_type\": \"group\", \"lesson_assignment_id\": 1785, \"lesson_id\": 2096, \"group_id\": 76, \"student_id\": null, \"session_id\": 1190, \"group_name\": \"ОлПрактика lvl 4 v1 A\"}}]}, {\"date\": \"2026-11-12\", \"lessons\": [{\"id\": 2097, \"lesson_id\": 2097, \"custom_title\": null, \"session_id\": 1266, \"status\": \"completed\", \"type\": \"group\", \"name\": \"ОлПрактика lvl 4. Семестр I — 8. Состояние между событиями: обновление, восстановление, учёт\", \"course_name\": \"ОлПрактика lvl 4. Семестр I V4\", \"topic_name\": \"8. Состояние между событиями: обновление, восстановление, учёт\", \"description\": null, \"has_homework\": false, \"homework_is_debt\": false, \"has_gradebook\": false, \"gradebook_is_unfilled\": false, \"gradebook_is_debt\": false, \"gradebook_fill_status\": null, \"difficulty\": null, \"teacher_id\": 1, \"teacher\": \"Пользователь Пользователь\", \"student_name\": null, \"subjects\": [{\"subject_id\": 1, \"primary\": true, \"percentage\": 100.0, \"name\": \"Программирование\"}], \"start_time\": \"2026-11-12T15:45:00Z\", \"end_time\": \"2026-11-12T17:15:00Z\", \"attendance\": null, \"early_access_enabled\": false, \"context\": {\"track_id\": 76, \"track_type\": \"group\", \"lesson_assignment_id\": 1955, \"lesson_id\": 2097, \"group_id\": 76, \"student_id\": null, \"session_id\": 1266, \"group_name\": \"ОлПрактика lvl 4 v1 A\"}}]}, {\"date\": \"2026-11-19\", \"lessons\": [{\"id\": 2098, \"lesson_id\": 2098, \"custom_title\": null, \"session_id\": 1345, \"status\": \"completed\", \"type\": \"group\", \"name\": \"ОлПрактика lvl 4. Семестр I — 9. Перестановки и очереди при ограниченных действиях\", \"course_name\": \"ОлПрактика lvl 4. Семестр I V4\", \"topic_name\": \"9. Перестановки и очереди при ограниченных действиях\", \"description\": null, \"has_homework\": false, \"homework_is_debt\": false, \"has_gradebook\": false, \"gradebook_is_unfilled\": false, \"gradebook_is_debt\": false, \"gradebook_fill_status\": null, \"difficulty\": null, \"teacher_id\": 1, \"teacher\": \"Пользователь Пользователь\", \"student_name\": null, \"subjects\": [{\"subject_id\": 1, \"primary\": true, \"percentage\": 100.0, \"name\": \"Программирование\"}], \"start_time\": \"2026-11-19T15:45:00Z\", \"end_time\": \"2026-11-19T17:15:00Z\", \"attendance\": null, \"early_access_enabled\": false, \"context\": {\"track_id\": 76, \"track_type\": \"group\", \"lesson_assignment_id\": 1956, \"lesson_id\": 2098, \"group_id\": 76, \"student_id\": null, \"session_id\": 1345, \"group_name\": \"ОлПрактика lvl 4 v1 A\"}}]}, {\"date\": \"2026-11-26\", \"lessons\": [{\"id\": 2099, \"lesson_id\": 2099, \"custom_title\": null, \"session_id\": 1523, \"status\": \"completed\", \"type\": \"group\", \"name\": \"ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"course_name\": \"ОлПрактика lvl 4. Семестр I V4\", \"topic_name\": \"10. Границы допустимого: бинарный поиск и окна\", \"description\": null, \"has_homework\": false, \"homework_is_debt\": false, \"has_gradebook\": false, \"gradebook_is_unfilled\": false, \"gradebook_is_debt\": false, \"gradebook_fill_status\": null, \"difficulty\": null, \"teacher_id\": 1, \"teacher\": \"Пользователь Пользователь\", \"student_name\": null, \"subjects\": [{\"subject_id\": 1, \"primary\": true, \"percentage\": 100.0, \"name\": \"Программирование\"}], \"start_time\": \"2026-11-26T15:45:00Z\", \"end_time\": \"2026-11-26T17:15:00Z\", \"attendance\": null, \"early_access_enabled\": false, \"context\": {\"track_id\": 76, \"track_type\": \"group\", \"lesson_assignment_id\": 1957, \"lesson_id\": 2099, \"group_id\": 76, \"student_id\": null, \"session_id\": 1523, \"group_name\": \"ОлПрактика lvl 4 v1 A\"}}]}], \"pagination\": {\"has_prev\": true, \"has_next\": false}, \"filter_options\": {\"teachers\": [{\"id\": 1, \"name\": \"Пользователь Пользователь\", \"avatar_url\": null}], \"subjects\": [{\"id\": 1, \"name\": \"Программирование\"}]}}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/conversations/490/messages?limit=30",
+   "status": 200,
+   "ms": 301,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "2134",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:24:35 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   },
+   "respBody": "{\"items\": [{\"id\": 1116, \"conversation_id\": 490, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: ОлПрактика lvl 4. Семестр I — 1. Моделирование\", \"created_at\": \"2026-10-12T17:39:24.803917Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 507, \"lesson_id\": 910, \"title\": \"ОлПрактика lvl 4. Семестр I — 1. Моделирование\", \"start_time\": \"2026-09-17T15:45:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 1173, \"conversation_id\": 490, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: ОлПрактика lvl 4. Семестр I — 2. Массивы и отрезки\", \"created_at\": \"2026-10-12T17:39:26.351478Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 612, \"lesson_id\": 904, \"title\": \"ОлПрактика lvl 4. Семестр I — 2. Массивы и отрезки\", \"start_time\": \"2026-09-24T15:45:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 1229, \"conversation_id\": 490, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: ОлПрактика lvl 4. Семестр I — 3. Частоты и множества\", \"created_at\": \"2026-10-12T17:39:28.148210Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 768, \"lesson_id\": 906, \"title\": \"ОлПрактика lvl 4. Семестр I — 3. Частоты и множества\", \"start_time\": \"2026-10-01T15:45:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 1276, \"conversation_id\": 490, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: ОлПрактика lvl 4. Семестр I — 4. Сортировки\", \"created_at\": \"2026-10-12T17:39:30.170370Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 899, \"lesson_id\": 931, \"title\": \"ОлПрактика lvl 4. Семестр I — 4. Сортировки\", \"start_time\": \"2026-10-08T15:45:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 1398, \"conversation_id\": 490, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: ОлПрактика lvl 4. Семестр I — Простые множители: делимость и разрешённые операции. 5\", \"created_at\": \"2026-10-15T15:45:33.504487Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 976, \"lesson_id\": 1482, \"title\": \"ОлПрактика lvl 4. Семестр I — Простые множители: делимость и разрешённые операции. 5\", \"start_time\": \"2026-10-15T15:45:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 1737, \"conversation_id\": 490, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: ОлПрактика lvl 4. Семестр I — НОД и НОК: общий шаг и совместимость требований. 6\", \"created_at\": \"2026-10-22T15:45:58.722752Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 1049, \"lesson_id\": 1483, \"title\": \"ОлПрактика lvl 4. Семестр I — НОД и НОК: общий шаг и совместимость требований. 6\", \"start_time\": \"2026-10-22T15:45:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 1834, \"conversation_id\": 490, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: ОлПрактика lvl 4. Семестр I — Префиксы, суффиксы и локальные изменения. 3\", \"created_at\": \"2026-10-29T15:45:05.908285Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 1102, \"lesson_id\": 1480, \"title\": \"ОлПрактика lvl 4. Семестр I — Префиксы, суффиксы и локальные изменения. 3\", \"start_time\": \"2026-10-29T15:45:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 1973, \"conversation_id\": 490, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: ОлПрактика lvl 4. Семестр I — 7. Графы: форма сети, компоненты и маршруты\", \"created_at\": \"2026-11-05T15:45:05.250964Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 5, \"last_reply_at\": \"2026-11-05T16:33:52.736186Z\", \"last_repliers\": [{\"id\": 59, \"role\": \"student\", \"roles\": [\"student\"], \"username\": \"user_59\", \"team_id\": \"59\", \"display_name\": \"Пользователь #59\", \"short_display_name\": \"Пользователь #59\", \"avatar_url\": null}, {\"id\": 1, \"role\": null, \"roles\": [\"manager\", \"methodologist\", \"student\"], \"username\": \"user_1\", \"team_id\": \"3\", \"display_name\": \"Пользователь #1\", \"short_display_name\": \"Пользователь #1\", \"avatar_url\": null}, {\"id\": 64, \"role\": \"student\", \"roles\": [\"student\"], \"username\": \"user_64\", \"team_id\": \"64\", \"display_name\": \"Пользователь #64\", \"short_display_name\": \"Пользователь #64\", \"avatar_url\": \"https://s3.twcstorage.ru/226ad248-f3899d05-5e20-4f06-93e6-0799a6a4ad8f/users/64/avatar.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=XVYUL9O21S4CIQ5JXQ16%2F20261126%2Fru-1%2Fs3%2Faws4_request&X-Amz-Date=20261126T192436Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=d221d1a9e03649344e441ebd4f51c981c6cc4b3b9aa18285608f2d03b9becaf6\"}], \"unread_count\": 2, \"is_following\": true}, \"lesson\": {\"session_id\": 1190, \"lesson_id\": 2096, \"title\": \"ОлПрактика lvl 4. Семестр I — 7. Графы: форма сети, компоненты и маршруты\", \"start_time\": \"2026-11-05T15:45:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 1984, \"conversation_id\": 490, \"kind\": \"regular\", \"sender_id\": 64, \"body\": \"\", \"created_at\": \"2026-11-05T16:40:17.346187Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": \"4c41c6c3-9117-4d67-9d4c-31de381cc167\", \"sender\": {\"id\": 64, \"role\": \"student\", \"roles\": [\"student\"], \"username\": \"user_64\", \"team_id\": \"64\", \"display_name\": \"Пользователь #64\", \"short_display_name\": \"Пользователь #64\", \"avatar_url\": \"https://s3.twcstorage.ru/226ad248-f3899d05-5e20-4f06-93e6-0799a6a4ad8f/users/64/avatar.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=XVYUL9O21S4CIQ5JXQ16%2F20261126%2Fru-1%2Fs3%2Faws4_request&X-Amz-Date=20261126T192436Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=d221d1a9e03649344e441ebd4f51c981c6cc4b3b9aa18285608f2d03b9becaf6\"}, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [{\"id\": \"ddea408b38a84dc38428b09c5f27853e\", \"kind\": \"image\", \"file_name\": \"изображение.png\", \"content_type\": \"image/webp\", \"size_bytes\": 37250, \"url\": \"https://s3.twcstorage.ru/226ad248-f3899d05-5e20-4f06-93e6-0799a6a4ad8f/chats/490/messages/1984/ddea408b38a84dc38428b09c5f27853e.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=XVYUL9O21S4CIQ5JXQ16%2F20261126%2Fru-1%2Fs3%2Faws4_request&X-Amz-Date=20261126T192436Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=3a34313df552aac7bcd1ec8b3fb553c818d7d25bfccf82c6f29d093bd6212e2a\", \"original_url\": \"https://s3.twcstorage.ru/226ad248-f3899d05-5e20-4f06-93e6-0799a6a4ad8f/chats/490/messages/1984/ddea408b38a84dc38428b09c5f27853e_original.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=XVYUL9O21S4CIQ5JXQ16%2F20261126%2Fru-1%2Fs3%2Faws4_request&X-Amz-Date=20261126T192436Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=f971fb400629e7013eab13ba6deddab8202b55bfe6f04e0050302a7e8c9732a7\", \"duration_ms\": null}], \"thread_root_id\": null, \"thread\": null, \"lesson\": null, \"reactions\": [], \"review\": null}, {\"id\": 2111, \"conversation_id\": 490, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: ОлПрактика lvl 4. Семестр I — 8. Состояние между событиями: обновление, восстановление, учёт\", \"created_at\": \"2026-11-12T15:45:35.162575Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 1266, \"lesson_id\": 2097, \"title\": \"ОлПрактика lvl 4. Семестр I — 8. Состояние между событиями: обновление, восстановление, учёт\", \"start_time\": \"2026-11-12T15:45:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 2314, \"conversation_id\": 490, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: ОлПрактика lvl 4. Семестр I — 9. Перестановки и очереди при ограниченных действиях\", \"created_at\": \"2026-11-19T15:45:36.660444Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 1345, \"lesson_id\": 2098, \"title\": \"ОлПрактика lvl 4. Семестр I — 9. Перестановки и очереди при ограниченных действиях\", \"start_time\": \"2026-11-19T15:45:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 2586, \"conversation_id\": 490, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"created_at\": \"2026-11-26T15:45:25.054864Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 1523, \"lesson_id\": 2099, \"title\": \"ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"start_time\": \"2026-11-26T15:45:00Z\"}, \"reactions\": [], \"review\": null}], \"limit\": 30, \"before_id\": null, \"next_cursor\": null, \"has_more\": false, \"around_id\": null, \"focus_message_id\": null, \"has_newer\": false, \"after_id\": null}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "POST",
+   "url": "/api/chat-api/chat/conversations/490/read",
+   "status": 200,
+   "ms": 271,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*",
+    "Content-Type": "application/json"
+   },
+   "reqBody": "{\"last_read_message_id\": 2586}",
+   "respHeaders": {
+    "access-control-allow-credentials": "true",
+    "access-control-allow-origin": "https://youit-edu.ru",
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "1325",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:24:35 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding, Origin",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   },
+   "respBody": "{\"id\": 490, \"kind\": \"group\", \"status\": \"open\", \"created_by\": 1, \"identity_key\": \"group:76\", \"group_id\": 76, \"individual_track_id\": null, \"title\": \"ОлПрактика lvl 4 v1 A\", \"avatar_url\": null, \"description\": null, \"is_pinned\": false, \"assignee_manager_id\": null, \"last_message_id\": 2586, \"last_message_at\": \"2026-11-26T15:45:25.054864Z\", \"created_at\": \"2026-09-17T09:09:43.446446Z\", \"closed_at\": null, \"deleted_at\": null, \"deleted_by\": null, \"unread_count\": 0, \"thread_unread_count\": 2, \"current_user_notifications_enabled\": true, \"participants\": [{\"id\": 1, \"role\": null, \"roles\": [\"manager\", \"methodologist\", \"student\"], \"username\": \"user_1\", \"team_id\": \"3\", \"display_name\": \"Пользователь #1\", \"short_display_name\": \"Пользователь #1\", \"avatar_url\": null}, {\"id\": 56, \"role\": \"student\", \"roles\": [\"student\"], \"username\": \"user_56\", \"team_id\": \"56\", \"display_name\": \"Пользователь #56\", \"short_display_name\": \"Пользователь #56\", \"avatar_url\": null}, {\"id\": 59, \"role\": \"student\", \"roles\": [\"student\"], \"username\": \"user_59\", \"team_id\": \"59\", \"display_name\": \"Пользователь #59\", \"short_display_name\": \"Пользователь #59\", \"avatar_url\": null}, {\"id\": 64, \"role\": \"student\", \"roles\": [\"student\"], \"username\": \"user_64\", \"team_id\": \"64\", \"display_name\": \"Пользователь #64\", \"short_display_name\": \"Пользователь #64\", \"avatar_url\": \"https://s3.twcstorage.ru/226ad248-f3899d05-5e20-4f06-93e6-0799a6a4ad8f/users/64/avatar.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=XVYUL9O21S4CIQ5JXQ16%2F20261126%2Fru-1%2Fs3%2Faws4_request&X-Amz-Date=20261126T192436Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=d221d1a9e03649344e441ebd4f51c981c6cc4b3b9aa18285608f2d03b9becaf6\"}, {\"id\": 71, \"role\": \"methodologist\", \"roles\": [\"methodologist\"], \"username\": \"user_71\", \"team_id\": \"71\", \"display_name\": \"Пользователь #71\", \"short_display_name\": \"Пользователь #71\", \"avatar_url\": null}, {\"id\": 103, \"role\": \"student\", \"roles\": [\"student\"], \"username\": \"user_103\", \"team_id\": \"103\", \"display_name\": \"Пользователь #103\", \"short_display_name\": \"Пользователь #103\", \"avatar_url\": null}], \"last_message\": {\"id\": 2586, \"conversation_id\": 490, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"created_at\": \"2026-11-26T15:45:25.054864Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 1523, \"lesson_id\": 2099, \"title\": \"ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"start_time\": \"2026-11-26T15:45:00Z\"}, \"reactions\": [], \"review\": null}, \"current_user_permissions\": [\"send_messages\", \"delete_own_messages\"]}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/conversations/91",
+   "status": 200,
+   "ms": 740,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "1550",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:24:40 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   },
+   "respBody": "{\"id\": 91, \"kind\": \"group\", \"status\": \"closed\", \"created_by\": 97, \"identity_key\": \"group:23\", \"group_id\": 23, \"individual_track_id\": null, \"title\": \"4 Сезона 2026. Параллель 6\", \"avatar_url\": null, \"description\": null, \"is_pinned\": false, \"assignee_manager_id\": null, \"last_message_id\": 2279, \"last_message_at\": \"2026-11-18T18:19:49.513616Z\", \"created_at\": \"2026-08-14T10:38:06.027623Z\", \"closed_at\": \"2026-11-20T13:12:13.165551Z\", \"deleted_at\": null, \"deleted_by\": null, \"unread_count\": 0, \"thread_unread_count\": 0, \"current_user_notifications_enabled\": true, \"participants\": [{\"id\": 1, \"role\": \"member\", \"platform_role\": null, \"username\": \"user_1\", \"team_id\": \"3\", \"display_name\": \"Пользователь #1\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\", \"delete_student_messages\"]}, {\"id\": 97, \"role\": \"member\", \"platform_role\": \"teacher\", \"username\": \"user_97\", \"team_id\": \"97\", \"display_name\": \"Пользователь #97\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\", \"delete_student_messages\"]}, {\"id\": 74, \"role\": \"member\", \"platform_role\": \"student\", \"username\": \"user_74\", \"team_id\": \"74\", \"display_name\": \"Пользователь #74\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\"]}, {\"id\": 103, \"role\": \"member\", \"platform_role\": \"student\", \"username\": \"user_103\", \"team_id\": \"103\", \"display_name\": \"Пользователь #103\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\"]}, {\"id\": 82, \"role\": \"member\", \"platform_role\": \"student\", \"username\": \"user_82\", \"team_id\": \"82\", \"display_name\": \"Пользователь #82\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\"]}, {\"id\": 33, \"role\": \"member\", \"platform_role\": \"student\", \"username\": \"user_33\", \"team_id\": \"33\", \"display_name\": \"Пользователь #33\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\"]}, {\"id\": 56, \"role\": \"member\", \"platform_role\": \"student\", \"username\": \"user_56\", \"team_id\": \"56\", \"display_name\": \"Пользователь #56\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\"]}, {\"id\": 72, \"role\": \"member\", \"platform_role\": \"student\", \"username\": \"user_72\", \"team_id\": \"72\", \"display_name\": \"Пользователь #72\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\"]}, {\"id\": 73, \"role\": \"member\", \"platform_role\": \"student\", \"username\": \"user_73\", \"team_id\": \"73\", \"display_name\": \"Пользователь #73\", \"avatar_url\": \"https://s3.twcstorage.ru/226ad248-f3899d05-5e20-4f06-93e6-0799a6a4ad8f/users/73/avatar.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=XVYUL9O21S4CIQ5JXQ16%2F20261126%2Fru-1%2Fs3%2Faws4_request&X-Amz-Date=20261126T192441Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=b2db8d7d28a3b63063aa92728d4ec7d6ee3b19e8aa2d68b3c2117a866d8d57cb\", \"permissions\": [\"send_messages\", \"delete_own_messages\"]}, {\"id\": 101, \"role\": \"member\", \"platform_role\": \"student\", \"username\": \"user_101\", \"team_id\": \"101\", \"display_name\": \"Пользователь #101\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\"]}, {\"id\": 152, \"role\": \"member\", \"platform_role\": \"student\", \"username\": \"user_152\", \"team_id\": \"152\", \"display_name\": \"Пользователь #152\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\"]}, {\"id\": 110, \"role\": \"member\", \"platform_role\": \"student\", \"username\": \"user_110\", \"team_id\": \"110\", \"display_name\": \"Пользователь #110\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\"]}, {\"id\": 173, \"role\": \"member\", \"platform_role\": \"student\", \"username\": \"user_173\", \"team_id\": \"173\", \"display_name\": \"Пользователь #173\", \"avatar_url\": null, \"permissions\": [\"send_messages\", \"delete_own_messages\"]}], \"last_message\": {\"id\": 2279, \"conversation_id\": 91, \"kind\": \"regular\", \"sender_id\": 103, \"body\": \"<img src=x onerror=alert('XSS')>\", \"created_at\": \"2026-11-18T18:19:49.513616Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": \"8c09274a-0a0b-43a3-9605-33601d57d6e2\", \"sender\": {\"id\": 103, \"role\": \"student\", \"roles\": [\"student\"], \"username\": \"user_103\", \"team_id\": \"103\", \"display_name\": \"Пользователь #103\", \"short_display_name\": \"Пользователь #103\", \"avatar_url\": null}, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": null, \"lesson\": null, \"reactions\": [], \"review\": null}, \"current_user_permissions\": [\"send_messages\", \"delete_own_messages\"], \"counterpart\": null, \"group\": {\"id\": 23, \"title\": \"4 Сезона 2026. Параллель 6\", \"avatar_url\": null, \"description\": null}}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/users/103/calendar?month_offset=0",
+   "status": 200,
+   "ms": 368,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:24:41 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "f41f7b7f-be51-4657-bc24-b30f129a60f1"
+   },
+   "respBody": "{\"lessons\": [{\"date\": \"2026-11-05\", \"lessons\": [{\"id\": 2096, \"lesson_id\": 2096, \"custom_title\": null, \"session_id\": 1190, \"status\": \"completed\", \"type\": \"group\", \"name\": \"ОлПрактика lvl 4. Семестр I — 7. Графы: форма сети, компоненты и маршруты\", \"course_name\": \"ОлПрактика lvl 4. Семестр I V4\", \"topic_name\": \"7. Графы: форма сети, компоненты и маршруты\", \"description\": null, \"has_homework\": false, \"homework_is_debt\": false, \"has_gradebook\": false, \"gradebook_is_unfilled\": false, \"gradebook_is_debt\": false, \"gradebook_fill_status\": null, \"difficulty\": null, \"teacher_id\": 1, \"teacher\": \"Пользователь Пользователь\", \"student_name\": null, \"subjects\": [{\"subject_id\": 1, \"primary\": true, \"percentage\": 100.0, \"name\": \"Программирование\"}], \"start_time\": \"2026-11-05T15:45:00Z\", \"end_time\": \"2026-11-05T17:15:00Z\", \"attendance\": null, \"early_access_enabled\": false, \"context\": {\"track_id\": 76, \"track_type\": \"group\", \"lesson_assignment_id\": 1785, \"lesson_id\": 2096, \"group_id\": 76, \"student_id\": null, \"session_id\": 1190, \"group_name\": \"ОлПрактика lvl 4 v1 A\"}}]}, {\"date\": \"2026-11-12\", \"lessons\": [{\"id\": 2097, \"lesson_id\": 2097, \"custom_title\": null, \"session_id\": 1266, \"status\": \"completed\", \"type\": \"group\", \"name\": \"ОлПрактика lvl 4. Семестр I — 8. Состояние между событиями: обновление, восстановление, учёт\", \"course_name\": \"ОлПрактика lvl 4. Семестр I V4\", \"topic_name\": \"8. Состояние между событиями: обновление, восстановление, учёт\", \"description\": null, \"has_homework\": false, \"homework_is_debt\": false, \"has_gradebook\": false, \"gradebook_is_unfilled\": false, \"gradebook_is_debt\": false, \"gradebook_fill_status\": null, \"difficulty\": null, \"teacher_id\": 1, \"teacher\": \"Пользователь Пользователь\", \"student_name\": null, \"subjects\": [{\"subject_id\": 1, \"primary\": true, \"percentage\": 100.0, \"name\": \"Программирование\"}], \"start_time\": \"2026-11-12T15:45:00Z\", \"end_time\": \"2026-11-12T17:15:00Z\", \"attendance\": null, \"early_access_enabled\": false, \"context\": {\"track_id\": 76, \"track_type\": \"group\", \"lesson_assignment_id\": 1955, \"lesson_id\": 2097, \"group_id\": 76, \"student_id\": null, \"session_id\": 1266, \"group_name\": \"ОлПрактика lvl 4 v1 A\"}}]}, {\"date\": \"2026-11-19\", \"lessons\": [{\"id\": 2098, \"lesson_id\": 2098, \"custom_title\": null, \"session_id\": 1345, \"status\": \"completed\", \"type\": \"group\", \"name\": \"ОлПрактика lvl 4. Семестр I — 9. Перестановки и очереди при ограниченных действиях\", \"course_name\": \"ОлПрактика lvl 4. Семестр I V4\", \"topic_name\": \"9. Перестановки и очереди при ограниченных действиях\", \"description\": null, \"has_homework\": false, \"homework_is_debt\": false, \"has_gradebook\": false, \"gradebook_is_unfilled\": false, \"gradebook_is_debt\": false, \"gradebook_fill_status\": null, \"difficulty\": null, \"teacher_id\": 1, \"teacher\": \"Пользователь Пользователь\", \"student_name\": null, \"subjects\": [{\"subject_id\": 1, \"primary\": true, \"percentage\": 100.0, \"name\": \"Программирование\"}], \"start_time\": \"2026-11-19T15:45:00Z\", \"end_time\": \"2026-11-19T17:15:00Z\", \"attendance\": null, \"early_access_enabled\": false, \"context\": {\"track_id\": 76, \"track_type\": \"group\", \"lesson_assignment_id\": 1956, \"lesson_id\": 2098, \"group_id\": 76, \"student_id\": null, \"session_id\": 1345, \"group_name\": \"ОлПрактика lvl 4 v1 A\"}}]}, {\"date\": \"2026-11-26\", \"lessons\": [{\"id\": 2099, \"lesson_id\": 2099, \"custom_title\": null, \"session_id\": 1523, \"status\": \"completed\", \"type\": \"group\", \"name\": \"ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"course_name\": \"ОлПрактика lvl 4. Семестр I V4\", \"topic_name\": \"10. Границы допустимого: бинарный поиск и окна\", \"description\": null, \"has_homework\": false, \"homework_is_debt\": false, \"has_gradebook\": false, \"gradebook_is_unfilled\": false, \"gradebook_is_debt\": false, \"gradebook_fill_status\": null, \"difficulty\": null, \"teacher_id\": 1, \"teacher\": \"Пользователь Пользователь\", \"student_name\": null, \"subjects\": [{\"subject_id\": 1, \"primary\": true, \"percentage\": 100.0, \"name\": \"Программирование\"}], \"start_time\": \"2026-11-26T15:45:00Z\", \"end_time\": \"2026-11-26T17:15:00Z\", \"attendance\": null, \"early_access_enabled\": false, \"context\": {\"track_id\": 76, \"track_type\": \"group\", \"lesson_assignment_id\": 1957, \"lesson_id\": 2099, \"group_id\": 76, \"student_id\": null, \"session_id\": 1523, \"group_name\": \"ОлПрактика lvl 4 v1 A\"}}]}], \"pagination\": {\"has_prev\": true, \"has_next\": false}, \"filter_options\": {\"teachers\": [{\"id\": 1, \"name\": \"Пользователь Пользователь\", \"avatar_url\": null}], \"subjects\": [{\"id\": 1, \"name\": \"Программирование\"}]}}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/lesson-sessions/1523/thread",
+   "status": 200,
+   "ms": 386,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "455",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:24:40 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   },
+   "respBody": "{\"conversation_id\": 490, \"root_message\": {\"id\": 2586, \"conversation_id\": 490, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"created_at\": \"2026-11-26T15:45:25.054864Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 1523, \"lesson_id\": 2099, \"title\": \"ОлПрактика lvl 4. Семестр I — 10. Границы допустимого: бинарный поиск и окна\", \"start_time\": \"2026-11-26T15:45:00Z\"}, \"reactions\": [], \"review\": null}}",
+   "error": null
+  },
+  {
+   "kind": "xhr",
+   "method": "GET",
+   "url": "/api/chat-api/chat/conversations/91/messages?limit=30",
+   "status": 200,
+   "ms": 447,
+   "reqHeaders": {
+    "Accept": "application/json, text/plain, */*"
+   },
+   "reqBody": null,
+   "respHeaders": {
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "content-encoding": "gzip",
+    "content-length": "1270",
+    "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "content-type": "application/json",
+    "date": "Thu, 26 Nov 2026 19:24:40 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "uvicorn",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   },
+   "respBody": "{\"items\": [{\"id\": 907, \"conversation_id\": 91, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: 4 сезона 2026. Параллель 6. Мультисет\", \"created_at\": \"2026-10-12T17:39:10.142091Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 114, \"lesson_id\": 272, \"title\": \"4 сезона 2026. Параллель 6. Мультисет\", \"start_time\": \"2026-08-20T07:00:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 908, \"conversation_id\": 91, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: 4 сезона 2026. Параллель 6. Приоритетная очередь\", \"created_at\": \"2026-10-12T17:39:10.346347Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 115, \"lesson_id\": 280, \"title\": \"4 сезона 2026. Параллель 6. Приоритетная очередь\", \"start_time\": \"2026-08-20T07:15:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 909, \"conversation_id\": 91, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: 4 сезона 2026. Параллель 6. Линейные алгоритмы\", \"created_at\": \"2026-10-12T17:39:10.558439Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 116, \"lesson_id\": 282, \"title\": \"4 сезона 2026. Параллель 6. Линейные алгоритмы\", \"start_time\": \"2026-08-21T07:00:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 910, \"conversation_id\": 91, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: 4 сезона 2026. Параллель 6. Sqrt декомпозиция\", \"created_at\": \"2026-10-12T17:39:10.727174Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 117, \"lesson_id\": 274, \"title\": \"4 сезона 2026. Параллель 6. Sqrt декомпозиция\", \"start_time\": \"2026-08-22T07:00:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 911, \"conversation_id\": 91, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: 4 сезона 2026. Параллель 6. ДП игры\", \"created_at\": \"2026-10-12T17:39:10.856436Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 118, \"lesson_id\": 276, \"title\": \"4 сезона 2026. Параллель 6. ДП игры\", \"start_time\": \"2026-08-23T07:00:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 912, \"conversation_id\": 91, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: 4 сезона 2026. Параллель 6. ДП рюкзак\", \"created_at\": \"2026-10-12T17:39:11.010419Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 119, \"lesson_id\": 275, \"title\": \"4 сезона 2026. Параллель 6. ДП рюкзак\", \"start_time\": \"2026-08-24T07:00:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 913, \"conversation_id\": 91, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: 4 сезона 2026. Параллель 6. ДП подстроки\", \"created_at\": \"2026-10-12T17:39:11.174586Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 121, \"lesson_id\": 277, \"title\": \"4 сезона 2026. Параллель 6. ДП подстроки\", \"start_time\": \"2026-08-27T07:00:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 914, \"conversation_id\": 91, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: 4 сезона 2026. Параллель 6. Дейкстра\", \"created_at\": \"2026-10-12T17:39:11.322299Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 122, \"lesson_id\": 273, \"title\": \"4 сезона 2026. Параллель 6. Дейкстра\", \"start_time\": \"2026-08-28T07:00:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 915, \"conversation_id\": 91, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: 4 сезона 2026. Параллель 6. Хеши\", \"created_at\": \"2026-10-12T17:39:11.478850Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 123, \"lesson_id\": 278, \"title\": \"4 сезона 2026. Параллель 6. Хеши\", \"start_time\": \"2026-08-29T07:00:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 958, \"conversation_id\": 91, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: Разбор задач - 21.08.2026 07:15\", \"created_at\": \"2026-10-12T17:39:17.934175Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 183, \"lesson_id\": 613, \"title\": \"Разбор задач - 21.08.2026 07:15\", \"start_time\": \"2026-08-21T07:15:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 974, \"conversation_id\": 91, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: Разбор задач - 23.08.2026 07:15\", \"created_at\": \"2026-10-12T17:39:18.612880Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 202, \"lesson_id\": 632, \"title\": \"Разбор задач - 23.08.2026 07:15\", \"start_time\": \"2026-08-23T07:15:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 982, \"conversation_id\": 91, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: Разбор задач - 24.08.2026 07:15\", \"created_at\": \"2026-10-12T17:39:18.988385Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 210, \"lesson_id\": 644, \"title\": \"Разбор задач - 24.08.2026 07:15\", \"start_time\": \"2026-08-24T07:15:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 987, \"conversation_id\": 91, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: 4 сезона 2026. Параллель 6. Дерево отрезков\", \"created_at\": \"2026-10-12T17:39:19.214960Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 215, \"lesson_id\": 606, \"title\": \"4 сезона 2026. Параллель 6. Дерево отрезков\", \"start_time\": \"2026-08-26T07:00:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 1000, \"conversation_id\": 91, \"kind\": \"lesson_started\", \"sender_id\": null, \"body\": \"Урок начался: Разбор задач - 27.08.2026 07:15\", \"created_at\": \"2026-10-12T17:39:19.806031Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": null, \"sender\": null, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": {\"reply_count\": 0, \"last_reply_at\": null, \"last_repliers\": [], \"unread_count\": 0, \"is_following\": true}, \"lesson\": {\"session_id\": 228, \"lesson_id\": 668, \"title\": \"Разбор задач - 27.08.2026 07:15\", \"start_time\": \"2026-08-27T07:15:00Z\"}, \"reactions\": [], \"review\": null}, {\"id\": 2279, \"conversation_id\": 91, \"kind\": \"regular\", \"sender_id\": 103, \"body\": \"<img src=x onerror=alert('XSS')>\", \"created_at\": \"2026-11-18T18:19:49.513616Z\", \"edited_at\": null, \"deleted_at\": null, \"client_msg_id\": \"8c09274a-0a0b-43a3-9605-33601d57d6e2\", \"sender\": {\"id\": 103, \"role\": \"student\", \"roles\": [\"student\"], \"username\": \"user_103\", \"team_id\": \"103\", \"display_name\": \"Пользователь #103\", \"short_display_name\": \"Пользователь #103\", \"avatar_url\": null}, \"reply_to_message_id\": null, \"reply_preview\": null, \"attachments\": [], \"thread_root_id\": null, \"thread\": null, \"lesson\": null, \"reactions\": [], \"review\": null}], \"limit\": 30, \"before_id\": null, \"next_cursor\": null, \"has_more\": false, \"around_id\": null, \"focus_message_id\": null, \"has_newer\": false, \"after_id\": null}",
+   "error": null
+  },
+  {
+   "kind": "ws-in",
+   "method": "",
+   "url": "wss://youit-edu.ru/connection/websocket",
+   "status": null,
+   "ms": null,
+   "reqHeaders": null,
+   "reqBody": null,
+   "respHeaders": null,
+   "respBody": "{\"push\": {\"channel\": \"chat:user:103\", \"pub\": {\"data\": {\"event_id\": \"116376\", \"event_type\": \"read_updated\", \"conversation_id\": 490, \"actor_user_id\": 103, \"created_at\": \"2026-11-26T19:24:36.593153Z\", \"user_id\": 103, \"last_read_message_id\": 2586}}}}",
+   "error": null
+  },
+  {
+   "kind": "ws-in",
+   "method": "",
+   "url": "wss://youit-edu.ru/connection/websocket",
+   "status": null,
+   "ms": null,
+   "reqHeaders": null,
+   "reqBody": null,
+   "respHeaders": null,
+   "respBody": "{}",
+   "error": null
+  },
+  {
+   "kind": "ws-out",
+   "method": "",
+   "url": "wss://youit-edu.ru/connection/websocket",
+   "status": null,
+   "ms": null,
+   "reqHeaders": null,
+   "reqBody": "{}",
+   "respHeaders": null,
+   "respBody": null,
+   "error": null
+  }
+ ],
+ "clicks": [],
+ "crawled_at": "2026-11-26T19:24:45.994512+00:00"
+}

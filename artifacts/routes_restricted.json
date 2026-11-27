@@ -1,0 +1,16 @@
+[
+ "/users/student",
+ "/users/teacher",
+ "/groups",
+ "/payments",
+ "/camps",
+ "/individual",
+ "/course-enrollments",
+ "/lessons/groups",
+ "/my-students",
+ "/finances",
+ "/vacations",
+ "/faq",
+ "/problem-editor",
+ "/submissions/queue"
+]

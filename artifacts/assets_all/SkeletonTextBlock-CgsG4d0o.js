@@ -1,0 +1,1 @@
+import{j as t,a5 as s,a9 as o}from"./mui-CAapIgeE.js";const x=({widths:a=[96,88,94,64],lineHeight:e=22})=>t.jsx(s,{gap:.5,"aria-hidden":"true",sx:{minWidth:0},children:a.map((i,n)=>t.jsx(o,{variant:"text",width:`${i}%`,height:e,animation:"wave"},n))});export{x as S};

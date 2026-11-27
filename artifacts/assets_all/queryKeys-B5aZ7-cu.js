@@ -1,0 +1,1 @@
+const a=["managed-calendar-event"],n=["managed-calendar-event-history"],r={all:["managed-calendar-events"],list:e=>["managed-calendar-events",e],details:a,detail:e=>[...a,e],histories:n,history:e=>[...n,e]},t={all:["calendar-layers"],list:(e,s,l)=>["calendar-layers",e,s,l]},c={all:["conference-rooms"],list:e=>["conference-rooms",e]};export{r as a,t as b,c};

@@ -1,0 +1,1 @@
+import{j as t}from"./mui-CAapIgeE.js";import{V as o}from"./ViewReportsWidget-CuPVyf1g.js";import"./vendor-BYOhtk1D.js";import"./index-DQytr6Lw.js";import"./utils-ONDFnKRq.js";import"./katex-K7VgAQ9H.js";import"./charts-P6BmIj-I.js";import"./getVariableColor-JO89skGI.js";const d=()=>t.jsx(o,{});export{d as default};

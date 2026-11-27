@@ -1,0 +1,1 @@
+import{cA as t,e$ as a}from"./index-DQytr6Lw.js";const s=(i={},{enabled:e=!0}={})=>t({queryKey:["individual-tracks","infinite",i],queryFn:n=>a.getIndividualTracks({...i,page:n}),enabled:e,staleTime:300*1e3,refetchOnWindowFocus:!1});export{s as u};
