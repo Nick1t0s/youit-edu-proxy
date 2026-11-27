@@ -262,7 +262,7 @@ class UpstreamClient:
                 return False
             new_cookies = _extract_cookies(resp, latest.cookies)
             latest.cookies = new_cookies
-            self.db.save_session(latest)
+            self.db.update_session(latest)
             session.cookies = dict(new_cookies)
             return True
 
@@ -312,7 +312,7 @@ class UpstreamClient:
                 new_cookies = _extract_cookies(resp, session.cookies)
                 if new_cookies != session.cookies:
                     session.cookies = new_cookies
-                    self.db.save_session(session)
+                    self.db.update_session(session)
 
             if resp.status_code == 401 and attempt == 0 and path.split("?")[0] not in _NO_REFRESH_PATHS:
                 refreshed = await self._refresh_tokens(session)
