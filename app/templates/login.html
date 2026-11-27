@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход в систему — YouIT</title>
+  <link rel="icon" type="image/png" href="/static/img/logo-mini.webp">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("youit_cf_theme");
+        if (t === "dark" || t === "light") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/css/login.css">
+  <script defer src="/static/js/app.js"></script>
+</head>
+<body>
+  <div class="login-split">
+    <div class="login-visual" aria-hidden="true">
+      <img class="login-visual-bg" src="/static/img/login-background.webp" alt="">
+      <img class="login-visual-grad" src="/static/img/login-graduate.webp" alt="">
+    </div>
+
+    <div class="login-panel">
+      <div class="login-theme-corner">
+        <button type="button" class="login-theme-btn" data-theme-toggle>🌙 Тёмная тема</button>
+      </div>
+
+      <div class="login-box">
+        <h1 class="login-title">Авторизация</h1>
+        <p class="login-subtitle">С возвращением! Для входа заполните поля ниже</p>
+
+        {% if notice %}
+          <div class="login-alert login-alert-ok">{{ notice }}</div>
+        {% endif %}
+        {% if error %}
+          <div class="login-alert login-alert-error">{{ error }}</div>
+        {% endif %}
+
+        <form method="post" action="/login">
+          <input type="hidden" name="next_url" value="{{ next_url }}">
+
+          <div class="login-field">
+            <div class="login-input-wrap">
+              <input
+                class="login-input"
+                type="email"
+                name="username"
+                placeholder="Email"
+                value="{{ email_value }}"
+                autocomplete="email"
+                required
+                autofocus
+              >
+            </div>
+          </div>
+
+          <div class="login-field">
+            <div class="login-input-wrap">
+              <input
+                id="login-password-input"
+                class="login-input"
+                type="password"
+                name="password"
+                placeholder="Пароль *"
+                autocomplete="current-password"
+                required
+              >
+              <button
+                type="button"
+                class="login-eye-btn"
+                data-toggle-password="login-password-input"
+                aria-label="Показать или скрыть пароль"
+              >👁</button>
+            </div>
+          </div>
+
+          <div class="login-row">
+            <label class="login-remember">
+              <input type="checkbox" name="remember_me" {% if remember_me %}checked{% endif %}>
+              <span>Запомнить меня</span>
+            </label>
+            <div>
+              <span>Забыли пароль?</span>
+              <a class="login-link" href="/forgot-password">Восстановить</a>
+            </div>
+          </div>
+
+          <button class="login-submit" type="submit">Войти</button>
+        </form>
+
+        <div class="login-footer">
+          Новый пользователь?
+          <a class="login-link" href="https://youit-edu.ru/register" target="_blank" rel="noopener noreferrer">Зарегистрироваться</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

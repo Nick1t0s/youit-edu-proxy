@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Расписание — YouIT Proxy{% endblock %}
+
+{% block content %}
+<div class="cf-layout cf-layout-wide">
+  <div class="roundbox">
+    <div class="roundbox-caption"><span>Расписание занятий (из кеша)</span></div>
+    <div class="roundbox-body" style="padding: 0;">
+      {% if calendar_days %}
+        <div class="datatable-wrap">
+          <table class="cf-table">
+            <thead>
+              <tr>
+                <th style="width: 120px;">Дата</th>
+                <th class="left">Занятие</th>
+                <th class="left">Группа</th>
+                <th>Время</th>
+                <th>Статус</th>
+                <th>Перейти</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for day in calendar_days %}
+                {% for les in (day.lessons or []) %}
+                  <tr>
+                    <td class="cell-center">{{ day.date }}</td>
+                    <td>
+                      <a href="/contest/{{ les.session_id }}"><strong>{{ les.topic_name or les.name }}</strong></a>
+                      {% if les.has_homework %}
+                        <span class="cf-badge cf-badge-hw">{% if les.homework_is_debt %}Долг ДЗ{% else %}ДЗ{% endif %}</span>
+                      {% endif %}
+                    </td>
+                    <td>{{ (les.context or {}).get('group_name') or '—' }}</td>
+                    <td class="cell-center">{{ format_range(les.start_time, les.end_time) }}</td>
+                    <td class="cell-center">{{ les.status or '—' }}</td>
+                    <td class="cell-center">
+                      <a class="cf-btn cf-btn-sm" href="/contest/{{ les.session_id }}">Открыть »</a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="roundbox-body">Расписание пусто. Нажмите «Обновить кеш», чтобы синхронизировать календарь.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

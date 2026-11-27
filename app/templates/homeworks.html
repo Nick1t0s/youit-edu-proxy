@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Домашние задания — YouIT Proxy{% endblock %}
+
+{% block content %}
+<div class="cf-second-menu">
+  <ul class="cf-second-tabs">
+    <li><a href="/homeworks?status=all" class="{% if status_filter == 'all' %}active{% endif %}">Все</a></li>
+    <li><a href="/homeworks?status=pending" class="{% if status_filter == 'pending' %}active{% endif %}">Активные</a></li>
+    <li><a href="/homeworks?status=debt" class="{% if status_filter == 'debt' %}active{% endif %}">Долги</a></li>
+    <li><a href="/homeworks?status=completed" class="{% if status_filter == 'completed' %}active{% endif %}">Выполнено</a></li>
+  </ul>
+</div>
+
+<div class="cf-layout">
+  <main>
+    <div class="roundbox">
+      <div class="roundbox-caption"><span>Домашние задания (из кеша)</span></div>
+      <div class="roundbox-body" style="padding: 0;">
+        {% if homeworks %}
+          <div class="datatable-wrap">
+            <table class="cf-table">
+              <thead>
+                <tr>
+                  <th style="width: 56px;">Задача</th>
+                  <th class="left">Название</th>
+                  <th class="left">Занятие</th>
+                  <th>Дедлайн</th>
+                  <th>Статус</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for hw in homeworks %}
+                  <tr class="{% if hw.status == 'completed' %}accepted-row{% elif hw.status == 'debt' %}rejected-row{% endif %}">
+                    <td class="cell-num">{{ hw.shortname or '—' }}</td>
+                    <td>
+                      <a href="{{ hw.problem_url }}"><strong>{{ hw.title or hw.name }}</strong></a>
+                      <span class="cf-badge cf-badge-hw">ДЗ</span>
+                    </td>
+                    <td><a href="{{ hw.contest_url }}">{{ hw.lessonTitle or ('Занятие #' ~ hw.sessionId) }}</a></td>
+                    <td class="cell-center">{{ format_dt(hw.deadline) }}</td>
+                    <td class="cell-center">
+                      {% if hw.status == 'completed' %}
+                        <span class="verdict-ac">Выполнено</span>
+                      {% elif hw.status == 'debt' %}
+                        <span class="verdict-wa">Долг</span>
+                      {% else %}
+                        <span class="verdict-pending">Активно</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="roundbox-body">Домашние задания по выбранному фильтру не найдены.</div>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+
+  <aside>
+    <div class="roundbox">
+      <div class="roundbox-caption"><span>→ Статистика ДЗ</span></div>
+      <div class="roundbox-body" style="font-size: 12.5px;">
+        <div>Процент решённости: <strong>{{ hw_stats.completionPercentage or 0 }}%</strong></div>
+        <div>Среднее попыток: <strong>{{ hw_stats.averageAttempts or 0 }}</strong></div>
+        <div>Нерешённых: <strong>{{ hw_stats.unsolvedTasks or 0 }}</strong></div>
+        <div>Долгов: <strong>{{ hw_stats.debtTasks or 0 }}</strong></div>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

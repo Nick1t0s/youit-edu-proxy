@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}{{ blk.code }}. {{ blk.title }} — Теория — YouIT Proxy{% endblock %}
+
+{% block content %}
+{% include "_contest_tabs.html" %}
+
+<div class="cf-layout">
+  <main>
+    <div class="roundbox">
+      <div class="roundbox-caption">
+        <span>Теория {{ blk.code }}: {{ blk.title }}</span>
+        <div style="display: flex; gap: 6px; align-items: center;">
+          <form method="post" action="/contest/{{ contest.session_id }}/problem/{{ blk.code }}/refresh" class="cf-inline-form">
+            <button type="submit" class="cf-btn cf-btn-sm" title="Обновить только этот слайд в кеше">↻ Обновить слайд</button>
+          </form>
+          {% if prev_block %}
+            <a class="cf-btn cf-btn-sm" href="/contest/{{ contest.session_id }}/problem/{{ prev_block.code }}">← {{ prev_block.code }}</a>
+          {% endif %}
+          <a class="cf-btn cf-btn-sm" href="/contest/{{ contest.session_id }}">Список задач</a>
+          {% if next_block %}
+            <a class="cf-btn cf-btn-sm" href="/contest/{{ contest.session_id }}/problem/{{ next_block.code }}">{{ next_block.code }} →</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="problem-statement math-render-root">
+        <div class="header">
+          <div class="title">{{ blk.code }}. {{ blk.title }} <span class="cf-badge cf-badge-type">Теория</span></div>
+        </div>
+
+        {% for item in (blk.block.theory_contents or []) %}
+          {% if item.type == 'text' %}
+            <div style="margin-bottom: 14px;">{{ render_rich(item.content)|safe }}</div>
+          {% elif item.type == 'code' %}
+            <pre><code>{{ item.content or '' }}</code></pre>
+          {% elif item.type == 'video' and item.url %}
+            <div class="quiz-question-card">
+              <strong>Видео:</strong>
+              <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.url }}</a>
+            </div>
+          {% elif item.type == 'presentation' and item.url %}
+            <div class="quiz-question-card">
+              <strong>Презентация:</strong>
+              <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.url }}</a>
+            </div>
+          {% endif %}
+        {% else %}
+          <p class="cf-cache-info">Содержимое теории отсутствует.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </main>
+
+  <aside>
+    <div class="roundbox">
+      <div class="roundbox-caption"><span>→ Статус изучения</span></div>
+      <div class="roundbox-body">
+        <div style="margin-bottom: 10px;">
+          {% if blk.is_solved %}
+            <span class="verdict-ac">✓ Изучено</span>
+          {% else %}
+            <span class="verdict-muted">Не отмечено</span>
+          {% endif %}
+        </div>
+        {% if not blk.is_solved %}
+          <form method="post" action="/contest/{{ contest.session_id }}/problem/{{ blk.code }}/mark-viewed">
+            <button type="submit" class="cf-btn cf-btn-primary" style="width: 100%;">Отметить как изученное</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="roundbox">
+      <div class="roundbox-caption"><span>→ Задачи контеста</span></div>
+      <div class="roundbox-body">
+        <div class="task-pills">
+          {% for b in all_blocks %}
+            <a
+              href="/contest/{{ contest.session_id }}/problem/{{ b.code }}"
+              class="task-pill {% if b.is_solved %}solved{% elif b.is_attempted %}failed{% endif %} {% if b.code == blk.code %}current{% endif %}"
+            >{{ b.code }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

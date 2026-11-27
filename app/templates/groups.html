@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Группы — YouIT Proxy{% endblock %}
+
+{% block content %}
+<div class="cf-layout">
+  <main>
+    <div class="roundbox">
+      <div class="roundbox-caption">
+        <span>Мои группы и учебные треки</span>
+      </div>
+      <div class="roundbox-body" style="padding: 0;">
+        {% if tracks %}
+          <div class="datatable-wrap">
+            <table class="cf-table">
+              <thead>
+                <tr>
+                  <th class="left" style="width: 60px;">ID</th>
+                  <th class="left">Название группы</th>
+                  <th class="left">Предметы</th>
+                  <th class="left">Преподаватель</th>
+                  <th>Занятий</th>
+                  <th>Решено задач</th>
+                  <th>Действие</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for t in tracks %}
+                  <tr>
+                    <td>{{ t.id }}</td>
+                    <td>
+                      <a href="/groups/{{ t.type }}/{{ t.id }}"><strong>{{ t.name }}</strong></a>
+                      <div class="problem-submeta">
+                        {% if t.type == 'individual' %}Индивидуальный трек{% else %}Групповое обучение{% endif %}
+                        {% if t.status == 'archived' %} · Архив{% endif %}
+                      </div>
+                    </td>
+                    <td>{{ t.subjects }}</td>
+                    <td>{{ t.teacher_name }}</td>
+                    <td class="cell-center">{{ t.contests_count }}</td>
+                    <td class="cell-center">{{ t.solved_tasks }} / {{ t.total_tasks }}</td>
+                    <td class="cell-center">
+                      <div style="display: inline-flex; gap: 6px; align-items: center;">
+                        <form method="post" action="/groups/{{ t.type }}/{{ t.id }}/refresh" class="cf-inline-form">
+                          <button type="submit" class="cf-btn cf-btn-sm" title="Обновить кеш только этой группы">↻</button>
+                        </form>
+                        <a class="cf-btn cf-btn-sm" href="/groups/{{ t.type }}/{{ t.id }}">Войти »</a>
+                      </div>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="roundbox-body">
+            Учебные группы не найдены. Нажмите <strong>↻ Обновить кеш</strong>, чтобы загрузить данные с youit-edu.ru.
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if courses %}
+      <div class="roundbox">
+        <div class="roundbox-caption"><span>Курсы самообучения</span></div>
+        <div class="roundbox-body" style="padding: 0;">
+          <div class="datatable-wrap">
+            <table class="cf-table">
+              <thead>
+                <tr>
+                  <th class="left">Курс</th>
+                  <th>Статус</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for c in courses %}
+                  <tr>
+                    <td>{{ c.title or c.course_title or ('Курс #' ~ c.id) }}</td>
+                    <td class="cell-center">{{ c.status or 'active' }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </main>
+
+  <aside>
+    <div class="roundbox">
+      <div class="roundbox-caption"><span>→ Последние занятия</span></div>
+      <div class="roundbox-body">
+        {% if recent_contests %}
+          <ul style="margin: 0; padding-left: 16px;">
+            {% for rc in recent_contests %}
+              <li style="margin-bottom: 8px;">
+                <a href="/contest/{{ rc.session_id }}"><strong>{{ rc.title }}</strong></a>
+                <div class="problem-submeta">{{ format_dt(rc.start_time) }}</div>
+              </li>
+            {% endfor %}
+          </ul>
+          <div style="margin-top: 10px;">
+            <a href="/contests">Все контесты »</a>
+          </div>
+        {% else %}
+          <span class="cf-cache-info">Нет кешированных занятий.</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="roundbox">
+      <div class="roundbox-caption"><span>→ О кеше</span></div>
+      <div class="roundbox-body" style="font-size: 12.5px;">
+        <p style="margin-top: 0;">
+          Список групп, занятий, условий задач и примеров загружен локально. Переходы между уроками и задачами не создают запросов к <code>youit-edu.ru</code>.
+        </p>
+        <form method="post" action="/cache/refresh">
+          <button type="submit" class="cf-btn cf-btn-primary" style="width: 100%;">↻ Обновить весь кеш с сайта</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

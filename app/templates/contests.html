@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}{% if track %}{{ track.name }} — Контесты{% else %}Все контесты{% endif %} — YouIT Proxy{% endblock %}
+
+{% block content %}
+<div class="cf-layout">
+  <main>
+    <div class="roundbox">
+      <div class="roundbox-caption">
+        <span>
+          {% if track %}
+            Контесты группы: {{ track.name }}
+          {% else %}
+            Все занятия (контесты)
+          {% endif %}
+        </span>
+        {% if track %}
+          <form method="post" action="/groups/{{ track.type }}/{{ track.id }}/refresh" class="cf-inline-form">
+            <button type="submit" class="cf-btn cf-btn-sm cf-btn-primary" title="Обновить в кеше занятия и задачи только этой группы">
+              ↻ Обновить группу
+            </button>
+          </form>
+        {% else %}
+          <form method="get" action="/contests" style="display: flex; gap: 6px;">
+            <input class="cf-input" style="width: 200px; padding: 3px 7px;" type="text" name="q" value="{{ search_query }}" placeholder="Поиск занятия...">
+            <button type="submit" class="cf-btn cf-btn-sm">Найти</button>
+          </form>
+        {% endif %}
+      </div>
+      <div class="roundbox-body" style="padding: 0;">
+        {% if contest_rows %}
+          <div class="datatable-wrap">
+            <table class="cf-table">
+              <thead>
+                <tr>
+                  <th style="width: 68px;">ID</th>
+                  <th class="left">Название занятия (контеста)</th>
+                  <th class="left">Группа</th>
+                  <th>Начало</th>
+                  <th>Задачи</th>
+                  <th>ДЗ</th>
+                  <th>Вход</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in contest_rows %}
+                  {% set c = row.contest %}
+                  {% set st = row.stats %}
+                  <tr class="{% if st.total_tasks > 0 and st.solved_tasks == st.total_tasks %}accepted-row{% endif %}">
+                    <td class="cell-center">{{ c.session_id }}</td>
+                    <td>
+                      <a href="/contest/{{ c.session_id }}"><strong>{{ c.title }}</strong></a>
+                      <div class="problem-submeta">
+                        Урок #{{ c.lesson_id }} · Статус: {{ c.status or '—' }}
+                      </div>
+                    </td>
+                    <td>
+                      {% if c.track_id %}
+                        <a href="/groups/{{ c.track_type or 'group' }}/{{ c.track_id }}">{{ c.track_name or ('Группа #' ~ c.track_id) }}</a>
+                      {% else %}
+                        —
+                      {% endif %}
+                    </td>
+                    <td class="cell-center">{{ format_range(c.start_time, c.end_time) }}</td>
+                    <td class="cell-center">
+                      <strong>{{ st.solved_tasks }}</strong> / {{ st.total_tasks }}
+                    </td>
+                    <td class="cell-center">
+                      {% if st.hw_total > 0 %}
+                        <span class="cf-badge cf-badge-hw">ДЗ: {{ st.hw_solved }}/{{ st.hw_total }}</span>
+                      {% else %}
+                        —
+                      {% endif %}
+                    </td>
+                    <td class="cell-center">
+                      <a class="cf-btn cf-btn-sm" href="/contest/{{ c.session_id }}">Войти »</a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="roundbox-body">Занятия не найдены.</div>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+
+  <aside>
+    <div class="roundbox">
+      <div class="roundbox-caption"><span>→ Группы</span></div>
+      <div class="roundbox-body">
+        {% if all_tracks %}
+          <ul style="margin: 0; padding-left: 16px;">
+            <li style="margin-bottom: 6px;"><a href="/contests">Все контесты</a></li>
+            {% for t in all_tracks %}
+              <li style="margin-bottom: 6px;">
+                <a href="/groups/{{ t.type }}/{{ t.id }}">{{ t.name }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <span class="cf-cache-info">Нет групп.</span>
+        {% endif %}
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

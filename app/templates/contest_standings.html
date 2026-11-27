@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Результаты — {{ contest.title }} — YouIT Proxy{% endblock %}
+
+{% block content %}
+{% include "_contest_tabs.html" %}
+
+<div class="cf-layout cf-layout-wide">
+  <div class="roundbox">
+    <div class="roundbox-caption">
+      <span>Таблица результатов (Standings)</span>
+      <form method="post" action="/contest/{{ contest.session_id }}/refresh-dynamic" class="cf-inline-form">
+        <button type="submit" class="cf-btn cf-btn-sm">↻ Обновить результаты</button>
+      </form>
+    </div>
+    <div class="roundbox-body" style="padding: 0;">
+      {% if students %}
+        <div class="datatable-wrap">
+          <table class="cf-table">
+            <thead>
+              <tr>
+                <th style="width: 44px;">#</th>
+                <th class="left">Участник</th>
+                <th style="width: 48px;">=</th>
+                <th style="width: 68px;">Штраф</th>
+                {% for t in tasks_list %}
+                  <th style="min-width: 56px;">
+                    <a href="/contest/{{ contest.session_id }}/problem/{{ t.proxy_code }}" title="{{ t.taskName }}">
+                      {{ t.taskId or t.proxy_code }}
+                    </a>
+                    <div class="problem-submeta">{{ t.resolvesCount or 0 }}/{{ t.attemptedCount or 0 }}</div>
+                  </th>
+                {% endfor %}
+              </tr>
+            </thead>
+            <tbody>
+              {% for st in students %}
+                <tr class="{% if (st.id|string) == (session.user_id|string) %}me-row{% endif %}">
+                  <td class="cell-center">{{ loop.index }}</td>
+                  <td>
+                    <strong>{{ st.name }}</strong>
+                    {% if (st.id|string) == (session.user_id|string) %}
+                      <span class="cf-badge">Вы</span>
+                    {% endif %}
+                  </td>
+                  <td class="cell-center"><strong>{{ st.solvedTasks or 0 }}</strong></td>
+                  <td class="cell-center">{{ st.penalty or 0 }}</td>
+                  {% for cell in (st.tasks or []) %}
+                    {% if cell.isSolved %}
+                      <td class="standings-ok">+{% if cell.wrongAttempts %}{{ cell.wrongAttempts }}{% endif %}</td>
+                    {% elif cell.wrongAttempts %}
+                      <td class="standings-bad">-{{ cell.wrongAttempts }}</td>
+                    {% else %}
+                      <td class="standings-empty">·</td>
+                    {% endif %}
+                  {% endfor %}
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="roundbox-body">Данные таблицы результатов отсутствуют.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

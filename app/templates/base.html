@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}YouIT — Codeforces Proxy{% endblock %}</title>
+  <link rel="icon" type="image/png" href="/static/img/logo-mini.webp">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("youit_cf_theme");
+        if (t === "dark" || t === "light") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/katex/katex.min.css">
+  <link rel="stylesheet" href="/static/css/cf.css">
+  <script defer src="/static/katex/katex.min.js"></script>
+  <script defer src="/static/katex/auto-render.min.js"></script>
+  <script defer src="/static/js/app.js"></script>
+</head>
+<body>
+  <div class="cf-page">
+    <header class="cf-header">
+      <a href="/groups" class="cf-brand">
+        <span class="cf-bars" aria-hidden="true">
+          <span class="cf-bar cf-bar-1"></span>
+          <span class="cf-bar cf-bar-2"></span>
+          <span class="cf-bar cf-bar-3"></span>
+        </span>
+        <span class="cf-brand-title">YouIT</span>
+        <span class="cf-brand-sub">Codeforces Proxy</span>
+      </a>
+
+      <div class="cf-header-right">
+        <span class="cf-cache-info" title="Локальный кеш условий и списка задач">
+          Кеш: {{ synced_at_fmt }}
+        </span>
+        <form class="cf-inline-form" method="post" action="/cache/refresh">
+          <button type="submit" class="cf-btn cf-btn-sm" title="Заново загрузить весь кеш: все группы, уроки, задачи, ДЗ и расписание">
+            ↻ Весь кеш
+          </button>
+        </form>
+        <button type="button" class="cf-btn cf-btn-sm" data-theme-toggle>
+          🌙 Тёмная тема
+        </button>
+        <span class="cf-user-handle">{{ user_handle }}</span>
+        <form class="cf-inline-form" method="post" action="/logout">
+          <button type="submit" class="cf-link-btn">(Выйти)</button>
+        </form>
+      </div>
+    </header>
+
+    <nav class="cf-menu-box" aria-label="Главное меню">
+      <ul class="cf-menu-list">
+        <li><a href="/groups" class="{% if active_nav == 'groups' %}active{% endif %}">Группы</a></li>
+        <li><a href="/contests" class="{% if active_nav == 'contests' %}active{% endif %}">Контесты</a></li>
+        <li>
+          <a href="/homeworks" class="{% if active_nav == 'homeworks' %}active{% endif %}">
+            Домашние задания
+            {% if hw_open_count > 0 %}
+              <span class="cf-badge cf-badge-hw">{{ hw_open_count }}</span>
+            {% endif %}
+          </a>
+        </li>
+        <li><a href="/schedule" class="{% if active_nav == 'schedule' %}active{% endif %}">Расписание</a></li>
+      </ul>
+      {% if cache_meta and cache_meta.sync_summary %}
+        <span class="cf-cache-info">
+          Групп: {{ cache_meta.sync_summary.tracks_count or 0 }} ·
+          Контестов: {{ cache_meta.sync_summary.contests_count or 0 }} ·
+          Задач: {{ cache_meta.sync_summary.problems_count or 0 }}
+        </span>
+      {% endif %}
+    </nav>
+
+    {% if flash_notice %}
+      <div class="cf-flash cf-flash-ok">{{ flash_notice }}</div>
+    {% endif %}
+    {% if flash_error %}
+      <div class="cf-flash cf-flash-err">{{ flash_error }}</div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+    <footer class="cf-footer">
+      YouIT Codeforces-Style Proxy · 1 задача = 1 URL · Переходы по задачам работают из локального кеша
+    </footer>
+  </div>
+</body>
+</html>

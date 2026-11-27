@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+{% block title %}{{ blk.code }}. {{ blk.title }} — {{ contest.title }} — YouIT Proxy{% endblock %}
+
+{% block content %}
+{% include "_contest_tabs.html" %}
+
+<div class="cf-layout" {% if has_pending and submitted_id %}data-pending-status-url="/contest/{{ contest.session_id }}/submission/{{ submitted_id }}/status.json?contest_id={{ blk.contest_id or '' }}"{% endif %}>
+  <main>
+    <div class="roundbox">
+      <div class="roundbox-caption">
+        <span>
+          Задача {{ blk.code }}
+          {% if blk.is_homework %}<span class="cf-badge cf-badge-hw">ДЗ</span>{% endif %}
+        </span>
+        <div style="display: flex; gap: 6px; align-items: center;">
+          <form method="post" action="/contest/{{ contest.session_id }}/problem/{{ blk.code }}/refresh" class="cf-inline-form">
+            <button type="submit" class="cf-btn cf-btn-sm" title="Обновить в кеше только эту задачу (условие, примеры, медиа и посылки)">
+              ↻ Обновить задачу
+            </button>
+          </form>
+          {% if prev_block %}
+            <a class="cf-btn cf-btn-sm" href="/contest/{{ contest.session_id }}/problem/{{ prev_block.code }}">← {{ prev_block.code }}</a>
+          {% endif %}
+          <a class="cf-btn cf-btn-sm" href="/contest/{{ contest.session_id }}">Список задач</a>
+          {% if next_block %}
+            <a class="cf-btn cf-btn-sm" href="/contest/{{ contest.session_id }}/problem/{{ next_block.code }}">{{ next_block.code }} →</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="problem-statement math-render-root">
+        <div class="header">
+          <div class="title">
+            {{ blk.code }}. {{ header.title or blk.title }}
+            {% if blk.is_homework %}<span class="cf-badge cf-badge-hw">ДЗ</span>{% endif %}
+          </div>
+          {% if blk.type == 'task' %}
+            <div class="meta-line">
+              <span class="property-title">ограничение по времени на тест:</span>
+              {{ header.testTime or 'стандартное' }}
+            </div>
+            <div class="meta-line">
+              <span class="property-title">ограничение по памяти на тест:</span>
+              не указано
+            </div>
+            <div class="meta-line">
+              <span class="property-title">ввод:</span> стандартный ввод
+            </div>
+            <div class="meta-line">
+              <span class="property-title">вывод:</span> стандартный вывод
+            </div>
+          {% endif %}
+        </div>
+
+        {% if blk.type == 'task' %}
+          {% if header.statement %}
+            <div>{{ render_rich(header.statement)|safe }}</div>
+          {% else %}
+            <p class="cf-cache-info">Условие отсутствует в кеше. Нажмите «Обновить кеш».</p>
+          {% endif %}
+
+          {% if header.input_format %}
+            <div class="section-title">Входные данные</div>
+            <div>{{ render_rich(header.input_format)|safe }}</div>
+          {% endif %}
+
+          {% if header.output_format %}
+            <div class="section-title">Выходные данные</div>
+            <div>{{ render_rich(header.output_format)|safe }}</div>
+          {% endif %}
+
+          {% if examples %}
+            <div class="section-title">Примеры</div>
+            <div class="sample-tests">
+              {% for ex in examples %}
+                <div class="sample-test">
+                  <div class="input">
+                    <div class="sample-header">
+                      <span>Входные данные</span>
+                      <button type="button" class="copy-btn" data-copy-target="sample-in-{{ loop.index }}">Скопировать</button>
+                    </div>
+                    <pre id="sample-in-{{ loop.index }}">{{ (ex.inputData or '').replace('\r\n', '\n').rstrip('\r') }}</pre>
+                  </div>
+                  <div class="output">
+                    <div class="sample-header">
+                      <span>Выходные данные</span>
+                      <button type="button" class="copy-btn" data-copy-target="sample-out-{{ loop.index }}">Скопировать</button>
+                    </div>
+                    <pre id="sample-out-{{ loop.index }}">{{ (ex.outputData or '').replace('\r\n', '\n').rstrip('\r') }}</pre>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          {% if note and note.text %}
+            <div class="section-title">{{ note.title or 'Примечание' }}</div>
+            <div>{{ render_rich(note.text)|safe }}</div>
+          {% endif %}
+
+          {% if files or (blk.problem_id and not downloads_disabled) %}
+            <div class="section-title">Файлы и материалы</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: Verdana, sans-serif;">
+              {% if blk.problem_id and not downloads_disabled %}
+                <a class="cf-btn cf-btn-sm" href="/problem/{{ blk.problem_id }}/statement.pdf" target="_blank">Скачать условие (PDF)</a>
+              {% endif %}
+              {% for f in files %}
+                <a class="cf-btn cf-btn-sm" href="/problem/{{ blk.problem_id }}/attachment/{{ f.id }}">{{ f.name }}</a>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+        {% elif blk.type == 'manual_task' %}
+          {% for item in (blk.block.manual_task_contents or []) %}
+            {% if item.type == 'text' %}
+              <div>{{ render_rich(item.content)|safe }}</div>
+            {% elif item.type == 'code' %}
+              <pre><code>{{ item.content or '' }}</code></pre>
+            {% elif item.url %}
+              <p><a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.url }}</a></p>
+            {% endif %}
+          {% else %}
+            <p>Содержимое задания не указано.</p>
+          {% endfor %}
+
+        {% elif blk.type == 'notebook' %}
+          <p>Jupyter Notebook задание: <strong>{{ blk.block.notebook_template_filename or 'шаблон' }}</strong>.</p>
+        {% endif %}
+
+        {% if blk.block.hint_slides %}
+          <div class="section-title">Подсказки</div>
+          {% for hs in blk.block.hint_slides %}
+            <div class="quiz-question-card">{{ render_rich(hs.content or hs.text or hs)|safe }}</div>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  </main>
+
+  <aside>
+    {% if blk.type == 'task' and blk.contest_id %}
+      <div class="roundbox">
+        <div class="roundbox-caption"><span>→ Отослать?</span></div>
+        <div class="roundbox-body">
+          <form method="post" action="/contest/{{ contest.session_id }}/problem/{{ blk.code }}/submit" enctype="multipart/form-data">
+            <div class="cf-form-field">
+              <label for="submit-lang">Язык:</label>
+              <select id="submit-lang" name="langid" class="cf-select">
+                {% for val, title in languages %}
+                  <option value="{{ val }}" {% if selected_lang == val %}selected{% endif %}>{{ title }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="cf-form-field">
+              <label for="submit-file">Выберите файл:</label>
+              <input
+                id="submit-file"
+                name="solution_file"
+                type="file"
+                class="cf-file-input"
+                accept=".py,.cpp,.cc,.cxx,.hpp,.h,.txt"
+              >
+            </div>
+
+            <div class="cf-form-field">
+              <label for="submit-code-text">Или вставьте текст решения (внизу):</label>
+              <textarea
+                id="submit-code-text"
+                name="code_text"
+                class="code-paste-area"
+                spellcheck="false"
+                placeholder="// Вставьте исходный код сюда..."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="cf-btn cf-btn-primary" style="width: 100%;">Отправить</button>
+          </form>
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="roundbox">
+      <div class="roundbox-caption">
+        <span>→ Мои посылки</span>
+        <form method="post" action="/contest/{{ contest.session_id }}/problem/{{ blk.code }}/refresh-subs" class="cf-inline-form">
+          <button type="submit" class="cf-btn cf-btn-sm" title="Обновить посылки этой задачи">↻</button>
+        </form>
+      </div>
+      <div class="roundbox-body" style="padding: 0;">
+        {% if my_subs %}
+          <table class="cf-table" style="font-size: 12px;">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th class="left">Вердикт</th>
+                <th>Тесты</th>
+                <th>Время</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for sub in my_subs %}
+                {% set vcode = (sub.verdict or {}).get('code') or sub.result %}
+                {% set vlabel, vclass = format_verdict(vcode) %}
+                <tr class="{% if submitted_id and (sub.id|string) == (submitted_id|string) %}me-row{% endif %}">
+                  <td class="cell-center">
+                    <a href="/contest/{{ contest.session_id }}/submission/{{ sub.id }}?contest_id={{ blk.contest_id or '' }}">
+                      {{ sub.id }}
+                    </a>
+                  </td>
+                  <td>
+                    <a href="/contest/{{ contest.session_id }}/submission/{{ sub.id }}?contest_id={{ blk.contest_id or '' }}" class="{{ vclass }}">
+                      {{ vlabel }}
+                    </a>
+                    <div class="problem-submeta">{{ sub.language or '' }} · {{ format_dt(sub.when) }}</div>
+                  </td>
+                  <td class="cell-center">
+                    {% if sub.testsTotal is not none %}
+                      {{ sub.testsPassed or 0 }}/{{ sub.testsTotal }}
+                    {% else %}
+                      —
+                    {% endif %}
+                  </td>
+                  <td class="cell-center">{{ sub.time or '—' }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <div class="roundbox-body cf-cache-info">Посылок по этой задаче пока нет.</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="roundbox">
+      <div class="roundbox-caption"><span>→ Задачи контеста</span></div>
+      <div class="roundbox-body">
+        <div class="task-pills">
+          {% for b in all_blocks %}
+            <a
+              href="/contest/{{ contest.session_id }}/problem/{{ b.code }}"
+              class="task-pill {% if b.is_solved %}solved{% elif b.is_attempted %}failed{% endif %} {% if b.code == blk.code %}current{% endif %}"
+              title="{{ b.title }}"
+            >{{ b.code }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

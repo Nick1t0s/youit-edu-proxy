@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ error_title or 'Ошибка' }} — YouIT Proxy{% endblock %}
+
+{% block content %}
+<div class="cf-layout cf-layout-wide">
+  <div class="roundbox">
+    <div class="roundbox-caption"><span>{{ error_title or 'Ошибка' }}</span></div>
+    <div class="roundbox-body">
+      <p>{{ error_message }}</p>
+      <a class="cf-btn" href="/groups">← К списку групп</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -4,4 +4,5 @@ __pycache__/
 *cookies*.sqlite*
 *.sqlite
 *.db
+*.db-*
 .env

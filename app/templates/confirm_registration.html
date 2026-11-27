@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Подтверждение входа — YouIT</title>
+  <link rel="icon" type="image/png" href="/static/img/logo-mini.webp">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("youit_cf_theme");
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/css/login.css">
+  <script defer src="/static/js/app.js"></script>
+</head>
+<body>
+  <div class="login-split">
+    <div class="login-visual" aria-hidden="true">
+      <img class="login-visual-bg" src="/static/img/login-background.webp" alt="">
+      <img class="login-visual-grad" src="/static/img/login-graduate.webp" alt="">
+    </div>
+    <div class="login-panel">
+      <div class="login-theme-corner">
+        <button type="button" class="login-theme-btn" data-theme-toggle>🌙 Тёмная тема</button>
+      </div>
+      <div class="login-box">
+        <h1 class="login-title">Подтверждение</h1>
+        <p class="login-subtitle">Введите 6-значный код, отправленный на ваш email</p>
+
+        {% if notice %}<div class="login-alert login-alert-ok">{{ notice }}</div>{% endif %}
+        {% if error %}<div class="login-alert login-alert-error">{{ error }}</div>{% endif %}
+
+        <form method="post" action="/confirm-registration">
+          <input type="hidden" name="challenge_id" value="{{ challenge_id }}">
+          <div class="login-field">
+            <input class="login-input" type="text" name="code" placeholder="Код (6 цифр)" maxlength="6" required autofocus>
+          </div>
+          <button class="login-submit" type="submit">Подтвердить</button>
+        </form>
+
+        <form method="post" action="/confirm-registration/resend" style="margin-top: 12px;">
+          <input type="hidden" name="challenge_id" value="{{ challenge_id }}">
+          <button class="login-theme-btn" type="submit">Отправить код повторно</button>
+        </form>
+
+        <div class="login-footer">
+          <a class="login-link" href="/login">← Вернуться ко входу</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

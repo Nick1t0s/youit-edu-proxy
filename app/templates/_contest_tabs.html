@@ -1,0 +1,37 @@
+<div class="cf-second-menu">
+  <ul class="cf-second-tabs">
+    <li>
+      <a href="/contest/{{ contest.session_id }}" class="{% if contest_tab == 'problems' %}active{% endif %}">
+        Задачи
+      </a>
+    </li>
+    <li>
+      <a href="/contest/{{ contest.session_id }}/status?only_my=1" class="{% if contest_tab == 'status' %}active{% endif %}">
+        Посылки
+      </a>
+    </li>
+    <li>
+      <a href="/contest/{{ contest.session_id }}/standings" class="{% if contest_tab == 'standings' %}active{% endif %}">
+        Результаты
+      </a>
+    </li>
+    <li>
+      <a href="/contest/{{ contest.session_id }}/statistics" class="{% if contest_tab == 'statistics' %}active{% endif %}">
+        Статистика
+      </a>
+    </li>
+  </ul>
+  <div style="display: flex; align-items: center; gap: 10px; padding-bottom: 6px; font-size: 12px; color: var(--text-muted);">
+    <span>
+      {% if contest.track_id %}
+        <a href="/groups/{{ contest.track_type or 'group' }}/{{ contest.track_id }}">{{ contest.track_name or 'Группа' }}</a> →
+      {% endif %}
+      <strong>{{ contest.title }}</strong>
+    </span>
+    <form method="post" action="/contest/{{ contest.session_id }}/refresh" class="cf-inline-form">
+      <button type="submit" class="cf-btn cf-btn-sm" title="Обновить в кеше только этот контест (задачи, примеры, медиа, посылки и результаты)">
+        ↻ Обновить контест
+      </button>
+    </form>
+  </div>
+</div>

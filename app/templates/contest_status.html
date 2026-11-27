@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Посылки — {{ contest.title }} — YouIT Proxy{% endblock %}
+
+{% block content %}
+{% include "_contest_tabs.html" %}
+
+<div class="cf-layout cf-layout-wide">
+  <div class="roundbox">
+    <div class="roundbox-caption">
+      <span>Посылки по занятию</span>
+      <div style="display: flex; gap: 6px; align-items: center;">
+        <a href="/contest/{{ contest.session_id }}/status?only_my=1" class="cf-btn cf-btn-sm {% if only_my %}cf-btn-primary{% endif %}">Мои</a>
+        <a href="/contest/{{ contest.session_id }}/status?only_my=0" class="cf-btn cf-btn-sm {% if not only_my %}cf-btn-primary{% endif %}">Все</a>
+        <form method="post" action="/contest/{{ contest.session_id }}/refresh-dynamic" class="cf-inline-form">
+          <button type="submit" class="cf-btn cf-btn-sm">↻ Обновить</button>
+        </form>
+      </div>
+    </div>
+    <div class="roundbox-body" style="padding: 0;">
+      {% if submissions %}
+        <div class="datatable-wrap">
+          <table class="cf-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Когда</th>
+                <th class="left">Кто</th>
+                <th class="left">Задача</th>
+                <th>Язык</th>
+                <th class="left">Вердикт</th>
+                <th>Тесты</th>
+                <th>Время</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for sub in submissions %}
+                {% set vcode = (sub.verdict or {}).get('code') or sub.result %}
+                {% set vlabel, vclass = format_verdict(vcode) %}
+                {% set cid = sub.contest_id or '' %}
+                <tr>
+                  <td class="cell-center">
+                    <a href="/contest/{{ contest.session_id }}/submission/{{ sub.id }}{% if cid %}?contest_id={{ cid }}{% endif %}">{{ sub.id }}</a>
+                  </td>
+                  <td class="cell-center">{{ format_dt(sub.when, include_seconds=True) }}</td>
+                  <td>{{ (sub.student or {}).get('name') or sub.teamName or '—' }}</td>
+                  <td>
+                    {% if sub.problem_code %}
+                      <a href="/contest/{{ contest.session_id }}/problem/{{ sub.problem_code }}">
+                        <strong>{{ sub.problem_code }}. {{ (sub.task or {}).get('name') or sub.problem_name or '' }}</strong>
+                      </a>
+                    {% else %}
+                      {{ (sub.task or {}).get('name') or sub.problem_name or '—' }}
+                    {% endif %}
+                  </td>
+                  <td class="cell-center">{{ sub.language or '—' }}</td>
+                  <td>
+                    <a href="/contest/{{ contest.session_id }}/submission/{{ sub.id }}{% if cid %}?contest_id={{ cid }}{% endif %}" class="{{ vclass }}">
+                      {{ vlabel }}
+                    </a>
+                  </td>
+                  <td class="cell-center">
+                    {% if sub.testsTotal is not none %}{{ sub.testsPassed or 0 }}/{{ sub.testsTotal }}{% else %}—{% endif %}
+                  </td>
+                  <td class="cell-center">{{ sub.time or '—' }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="roundbox-body">Посылки не найдены.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

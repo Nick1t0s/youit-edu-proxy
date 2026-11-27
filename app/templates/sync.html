@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Синхронизация кеша — YouIT Proxy{% endblock %}
+
+{% block content %}
+<div class="cf-layout cf-layout-wide">
+  <div class="roundbox">
+    <div class="roundbox-caption">
+      <span>Синхронизация локального кеша с youit-edu.ru</span>
+      <a class="cf-btn cf-btn-sm" href="{{ next_url }}">Перейти в группы »</a>
+    </div>
+    <div class="roundbox-body">
+      {% if sync_status.error %}
+        <div class="cf-flash cf-flash-err">{{ sync_status.error }}</div>
+        <form method="post" action="/cache/refresh" class="cf-inline-form">
+          <button type="submit" class="cf-btn cf-btn-primary">Повторить синхронизацию</button>
+        </form>
+        <a class="cf-btn" href="{{ next_url }}">Открыть имеющийся кеш</a>
+      {% else %}
+        <p style="margin-top: 0;">
+          <strong>Этап:</strong> {{ sync_status.phase }}
+          {% if sync_status.total > 0 %}
+            ({{ sync_status.done }} / {{ sync_status.total }})
+          {% endif %}
+        </p>
+
+        {% set pct = (sync_status.done * 100 // sync_status.total) if sync_status.total > 0 else 15 %}
+        <div style="width: 100%; height: 14px; background: var(--bg-sample-body); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 14px;">
+          <div style="width: {{ pct }}%; height: 100%; background: var(--bg-primary); transition: width 0.25s ease;"></div>
+        </div>
+
+        <p class="cf-cache-info" style="margin-bottom: 0;">
+          Страница обновляется автоматически и перенаправит вас после завершения. После этого переходы по задачам работают без обращений к сайту.
+        </p>
+        <meta http-equiv="refresh" content="1;url=/sync?next={{ next_url|urlencode }}">
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

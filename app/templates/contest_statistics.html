@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Статистика — {{ contest.title }} — YouIT Proxy{% endblock %}
+
+{% block content %}
+{% include "_contest_tabs.html" %}
+
+<div class="cf-layout">
+  <main>
+    <div class="roundbox">
+      <div class="roundbox-caption"><span>Статистика по задачам</span></div>
+      <div class="roundbox-body" style="padding: 0;">
+        {% if stats.tasks %}
+          <div class="datatable-wrap">
+            <table class="cf-table">
+              <thead>
+                <tr>
+                  <th style="width: 50px;">#</th>
+                  <th class="left">Задача</th>
+                  <th>Попыток (чел.)</th>
+                  <th>Решили (чел.)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for t in stats.tasks %}
+                  <tr>
+                    <td class="cell-num">{{ t.problem_shortname or t.proxy_code }}</td>
+                    <td>
+                      <a href="/contest/{{ contest.session_id }}/problem/{{ t.proxy_code }}">
+                        <strong>{{ t.problem_name or t.title }}</strong>
+                      </a>
+                    </td>
+                    <td class="cell-center">{{ t.attempted_count or 0 }}</td>
+                    <td class="cell-center"><strong>{{ t.solved_count or 0 }}</strong></td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="roundbox-body">Статистика по задачам отсутствует.</div>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+
+  <aside>
+    <div class="roundbox">
+      <div class="roundbox-caption"><span>→ Сводка занятия</span></div>
+      <div class="roundbox-body" style="font-size: 12.5px;">
+        {% set solved_info = stats.solved_tasks or {} %}
+        {% set lang_info = stats.languages or {} %}
+        <div>Участников: <strong>{{ solved_info.student_count or 0 }}</strong></div>
+        <div>Всего задач: <strong>{{ solved_info.total_tasks or 0 }}</strong></div>
+        <div>Среднее решено: <strong>{{ solved_info.average_solved or 0 }}</strong></div>
+        <div>Всего посылок: <strong>{{ lang_info.total_solutions or 0 }}</strong></div>
+        {% if lang_info.per_language %}
+          <div style="margin-top: 8px;"><strong>По языкам:</strong></div>
+          {% for lang, cnt in lang_info.per_language.items() %}
+            <div>{{ lang }}: <strong>{{ cnt }}</strong></div>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

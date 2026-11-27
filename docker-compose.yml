@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-youit}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-youit}
+      POSTGRES_DB: ${POSTGRES_DB:-youit_proxy}
+    ports:
+      - "127.0.0.1:${PG_PORT:-55432}:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-youit} -d $${POSTGRES_DB:-youit_proxy}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8000"
+      DATABASE_URL: "postgresql://${POSTGRES_USER:-youit}:${POSTGRES_PASSWORD:-youit}@db:5432/${POSTGRES_DB:-youit_proxy}"
+      YOUIT_BASE_URL: "${YOUIT_BASE_URL:-https://youit-edu.ru}"
+      YOUIT_PROXY_TIMEZONE: "${YOUIT_PROXY_TIMEZONE:-Europe/Moscow}"
+      YOUIT_PROXY_SYNC_CONCURRENCY: "${YOUIT_PROXY_SYNC_CONCURRENCY:-8}"
+
+volumes:
+  pg_data:

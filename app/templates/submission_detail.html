@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Посылка #{{ submission_id }} — {{ contest.title }} — YouIT Proxy{% endblock %}
+
+{% block content %}
+{% include "_contest_tabs.html" %}
+
+<div class="cf-layout cf-layout-wide" {% if is_pending %}data-pending-status-url="/contest/{{ contest.session_id }}/submission/{{ submission_id }}/status.json?contest_id={{ contest_id }}"{% endif %}>
+  <div class="roundbox">
+    <div class="roundbox-caption">
+      <span>Посылка #{{ submission_id }}</span>
+      <div style="display: flex; gap: 6px;">
+        {% if problem_code %}
+          <a class="cf-btn cf-btn-sm" href="/contest/{{ contest.session_id }}/problem/{{ problem_code }}">К задаче {{ problem_code }}</a>
+        {% endif %}
+        <a class="cf-btn cf-btn-sm" href="/contest/{{ contest.session_id }}/status?only_my=1">Все посылки</a>
+      </div>
+    </div>
+
+    <div class="roundbox-body">
+      {% if fetch_error %}
+        <div class="cf-flash cf-flash-err">{{ fetch_error }}</div>
+      {% endif %}
+
+      {% set vlabel, vclass = format_verdict(verdict_code) %}
+      <div class="datatable-wrap" style="margin-bottom: 16px;">
+        <table class="cf-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th class="left">Участник</th>
+              <th class="left">Задача</th>
+              <th>Язык</th>
+              <th class="left">Вердикт</th>
+              <th>Пройдено тестов</th>
+              <th>Время</th>
+              <th>Когда</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cell-center">{{ submission_id }}</td>
+              <td>{{ (summary.student or {}).get('name') or summary.teamName or '—' }}</td>
+              <td>
+                {% if problem_code %}
+                  <a href="/contest/{{ contest.session_id }}/problem/{{ problem_code }}">
+                    <strong>{{ problem_code }}. {{ (summary.task or {}).get('name') or '' }}</strong>
+                  </a>
+                {% else %}
+                  {{ (summary.task or {}).get('name') or '—' }}
+                {% endif %}
+              </td>
+              <td class="cell-center">{{ summary.language or (details.submission or {}).get('language_id') or '—' }}</td>
+              <td><span class="{{ vclass }}">{{ vlabel }}</span></td>
+              <td class="cell-center">
+                {% if summary.testsTotal is not none %}{{ summary.testsPassed or 0 }}/{{ summary.testsTotal }}{% else %}—{% endif %}
+              </td>
+              <td class="cell-center">{{ summary.time or '—' }}</td>
+              <td class="cell-center">{{ format_dt(summary.when, include_seconds=True) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      {% if is_pending %}
+        <div class="cf-flash cf-flash-ok">
+          Проверка ещё выполняется. Страница обновится автоматически (или обновите страницу вручную).
+        </div>
+      {% endif %}
+
+      {% if details.compile_output %}
+        <div class="roundbox">
+          <div class="roundbox-caption"><span>Лог компиляции</span></div>
+          <div class="roundbox-body">
+            <pre style="margin: 0; white-space: pre-wrap; font-family: monospace;">{{ details.compile_output }}</pre>
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="roundbox">
+        <div class="roundbox-caption">
+          <span>Исходный код</span>
+          <button type="button" class="copy-btn" data-copy-target="submission-source-code">Скопировать код</button>
+        </div>
+        <div class="roundbox-body" style="padding: 0;">
+          <pre id="submission-source-code" style="margin: 0; padding: 12px; overflow-x: auto; font-family: Consolas, monospace; font-size: 13px; background: var(--bg-sample-body);">{{ details.source_code or 'Исходный код недоступен.' }}</pre>
+        </div>
+      </div>
+
+      {% if details.runs %}
+        <div class="roundbox">
+          <div class="roundbox-caption"><span>Протокол тестирования ({{ details.runs|length }})</span></div>
+          <div class="roundbox-body" style="padding: 0;">
+            <div class="datatable-wrap">
+              <table class="cf-table">
+                <thead>
+                  <tr>
+                    <th style="width: 64px;">Тест</th>
+                    <th>Группа</th>
+                    <th class="left">Вердикт</th>
+                    <th>Время</th>
+                    <th class="left">Ввод</th>
+                    <th class="left">Вывод</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for r in details.runs %}
+                    {% set rlabel, rclass = format_verdict(r.run_result) %}
+                    <tr>
+                      <td class="cell-center">#{{ r.testcase_rank or loop.index }}</td>
+                      <td class="cell-center">{{ r.group_title or r.group_code or '—' }}</td>
+                      <td><span class="{{ rclass }}">{{ rlabel }}</span></td>
+                      <td class="cell-center">{{ r.runtime or '—' }}</td>
+                      <td><pre style="margin: 0; white-space: pre-wrap; max-height: 140px; overflow: auto;">{{ r.testcase_input or '' }}</pre></td>
+                      <td><pre style="margin: 0; white-space: pre-wrap; max-height: 140px; overflow: auto;">{{ r.testcase_output or '' }}</pre></td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

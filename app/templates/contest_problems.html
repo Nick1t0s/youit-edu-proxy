@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}{{ contest.title }} — Задачи — YouIT Proxy{% endblock %}
+
+{% block content %}
+{% include "_contest_tabs.html" %}
+
+<div class="cf-layout">
+  <main>
+    <div class="roundbox">
+      <div class="roundbox-caption">
+        <span>Задачи</span>
+        <div style="display: flex; gap: 6px; font-weight: 600; font-size: 12px;">
+          <a href="/contest/{{ contest.session_id }}?filter=all" class="cf-btn cf-btn-sm {% if block_filter == 'all' %}cf-btn-primary{% endif %}">
+            Все ({{ all_blocks|length }})
+          </a>
+          <a href="/contest/{{ contest.session_id }}?filter=lesson" class="cf-btn cf-btn-sm {% if block_filter == 'lesson' %}cf-btn-primary{% endif %}">
+            Урок ({{ lesson_count }})
+          </a>
+          <a href="/contest/{{ contest.session_id }}?filter=homework" class="cf-btn cf-btn-sm {% if block_filter == 'homework' %}cf-btn-primary{% endif %}">
+            ДЗ ({{ hw_count }})
+          </a>
+        </div>
+      </div>
+      <div class="roundbox-body" style="padding: 0;">
+        {% if blocks %}
+          <div class="datatable-wrap">
+            <table class="cf-table">
+              <thead>
+                <tr>
+                  <th style="width: 56px;">#</th>
+                  <th class="left">Название</th>
+                  <th style="width: 110px;">Лимит</th>
+                  <th style="width: 90px;">Решило</th>
+                  <th style="width: 110px;">Статус</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for b in blocks %}
+                  <tr class="{% if b.is_solved %}accepted-row{% elif b.is_attempted %}rejected-row{% endif %}">
+                    <td class="cell-num">
+                      <a href="/contest/{{ contest.session_id }}/problem/{{ b.code }}">{{ b.code }}</a>
+                    </td>
+                    <td>
+                      <a href="/contest/{{ contest.session_id }}/problem/{{ b.code }}">
+                        <strong>{{ b.title }}</strong>
+                      </a>
+                      {% if b.is_homework %}
+                        <span class="cf-badge cf-badge-hw">ДЗ</span>
+                      {% endif %}
+                      {% if b.type == 'theory' %}
+                        <span class="cf-badge cf-badge-type">Теория</span>
+                      {% elif b.type == 'test' %}
+                        <span class="cf-badge cf-badge-type">Тест</span>
+                      {% elif b.type == 'manual_task' %}
+                        <span class="cf-badge cf-badge-type">С проверкой</span>
+                      {% elif b.type == 'notebook' %}
+                        <span class="cf-badge cf-badge-type">Notebook</span>
+                      {% endif %}
+                      {% if b.type == 'task' %}
+                        <div class="problem-submeta">
+                          стандартный ввод / стандартный вывод
+                          {% if b.problem_id %} · ID {{ b.problem_id }}{% endif %}
+                        </div>
+                      {% endif %}
+                    </td>
+                    <td class="cell-center">
+                      {% if b.type == 'task' %}
+                        {{ b.test_time or 'стандарт' }}
+                      {% else %}
+                        —
+                      {% endif %}
+                    </td>
+                    <td class="cell-center">
+                      {% if b.solved_count is not none %}
+                        <a href="/contest/{{ contest.session_id }}/standings" title="Таблица результатов">
+                          👤 x{{ b.solved_count }}{% if b.total_count %}/{{ b.total_count }}{% endif %}
+                        </a>
+                      {% else %}
+                        —
+                      {% endif %}
+                    </td>
+                    <td class="cell-center">
+                      {% if b.is_solved %}
+                        <span class="verdict-ac">Решено</span>
+                      {% elif b.is_attempted %}
+                        <span class="verdict-wa">Попытки{% if b.wrong_attempts %} (-{{ b.wrong_attempts }}){% endif %}</span>
+                      {% else %}
+                        <span class="verdict-muted">Не сдано</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="roundbox-body">В этом разделе задач нет.</div>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+
+  <aside>
+    <div class="roundbox">
+      <div class="roundbox-caption"><span>→ О контесте</span></div>
+      <div class="roundbox-body" style="font-size: 12.5px;">
+        <div style="margin-bottom: 6px;"><strong>{{ contest.title }}</strong></div>
+        <div style="margin-bottom: 4px;">Группа: {{ contest.track_name or '—' }}</div>
+        <div style="margin-bottom: 4px;">Время: {{ format_range(contest.start_time, contest.end_time) }}</div>
+        <div style="margin-bottom: 4px;">Статус: {{ contest.status or '—' }}</div>
+        <div style="margin-bottom: 10px;" class="cf-cache-info">Кеш контеста: {{ format_dt(contest.updated_at) }}</div>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <form method="post" action="/contest/{{ contest.session_id }}/refresh">
+            <button type="submit" class="cf-btn cf-btn-primary" style="width: 100%;">↻ Обновить контест целиком</button>
+          </form>
+          <form method="post" action="/contest/{{ contest.session_id }}/refresh-dynamic">
+            <button type="submit" class="cf-btn" style="width: 100%;">↻ Только посылки и результаты</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    {% if not view.lesson.downloads_disabled and not view.lesson.lesson_downloads_disabled and view.lesson_id %}
+      <div class="roundbox">
+        <div class="roundbox-caption"><span>→ Материалы занятия</span></div>
+        <div class="roundbox-body" style="display: flex; flex-direction: column; gap: 6px;">
+          <a class="cf-btn" href="/lesson/{{ view.lesson_id }}/task-statements.zip">Скачать условия (.zip)</a>
+          <a class="cf-btn" href="/lesson/{{ view.lesson_id }}/materials.zip">Скачать материалы (.zip)</a>
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="roundbox">
+      <div class="roundbox-caption"><span>→ Навигация по задачам</span></div>
+      <div class="roundbox-body">
+        <div class="task-pills">
+          {% for b in all_blocks %}
+            <a
+              href="/contest/{{ contest.session_id }}/problem/{{ b.code }}"
+              class="task-pill {% if b.is_solved %}solved{% elif b.is_attempted %}failed{% endif %}"
+              title="{{ b.title }}"
+            >{{ b.code }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

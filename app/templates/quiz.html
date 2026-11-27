@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}{{ blk.code }}. {{ blk.title }} — Тест — YouIT Proxy{% endblock %}
+
+{% block content %}
+{% include "_contest_tabs.html" %}
+
+<div class="cf-layout">
+  <main>
+    <div class="roundbox">
+      <div class="roundbox-caption">
+        <span>Тест {{ blk.code }}: {{ blk.title }}</span>
+        <div style="display: flex; gap: 6px; align-items: center;">
+          <form method="post" action="/contest/{{ contest.session_id }}/problem/{{ blk.code }}/refresh" class="cf-inline-form">
+            <button type="submit" class="cf-btn cf-btn-sm" title="Обновить статус и данные теста в кеше">↻ Обновить тест</button>
+          </form>
+          <a class="cf-btn cf-btn-sm" href="/contest/{{ contest.session_id }}">Список задач</a>
+        </div>
+      </div>
+
+      <div class="roundbox-body math-render-root">
+        {% if quiz_error %}
+          <div class="cf-flash cf-flash-err">{{ quiz_error }}</div>
+        {% endif %}
+
+        {% if blk.block.status == 'completed' %}
+          <div class="cf-flash cf-flash-ok">
+            Тест завершён.
+            {% if blk.block.test_score is not none %}
+              Результат: <strong>{{ blk.block.test_score }} / {{ blk.block.test_total_questions or '?' }}</strong>
+            {% endif %}
+          </div>
+        {% elif quiz_state %}
+          {% if quiz_state.completed_at or not quiz_state.current_question %}
+            <div class="cf-flash cf-flash-ok">
+              Попытка завершена! Баллы: <strong>{{ quiz_state.score }} / {{ quiz_state.total_questions }}</strong>
+            </div>
+            <form method="post" action="/contest/{{ contest.session_id }}/problem/{{ blk.code }}/test/start">
+              <button type="submit" class="cf-btn cf-btn-primary">Пройти ещё раз</button>
+            </form>
+          {% else %}
+            {% set q = quiz_state.current_question %}
+            <div style="margin-bottom: 10px; font-size: 13px; color: var(--text-muted);">
+              Вопрос {{ (quiz_state.answered_count or 0) + 1 }} из {{ quiz_state.total_questions }}
+            </div>
+
+            <form method="post" action="/contest/{{ contest.session_id }}/problem/{{ blk.code }}/test/answer" class="quiz-question-card">
+              <input type="hidden" name="attempt_id" value="{{ quiz_state.attempt_id }}">
+              <input type="hidden" name="question_id" value="{{ q.id }}">
+              <input type="hidden" name="question_type" value="{{ q.question_type }}">
+
+              <div style="margin-bottom: 12px; font-weight: 600;">
+                {{ render_rich(q.text)|safe }}
+              </div>
+
+              {% if q.question_type == 'single' %}
+                {% for opt in (q.options or []) %}
+                  <label class="quiz-option">
+                    <input type="radio" name="selected_option_ids" value="{{ opt.id }}" required>
+                    <span>{{ render_rich(opt.text)|safe }}</span>
+                  </label>
+                {% endfor %}
+              {% elif q.question_type == 'multiple' %}
+                {% for opt in (q.options or []) %}
+                  <label class="quiz-option">
+                    <input type="checkbox" name="selected_option_ids" value="{{ opt.id }}">
+                    <span>{{ render_rich(opt.text)|safe }}</span>
+                  </label>
+                {% endfor %}
+              {% elif q.question_type == 'association' %}
+                {% for left_item in (q.left_items or []) %}
+                  <div class="cf-form-field">
+                    <label>{{ left_item }}</label>
+                    <input type="hidden" name="left_text" value="{{ left_item }}">
+                    <select name="right_text" class="cf-select">
+                      {% for right_item in (q.right_items or []) %}
+                        <option value="{{ right_item }}">{{ right_item }}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                {% endfor %}
+              {% elif q.question_type == 'fill_blanks' %}
+                {% for idx in range(q.blanks_count or 1) %}
+                  <div class="cf-form-field">
+                    <label>Пропуск {{ idx + 1 }}</label>
+                    <input type="text" name="blank_answers" class="cf-input" required>
+                  </div>
+                {% endfor %}
+              {% else %}
+                <div class="cf-form-field">
+                  <textarea name="text_answer" class="code-paste-area" style="min-height: 90px;" placeholder="Введите ответ..." required></textarea>
+                </div>
+              {% endif %}
+
+              <button type="submit" class="cf-btn cf-btn-primary" style="margin-top: 10px;">Ответить</button>
+            </form>
+          {% endif %}
+        {% else %}
+          <p>
+            Вопросов в тесте: <strong>{{ blk.block.test_total_questions or 0 }}</strong>.
+            {% if blk.block.time_limit_minutes %} · Ограничение времени: {{ blk.block.time_limit_minutes }} мин.{% endif %}
+          </p>
+          {% if (blk.block.test_total_questions or 0) > 0 %}
+            <form method="post" action="/contest/{{ contest.session_id }}/problem/{{ blk.code }}/test/start">
+              <button type="submit" class="cf-btn cf-btn-primary">Начать тест</button>
+            </form>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </main>
+
+  <aside>
+    <div class="roundbox">
+      <div class="roundbox-caption"><span>→ Задачи контеста</span></div>
+      <div class="roundbox-body">
+        <div class="task-pills">
+          {% for b in all_blocks %}
+            <a
+              href="/contest/{{ contest.session_id }}/problem/{{ b.code }}"
+              class="task-pill {% if b.is_solved %}solved{% elif b.is_attempted %}failed{% endif %} {% if b.code == blk.code %}current{% endif %}"
+            >{{ b.code }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}
