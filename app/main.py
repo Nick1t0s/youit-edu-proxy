@@ -13,8 +13,10 @@ from fastapi.templating import Jinja2Templates
 import httpx
 
 from app.config import BASE_DIR, DATABASE_URL, DB_PATH, YOUIT_BASE_URL
+from app.cache_schedule import CacheScheduler
 from app.db import ProxyDatabase
 from app.routes_auth import router as auth_router
+from app.routes_profile import router as profile_router
 from app.routes_proxy import _NotAuthenticated, router as proxy_router
 from app.sync_service import SyncManager
 from app.upstream import UpstreamAuthError, UpstreamClient
@@ -34,12 +36,18 @@ def create_app(
         db = ProxyDatabase(dsn=database_url or DATABASE_URL or None, db_path=DB_PATH)
     upstream = UpstreamClient(db, base_url=base_url, http_transport=http_transport)
     sync_manager = SyncManager(db, upstream)
+    scheduler = CacheScheduler(db, sync_manager)
 
     @asynccontextmanager
     async def _lifespan(_app: FastAPI):
-        yield
-        await upstream.aclose()
-        db.close()
+        scheduler.start()
+        try:
+            yield
+        finally:
+            await scheduler.stop()
+            await sync_manager.aclose()
+            await upstream.aclose()
+            db.close()
 
     application = FastAPI(title="YouIT Codeforces Proxy", docs_url=None, redoc_url=None, lifespan=_lifespan)
     templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
@@ -47,6 +55,7 @@ def create_app(
     application.state.db = db
     application.state.upstream = upstream
     application.state.sync_manager = sync_manager
+    application.state.scheduler = scheduler
     application.state.templates = templates
 
     application.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
@@ -62,6 +71,7 @@ def create_app(
         return RedirectResponse(url=f"/login?next={target}&notice={quote(str(exc))}", status_code=303)
 
     application.include_router(auth_router)
+    application.include_router(profile_router)
     application.include_router(proxy_router)
     return application
 
